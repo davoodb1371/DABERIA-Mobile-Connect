@@ -38,6 +38,6 @@ The app accepts HTTPS only and disables cleartext traffic. Android system and us
 
 ## Status
 
-The initial Android source and documentation are committed to this private repository. The first GitHub Actions build is pending; a real-device QA pass, signed release build, publisher details, public privacy-policy URL, and Cafe Bazaar review are still required before store submission.
+The Android source and documentation are committed to this private repository. GitHub Actions has recorded two failed CI runs, but the job API exposed no step list or downloadable logs and no APK artifact was produced. The exact startup failure remains undiagnosed. A real-device QA pass, signed release build, publisher details, public privacy-policy URL, and Cafe Bazaar review are still required before store submission.
 
 See `README_FA.md`, `docs/BAZAAR_RELEASE_FA.md`, and `docs/PRIVACY_POLICY_FA.md` before preparing a public release.
