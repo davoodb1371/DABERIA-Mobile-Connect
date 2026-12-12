@@ -11,7 +11,8 @@ A secure Android companion for an existing DABERIA Enterprise Central server. It
 ## Repository contents
 
 - `app/` — Java Android application and unit tests.
-- `docs/FREE_BUILD_FA.md` — free local Android build route and Appcircle Starter alternative.
+- `.github/workflows/android-ci.yml` — manually triggered Android CI for standard GitHub-hosted runners.
+- `docs/FREE_BUILD_FA.md` — free local Android build route and public-runner notes.
 - `docs/` — Persian technical audit, Bazaar release checklist, privacy-policy draft, and repository notes.
 - `README_FA.md` — Persian project guide.
 
@@ -38,6 +39,6 @@ The app accepts HTTPS only and disables cleartext traffic. Android system and us
 
 ## Status
 
-The Android source and documentation are committed to this private repository. GitHub-hosted Actions was removed after GitHub reported that payment/spending controls were preventing runner startup; no cloud build or APK artifact was produced. Use the accompanying free Windows local-build package or the free Appcircle Starter option described in `docs/FREE_BUILD_FA.md`. A real-device QA pass, signed release build, publisher details, public privacy-policy URL, and Cafe Bazaar review are still required before store submission.
+The Android source and documentation are committed to this private repository. GitHub-hosted Actions previously failed before runner startup while the repository was private and the account reported a billing/spending restriction. The workflow is now prepared for manual execution on standard `ubuntu-latest` runners. GitHub documents standard hosted runners as free for public repositories. It must only be run after the repository is made public. No cloud APK artifact has been produced yet. A free local Windows build package is also available. A real-device QA pass, signed release build, publisher details, public privacy-policy URL, and Cafe Bazaar review are still required before store submission.
 
 See `README_FA.md`, `docs/BAZAAR_RELEASE_FA.md`, and `docs/PRIVACY_POLICY_FA.md` before preparing a public release.
