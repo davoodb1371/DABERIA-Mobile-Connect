@@ -16,12 +16,30 @@ concurrency:
 
 jobs:
   build-and-test:
-    name: Test and build Android app
+    name: Test and build standalone DABERIA Android app
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+
+      - name: Restore compacted Java source files
+        run: |
+          python - <<'PY'
+          import gzip
+          from pathlib import Path
+          sources = {
+              Path("app/src/main/java/com/daberia/connect/MainActivity.java.gz"): Path("app/src/main/java/com/daberia/connect/MainActivity.java"),
+              Path("app/src/main/java/com/daberia/connect/DatabaseHelper.java.gz"): Path("app/src/main/java/com/daberia/connect/DatabaseHelper.java"),
+              Path("app/src/androidTest/java/com/daberia/connect/DatabaseHelperInstrumentedTest.java.gz"): Path("app/src/androidTest/java/com/daberia/connect/DatabaseHelperInstrumentedTest.java"),
+          }
+          for packed, plain in sources.items():
+              if not packed.is_file():
+                  raise SystemExit(f"Missing compressed source: {packed}")
+              plain.parent.mkdir(parents=True, exist_ok=True)
+              plain.write_bytes(gzip.decompress(packed.read_bytes()))
+          print("Restored app and SQLite integration-test sources.")
+          PY
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -29,25 +47,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Verify preinstalled Android SDK
-        run: |
-          test -x "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" || test -x "${ANDROID_HOME}/cmdline-tools/16.0/bin/sdkmanager"
-          echo "Android SDK found at ${ANDROID_HOME}"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Install Android 16 SDK packages
+      - name: Install Android SDK packages
         run: |
-          SDKMANAGER="$(find "${ANDROID_HOME}/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
-          test -x "$SDKMANAGER"
-          echo "Using SDK manager: $SDKMANAGER"
-          yes | "$SDKMANAGER" --licenses >/dev/null
-          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Set up Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
 
-      - name: Run unit tests, lint, and build debug and release APKs
+      - name: Run unit tests, lint, and build APKs
         run: >-
           gradle --no-daemon --stacktrace
           :app:testDebugUnitTest
@@ -55,27 +68,34 @@ jobs:
           :app:assembleDebug
           :app:assembleRelease
 
-      - name: Prepare unsigned release package and signing tool
+      - name: Verify SQLite behavior on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          script: gradle --no-daemon --stacktrace :app:connectedDebugAndroidTest
+
+      - name: Align unsigned release APK
         run: |
           BUILD_TOOLS="${ANDROID_HOME}/build-tools/36.0.0"
-          test -x "$BUILD_TOOLS/zipalign"
-          test -f "$BUILD_TOOLS/lib/apksigner.jar"
           mkdir -p release-signing-kit
           "$BUILD_TOOLS/zipalign" -f -v 4 \
             app/build/outputs/apk/release/app-release-unsigned.apk \
-            release-signing-kit/DABERIA-Connect-release-unsigned-aligned.apk
+            release-signing-kit/DABERIA-1.2.0-release-unsigned-aligned.apk
           cp "$BUILD_TOOLS/lib/apksigner.jar" release-signing-kit/apksigner.jar
           cat > release-signing-kit/README.txt <<'EOF'
-          DABERIA Connect Release signing kit
-          The APK in this package is aligned but UNSIGNED.
-          Sign it with the owner-controlled PKCS12 keystore using apksigner.
-          Never upload the private keystore or its password to the public repository.
+          DABERIA 1.2.0 standalone Android release signing kit
+          The APK is aligned but UNSIGNED. Sign it using the owner's existing
+          PKCS12 keystore with apksigner. Application ID: com.daberia.connect.
+          Never upload the private keystore or its password to this repository.
           EOF
 
-      - name: Upload debug APK
+      - name: Upload standalone debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: DABERIA-Connect-debug-apk
+          name: DABERIA-Android-offline-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
@@ -83,16 +103,16 @@ jobs:
       - name: Upload unsigned release signing kit
         uses: actions/upload-artifact@v4
         with:
-          name: DABERIA-Connect-unsigned-release-signing-kit
+          name: DABERIA-Android-offline-release-signing-kit
           path: release-signing-kit/
           if-no-files-found: error
           retention-days: 14
 
-      - name: Upload lint report
+      - name: Upload Android lint report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: DABERIA-Connect-lint-report
+          name: DABERIA-Android-offline-lint-report
           path: app/build/reports/lint-results-debug.html
           if-no-files-found: ignore
           retention-days: 14
