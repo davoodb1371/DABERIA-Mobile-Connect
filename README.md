@@ -41,7 +41,7 @@ The latest verified build is tracked in the repository's [GitHub Actions](https:
 - Compile SDK / Target SDK: Android 16, API 36
 - Minimum SDK: API 26 (Android 8.0)
 - Java: 17
-- Application version: 1.0.0 (versionCode 1)
+- Application version: 1.1.1 (versionCode 3)
 
 Standard GitHub-hosted `ubuntu-latest` runners are used. GitHub documents standard hosted runners as free for public repositories: [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage).
 
