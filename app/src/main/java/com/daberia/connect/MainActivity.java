@@ -183,14 +183,14 @@ public class MainActivity extends Activity {
         brand.setLetterSpacing(0.04f);
         page.addView(brand, matchWrap());
 
-        TextView subtitle = text("CONNECT  ·  PERSONAL & ORGANIZATION", 10, MUTED, true);
+        TextView subtitle = text("MOBILE EDITION  ·  MAINTENANCE & RELIABILITY", 10, MUTED, true);
         subtitle.setGravity(Gravity.CENTER);
         subtitle.setTextDirection(View.TEXT_DIRECTION_LTR);
         LinearLayout.LayoutParams subtitleParams = matchWrap();
         subtitleParams.topMargin = dp(2);
         page.addView(subtitle, subtitleParams);
 
-        TextView intro = text("دسترسی امن به سامانه دبیریا برای استفاده شخصی، مجموعه‌ها و سازمان‌ها", 16, INK, true);
+        TextView intro = text("نسخه همراه سامانه مدیریت نگهداری و تعمیرات و تحلیل قابلیت اطمینان تجهیزات دبیریا", 16, INK, true);
         intro.setGravity(Gravity.CENTER);
         intro.setLineSpacing(dp(4), 1.0f);
         LinearLayout.LayoutParams introParams = matchWrap();
@@ -458,7 +458,7 @@ public class MainActivity extends Activity {
         toolbar.setGravity(Gravity.CENTER_VERTICAL);
         toolbar.setPadding(dp(14), 0, dp(8), 0);
         toolbar.setBackgroundColor(TEAL);
-        TextView title = text("DABERIA Connect", 16, Color.WHITE, true);
+        TextView title = text("DABERIA", 16, Color.WHITE, true);
         title.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         title.setTextDirection(View.TEXT_DIRECTION_LTR);
         toolbar.addView(title, new LinearLayout.LayoutParams(0, dp(52), 1));
