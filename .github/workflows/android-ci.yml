@@ -36,18 +36,7 @@ jobs:
             curl --fail --location --retry 4 --retry-delay 2 https://cdn.plot.ly/plotly-3.3.1.min.js -o app/src/main/assets/daberia_site/plotly.min.js
             grep -q "plotly.js v3.3.1" app/src/main/assets/daberia_site/plotly.min.js
             rm -rf build-transfer
-            cat > README.md <<'EOF'
-# DABERIA Android 2.0.0
-
-Standalone Android edition of DABERIA maintenance and reliability management.
-
-The Android app embeds the local Python and SQLite engine and the complete
-DABERIA dashboard and manager interface. The local service binds only to
-127.0.0.1. Reports and charts work from bundled local assets after installation.
-
-Application ID: `com.daberia.connect`
-Version: `2.0.0`
-EOF
+            printf '%s\n' '# DABERIA Android 2.0.0' '' 'Standalone Android edition of DABERIA maintenance and reliability management.' '' 'The Android app embeds the local Python and SQLite engine and the complete dashboard and manager interface. The local service binds only to 127.0.0.1. Reports and charts use bundled local assets after installation.' '' 'Application ID: `com.daberia.connect`' 'Version: `2.0.0`' > README.md
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
@@ -101,12 +90,7 @@ EOF
           mkdir -p release-signing-kit
           "$BUILD_TOOLS/zipalign" -f -v 4 app/build/outputs/apk/release/app-release-unsigned.apk release-signing-kit/DABERIA-2.0.0-release-unsigned-aligned.apk
           cp "$BUILD_TOOLS/lib/apksigner.jar" release-signing-kit/apksigner.jar
-          cat > release-signing-kit/README.txt <<'EOF'
-DABERIA Android 2.0.0 release signing kit.
-The APK is aligned but unsigned. Sign with the owners existing DABERIA PKCS12
-keystore. Application ID: com.daberia.connect. Never upload the private
-keystore or its password to this repository.
-EOF
+          printf '%s\n' 'DABERIA Android 2.0.0 release signing kit.' 'The APK is aligned but unsigned. Sign with the owners existing DABERIA PKCS12 keystore.' 'Application ID: com.daberia.connect. Never upload the private keystore or its password to this repository.' > release-signing-kit/README.txt
 
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
