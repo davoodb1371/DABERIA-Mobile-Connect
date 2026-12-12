@@ -32,7 +32,6 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.net.http.SslError;
-import android.util.Base64;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -41,16 +40,10 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.chaquo.python.PyObject;
-import com.chaquo.python.Python;
-import com.chaquo.python.android.AndroidPlatform;
-
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.io.File;
-import java.io.FileOutputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
@@ -63,7 +56,6 @@ import java.util.Locale;
 public class MainActivity extends Activity {
     private static final String PREFS = "daberia_connect_settings";
     private static final String PREF_SERVER = "server_origin";
-    private static final String PREF_LOCAL_MODE = "local_personal_mode";
     private static final int REQ_CERTIFICATE = 2101;
     private static final int REQ_INSTALL_CERTIFICATE = 2102;
     private static final int REQ_WEB_FILE = 2103;
@@ -78,9 +70,6 @@ public class MainActivity extends Activity {
     private EditText serverInput;
     private TextView statusView;
     private Button connectButton;
-    private Button localServerButton;
-    private volatile boolean localServerActive = false;
-    private volatile boolean localServerStarting = false;
     private ProgressBar progressBar;
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
@@ -112,12 +101,7 @@ public class MainActivity extends Activity {
             window.setNavigationBarContrastEnforced(true);
         }
         serverOrigin = getPreferences(Context.MODE_PRIVATE).getString(PREF_SERVER, "");
-        boolean restorePersonalServer = getPreferences(Context.MODE_PRIVATE).getBoolean(PREF_LOCAL_MODE, false);
-        if (restorePersonalServer) {
-            startLocalPersonalServer(true);
-        } else {
-            showSetupScreen(getIntent() != null && getIntent().getBooleanExtra("show_setup", false));
-        }
+        showSetupScreen(getIntent() != null && getIntent().getBooleanExtra("show_setup", false));
         if (Build.VERSION.SDK_INT >= 33) {
             backCallback = this::handleBack;
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
@@ -238,7 +222,7 @@ public class MainActivity extends Activity {
                 | android.text.InputType.TYPE_TEXT_VARIATION_URI);
         serverInput.setPadding(dp(14), dp(13), dp(14), dp(13));
         serverInput.setBackground(rounded(Color.rgb(249, 252, 252), Color.rgb(202, 220, 218), 12));
-        if (!serverOrigin.isEmpty() && !localServerActive) serverInput.setText(serverOrigin);
+        if (!serverOrigin.isEmpty()) serverInput.setText(serverOrigin);
         LinearLayout.LayoutParams inputParams = matchWrap();
         inputParams.topMargin = dp(8);
         card.addView(serverInput, inputParams);
@@ -279,19 +263,7 @@ public class MainActivity extends Activity {
         card.addView(connectButton, connectParams);
         connectButton.setOnClickListener(v -> verifyAndConnect());
 
-        localServerButton = actionButton("ایجاد فضای شخصی روی همین گوشی", false);
-        LinearLayout.LayoutParams localServerParams = matchWrap();
-        localServerParams.topMargin = dp(10);
-        card.addView(localServerButton, localServerParams);
-        localServerButton.setOnClickListener(v -> startLocalPersonalServer(false));
-
-        TextView localServerHint = text("در حالت شخصی، اطلاعات در حافظه داخلی همین گوشی ذخیره می‌شود و فقط از داخل همین برنامه در دسترس است؛ این میزبان برای دستگاه‌های دیگر شبکه باز نمی‌شود.", 11, MUTED, false);
-        localServerHint.setLineSpacing(dp(3), 1.0f);
-        LinearLayout.LayoutParams localHintParams = matchWrap();
-        localHintParams.topMargin = dp(7);
-        card.addView(localServerHint, localHintParams);
-
-        if (!serverOrigin.isEmpty() && !localServerActive && !force) {
+        if (!serverOrigin.isEmpty() && !force) {
             TextView saved = text("نشانی قبلی ذخیره شده است؛ برای ورود دوباره اتصال را بررسی کنید.", 11, MUTED, false);
             saved.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams savedParams = matchWrap();
@@ -299,7 +271,7 @@ public class MainActivity extends Activity {
             page.addView(saved, savedParams);
         }
 
-        TextView footer = text("اتصال به میزبان‌های دیگر فقط با HTTPS معتبر انجام می‌شود. حالت شخصی گوشی، سرور را فقط برای همین دستگاه و تا زمان فعال‌بودن برنامه اجرا می‌کند.", 11, MUTED, false);
+        TextView footer = text("اتصال فقط از طریق HTTPS انجام می‌شود. در این نسخه، Backend باید روی یک میزبان جداگانه (رایانه یا سرور) اجرا باشد؛ اجرای سرور داخل خود گوشی هنوز پشتیبانی نمی‌شود.", 11, MUTED, false);
         footer.setGravity(Gravity.CENTER);
         footer.setLineSpacing(dp(3), 1.0f);
         LinearLayout.LayoutParams footerParams = matchWrap();
@@ -423,14 +395,7 @@ public class MainActivity extends Activity {
                         ) {
                     throw new IllegalStateException("این نشانی پاسخ سلامت معتبر از سرویس DABERIA ارائه نمی‌کند.");
                 }
-                getPreferences(Context.MODE_PRIVATE).edit()
-                        .putString(PREF_SERVER, candidate)
-                        .putBoolean(PREF_LOCAL_MODE, false)
-                        .apply();
-                if (localServerActive) {
-                    localServerActive = false;
-                    stopLocalPersonalServerAsync();
-                }
+                getPreferences(Context.MODE_PRIVATE).edit().putString(PREF_SERVER, candidate).apply();
                 runOnUiThread(() -> {
                     progressBar.setVisibility(View.GONE);
                     connectButton.setEnabled(true);
@@ -463,131 +428,24 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void copyBundledPersonalServer(File destination) throws Exception {
-        File temporary = new File(destination.getParentFile(), destination.getName() + ".tmp");
-        try (ByteArrayOutputStream encoded = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192];
-            for (int part = 0; part < 55; part++) {
-                String assetName = String.format(Locale.ROOT, "daberia-personal-%02d.b64", part);
-                try (InputStream input = getAssets().open(assetName)) {
-                    int count;
-                    while ((count = input.read(buffer)) != -1) encoded.write(buffer, 0, count);
-                }
-            }
-            byte[] archive = Base64.decode(encoded.toByteArray(), Base64.DEFAULT);
-            if (archive.length < 100_000) {
-                throw new IllegalStateException("بسته داخلی سرور شخصی ناقص است.");
-            }
-            try (FileOutputStream output = new FileOutputStream(temporary)) {
-                output.write(archive);
-                output.getFD().sync();
-            }
-        }
-        if (destination.exists() && !destination.delete()) {
-            throw new IllegalStateException("بسته قبلی سرور شخصی جایگزین نشد.");
-        }
-        if (!temporary.renameTo(destination)) {
-            temporary.delete();
-            throw new IllegalStateException("ذخیره بسته سرور شخصی ممکن نشد.");
-        }
-    }
-
-    private void startLocalPersonalServer(boolean restoring) {
-        if (localServerStarting) return;
-        localServerStarting = true;
-        if (!restoring) {
-            if (progressBar != null) progressBar.setVisibility(View.VISIBLE);
-            if (connectButton != null) connectButton.setEnabled(false);
-            if (localServerButton != null) localServerButton.setEnabled(false);
-            setStatus("در حال آماده‌سازی سرور شخصی و پایگاه داده روی همین گوشی...", MUTED);
-        }
-
-        new Thread(() -> {
-            try {
-                if (!Python.isStarted()) {
-                    Python.start(new AndroidPlatform(getApplicationContext()));
-                }
-                File bundle = new File(getFilesDir(), "daberia-personal.zip");
-                copyBundledPersonalServer(bundle);
-                File serverRoot = new File(getFilesDir(), "daberia-personal-server");
-                File dataRoot = new File(getFilesDir(), "daberia-personal-data");
-                File supportRoot = new File(getFilesDir(), "daberia-personal-support");
-                PyObject bridge = Python.getInstance().getModule("daberia_android_host");
-                int port = bridge.callAttr("start_local_server",
-                        bundle.getAbsolutePath(),
-                        serverRoot.getAbsolutePath(),
-                        dataRoot.getAbsolutePath(),
-                        supportRoot.getAbsolutePath()).toInt();
-                String origin = "http://127.0.0.1:" + port;
-                getPreferences(Context.MODE_PRIVATE).edit()
-                        .putString(PREF_SERVER, origin)
-                        .putBoolean(PREF_LOCAL_MODE, true)
-                        .apply();
-                runOnUiThread(() -> {
-                    localServerActive = true;
-                    localServerStarting = false;
-                    openWorkspace(origin);
-                });
-            } catch (Exception ex) {
-                String message = safeMessage(ex);
-                runOnUiThread(() -> {
-                    localServerStarting = false;
-                    localServerActive = false;
-                    if (progressBar != null) progressBar.setVisibility(View.GONE);
-                    if (connectButton != null) connectButton.setEnabled(true);
-                    if (localServerButton != null) localServerButton.setEnabled(true);
-                    setStatus("راه‌اندازی سرور شخصی ممکن نشد: " + message, Color.rgb(160, 76, 20));
-                    if (restoring) {
-                        serverOrigin = "";
-                        getPreferences(Context.MODE_PRIVATE).edit()
-                                .remove(PREF_SERVER).putBoolean(PREF_LOCAL_MODE, false).apply();
-                        showSetupScreen(true);
-                    }
-                });
-            }
-        }, "daberia-personal-server-start").start();
-    }
-
-    private void stopLocalPersonalServerAsync() {
-        if (!Python.isStarted()) return;
-        new Thread(() -> {
-            try {
-                Python.getInstance().getModule("daberia_android_host").callAttr("stop_local_server");
-            } catch (Exception ignored) {
-                // The Python process may already be stopping or Android may be reclaiming it.
-            }
-        }, "daberia-personal-server-stop").start();
-    }
-
     private boolean isServerUrl(Uri uri) {
-        if (uri == null || serverOrigin == null || serverOrigin.isEmpty()) return false;
+        if (uri == null || !"https".equalsIgnoreCase(uri.getScheme()) || serverOrigin == null) return false;
         try {
             URI base = URI.create(serverOrigin);
-            String targetScheme = uri.getScheme();
             String targetHost = uri.getHost();
-            if (targetScheme == null || targetHost == null
-                    || !targetScheme.equalsIgnoreCase(base.getScheme())
-                    || !targetHost.equalsIgnoreCase(base.getHost())
-                    || effectivePort(uri) != effectivePort(base)) {
-                return false;
-            }
-            if ("https".equalsIgnoreCase(targetScheme)) return true;
-            return "http".equalsIgnoreCase(targetScheme)
-                    && localServerActive
-                    && ("127.0.0.1".equals(targetHost) || "::1".equals(targetHost));
+            return targetHost != null && targetHost.equalsIgnoreCase(base.getHost())
+                    && effectivePort(uri) == effectivePort(base);
         } catch (Exception ignored) {
             return false;
         }
     }
 
     private int effectivePort(URI uri) {
-        if (uri.getPort() != -1) return uri.getPort();
-        return "http".equalsIgnoreCase(uri.getScheme()) ? 80 : 443;
+        return uri.getPort() == -1 ? 443 : uri.getPort();
     }
 
     private int effectivePort(Uri uri) {
-        if (uri.getPort() != -1) return uri.getPort();
-        return "http".equalsIgnoreCase(uri.getScheme()) ? 80 : 443;
+        return uri.getPort() == -1 ? 443 : uri.getPort();
     }
 
     private void openWorkspace(String origin) {
@@ -613,16 +471,7 @@ public class MainActivity extends Activity {
         changeServer.setBackgroundColor(Color.TRANSPARENT);
         toolbar.addView(changeServer, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, dp(52)));
-        changeServer.setOnClickListener(v -> {
-            if (localServerActive) {
-                localServerActive = false;
-                serverOrigin = "";
-                getPreferences(Context.MODE_PRIVATE).edit()
-                        .remove(PREF_SERVER).putBoolean(PREF_LOCAL_MODE, false).apply();
-                stopLocalPersonalServerAsync();
-            }
-            showSetupScreen(true);
-        });
+        changeServer.setOnClickListener(v -> showSetupScreen(true));
         container.addView(toolbar, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(52)));
 
@@ -831,10 +680,6 @@ public class MainActivity extends Activity {
             webView.setWebViewClient(null);
             webView.destroy();
             webView = null;
-        }
-        if (localServerActive) {
-            localServerActive = false;
-            stopLocalPersonalServerAsync();
         }
         super.onDestroy();
     }
