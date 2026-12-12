@@ -145,4 +145,13 @@ jobs:
             adb logcat -d -t 3000 | tail -n 100
             adb shell pidof com.daberia.connect
             adb shell dumpsys package com.daberia.connect | grep -E 'versionCode=|versionName='
+            mkdir -p screenshots
+            adb exec-out screencap -p > screenshots/DABERIA-Android-Main.png
+      - name: Upload authentic emulator screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: DABERIA-v2.0.1-authentic-app-screenshots
+          path: screenshots/*.png
+          if-no-files-found: error
+          retention-days: 14
 
