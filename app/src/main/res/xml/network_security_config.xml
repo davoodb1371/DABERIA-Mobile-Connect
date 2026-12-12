@@ -3,12 +3,8 @@
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />
-            <!-- User-installed public CA roots may be used for private HTTPS hosts. -->
+            <!-- Enterprise DABERIA servers use a Caddy internal CA installed by the user. -->
             <certificates src="user" />
         </trust-anchors>
     </base-config>
-    <!-- The only permitted HTTP endpoint is the app-private loopback server. -->
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">127.0.0.1</domain>
-    </domain-config>
 </network-security-config>
