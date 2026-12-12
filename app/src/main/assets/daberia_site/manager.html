@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DABERIA | مرکز ثبت و پیگیری درخواست‌ها</title>
+<style>
+:root{color-scheme:dark;--bg:#111820;--panel:#1a242e;--panel2:#202d38;--line:#344451;--text:#e8edf2;--muted:#9aa8b4;--amber:#d89b55;--green:#69b18a;--red:#d96e78;--blue:#73a7c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2934,#111820 55%);color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:13px;line-height:1.8}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1800px;margin:auto;padding:20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#263746;border:1px solid #455665;color:var(--amber);font-weight:900;font-size:18px}.brand h1{margin:0;font-size:19px}.brand p{margin:0;color:var(--muted);font-size:11px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--panel2);color:var(--text)}.btn.primary{background:var(--amber);border-color:var(--amber);color:#18212a;font-weight:800}.btn.danger{border-color:#85464f;color:#ffc1c6;background:#3b2429}.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:rgba(26,36,46,.95);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:14px;box-shadow:0 10px 30px #0002}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{padding:12px;border:1px solid var(--line);border-radius:10px;background:#17212a}.stat small{display:block;color:var(--muted)}.stat strong{font-size:22px;color:var(--amber);font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.search{min-width:240px;flex:1}.input,select{width:100%;min-width:0;border:1px solid #40515f;border-radius:8px;background:#121b23;color:var(--text);padding:9px 10px;outline:none}.input:focus,select:focus{border-color:var(--amber)}.filter-grid{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:9px;margin-top:12px}.filter-field label,.field label{display:block;color:#b5c1ca;font-size:11px;margin-bottom:4px}.filter-field input{padding:7px 9px;font-size:11px}
+details summary{cursor:pointer;color:#e6b879;font-weight:700}details{margin-top:12px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:68vh}table{border-collapse:collapse;min-width:2200px;width:100%;font-size:11px}th,td{padding:8px 9px;border-bottom:1px solid #2d3a45;border-left:1px solid #25323d;text-align:right;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}th{position:sticky;top:0;background:#293844;color:#f0c68f;z-index:2}tr:hover td{background:#ffffff08}.row-actions{display:flex;gap:5px}.mini{padding:4px 8px;font-size:10px;border-radius:6px;border:1px solid var(--line);background:#263541;color:var(--text)}.mini.danger{color:#ffadb4;border-color:#75434b}.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;color:var(--muted)}.message{min-height:24px;color:var(--green);font-size:12px}.message.error{color:#f1979f}.form-grid{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:10px}.field input{padding:8px 9px}.field select{padding:8px 9px}.field .custom-value{margin-top:6px}.dropdown-note{display:block;color:#83a6ba;font-size:10px;margin-top:3px}.form-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.form-head h2,.section-title{margin:0;font-size:14px}.note{color:var(--muted);font-size:11px}.gate{position:fixed;inset:0;z-index:20;background:#0c1218f2;display:grid;place-items:center;padding:20px}.gate-box{max-width:440px;width:100%;padding:24px;border:1px solid #42515d;border-radius:16px;background:#1b2731;box-shadow:0 25px 80px #0008}.gate-box h2{margin:0 0 5px;color:var(--amber)}.gate-box p{margin:0 0 16px;color:var(--muted)}.gate-box label{display:block;margin:10px 0 4px}.gate-box button{width:100%;margin-top:14px}.hidden{display:none!important}.pill{display:inline-block;border-radius:99px;padding:2px 8px;background:#233c32;color:#8de0ad;font-size:10px}.loading{opacity:.65;pointer-events:none}
+@media(max-width:1000px){.filter-grid,.form-grid{grid-template-columns:repeat(2,minmax(150px,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:10px}.filter-grid,.form-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.brand h1{font-size:16px}}
+
+/* فرم مناسب ثبت طولانی‌مدت */
+#editCard{scroll-margin-top:14px;padding:clamp(16px,2vw,26px)}
+.form-head{margin-bottom:8px}
+.form-head h2,.section-title{font-size:16px;letter-spacing:-.15px}
+.form-section{grid-column:1/-1;padding:18px;margin-top:8px;border:1px solid #354653;border-radius:14px;background:linear-gradient(145deg,rgba(32,45,56,.72),rgba(20,29,38,.7))}
+.form-section-head{display:flex;align-items:center;gap:11px;margin:0 0 16px;padding-bottom:11px;border-bottom:1px solid #354653}
+.form-section-number{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:10px;background:rgba(216,155,85,.14);border:1px solid rgba(216,155,85,.35);color:#f0bd7d;font-weight:800;font-size:13px}
+.form-section-head strong{display:block;color:#f0c68f;font-size:14px}
+.form-section-head small{display:block;color:#91a1ad;font-size:10px;margin-top:1px}
+.form-section-grid{display:grid;grid-template-columns:repeat(3,minmax(210px,1fr));gap:16px 14px}
+.field{min-width:0;padding:2px}
+.field label{font-size:12px!important;font-weight:700;color:#d4dde4!important;margin:0 0 7px!important;line-height:1.8;min-height:22px}
+.field .input,.field select{min-height:44px;padding:10px 12px!important;border-radius:10px!important;border-color:#415462!important;background:#111b24!important;font-size:13px!important;transition:border-color .15s,box-shadow .15s,background .15s}
+.field .input:hover,.field select:hover{border-color:#647b8b!important;background:#15212b!important}
+.field .input:focus,.field select:focus{border-color:var(--amber)!important;box-shadow:0 0 0 3px rgba(216,155,85,.13)!important}
+.field .input::placeholder{color:#738391}
+.field-hint{display:block;margin:5px 2px 0;color:#8093a1;font-size:10px;line-height:1.7}
+.field-date .input,.field-time .input{direction:ltr;text-align:center;letter-spacing:1.2px;font-family:Consolas,Arial,sans-serif;font-size:15px!important;font-weight:700;font-variant-numeric:tabular-nums}
+.form-actions{position:sticky;bottom:8px;z-index:5;display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px;padding:13px;border:1px solid #455563;border-radius:13px;background:rgba(17,26,34,.96);box-shadow:0 9px 28px #0007;backdrop-filter:blur(12px)}
+.form-actions .btn{min-height:43px;padding-inline:18px}
+.form-actions .btn.primary{box-shadow:0 4px 14px rgba(216,155,85,.19)}
+.form-section-grid .field:has(textarea){grid-column:span 2}
+.field textarea.input{display:block;width:100%;min-height:92px;resize:vertical;line-height:1.9;padding:10px 13px!important;font-family:inherit}
+.field textarea.input:focus{min-height:112px}
+@media(max-width:1050px){.form-section-grid{grid-template-columns:repeat(2,minmax(180px,1fr))}}
+@media(max-width:620px){.form-section{padding:13px}.form-section-grid{grid-template-columns:1fr;gap:12px}.form-section-grid .field:has(textarea){grid-column:auto}.form-actions{bottom:4px}.form-actions .btn{flex:1}}
+
+
+/* DABERIA Comfort UI — copper / midnight palette */
+:root{--bg:#0c141b;--panel:#17232e;--panel2:#1e2d39;--line:#344a59;--text:#edf3f6;--muted:#9fb0bc;--amber:#e4a45d;--green:#74c69d;--red:#ed8490;--blue:#7db8d7;--teal:#65c8c0}
+body{background:radial-gradient(ellipse at 7% 0%,rgba(69,116,139,.19),transparent 29%),radial-gradient(ellipse at 94% 8%,rgba(214,145,73,.13),transparent 25%),linear-gradient(145deg,#0b1218 0%,#101b24 48%,#0c151d 100%);background-attachment:fixed;font-size:14px;line-height:1.85}
+.wrap{max-width:1840px;padding:clamp(14px,2.2vw,32px)}
+.top{padding:15px 18px;border:1px solid rgba(111,145,163,.25);border-radius:18px;background:linear-gradient(110deg,rgba(26,42,54,.93),rgba(19,31,41,.90));box-shadow:0 14px 36px #0003;backdrop-filter:blur(14px)}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#e8b477,#a86530);border:1px solid #f0c994;color:#17222b;box-shadow:0 7px 22px #c17b3c33;font-size:20px}
+.brand h1{font-size:21px;letter-spacing:-.4px}.brand p{font-size:12px;color:#adbfca}
+.card{padding:clamp(15px,1.6vw,22px);border-radius:18px;border-color:rgba(109,139,157,.26);background:linear-gradient(145deg,rgba(25,39,51,.96),rgba(19,30,40,.96));box-shadow:0 12px 34px rgba(0,0,0,.20)}
+.stats{gap:12px}.stat{min-height:88px;padding:15px 16px;border-radius:14px;background:linear-gradient(145deg,#1d2c38,#17242e);border-color:#344b5a;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;inset:auto -22px -40px auto;width:110px;height:110px;border-radius:50%;background:rgba(226,164,93,.055)}.stat small{font-size:12px;color:#aebec8}.stat strong{font-size:25px;color:#f0b978;position:relative;z-index:1}
+.section-title{font-size:16px!important;font-weight:800;color:#f0f4f6}.note{font-size:12px;line-height:1.9;color:#a9b9c4}
+.btn{border-radius:11px;padding:9px 14px;min-height:40px;border-color:#415968;background:linear-gradient(145deg,#263946,#1d2d39);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,filter .16s ease}.btn:hover{transform:translateY(-1px);border-color:#7893a4;box-shadow:0 7px 18px #0003;filter:brightness(1.08)}.btn:active{transform:translateY(0)}.btn.primary{background:linear-gradient(135deg,#f0bd7c,#d78e45);border-color:#e9b273;color:#1b252d;box-shadow:0 7px 18px rgba(216,145,69,.18)}.btn.primary:hover{box-shadow:0 9px 24px rgba(216,145,69,.30)}
+.input,select{border-radius:11px;border-color:#405968;background:#101c25;padding:11px 13px;min-height:43px}.input:focus,select:focus{border-color:#e6ad6b;box-shadow:0 0 0 3px rgba(230,173,107,.13)}
+#newRecord{font-weight:800;padding-inline:18px;min-height:44px;box-shadow:0 6px 18px rgba(216,145,69,.17)}
+#editCard{border-color:rgba(220,164,102,.48);background:linear-gradient(145deg,rgba(27,43,55,.98),rgba(17,29,39,.99));box-shadow:0 16px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.025);animation:formAppear .24s ease-out}
+@keyframes formAppear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+#editCard .form-head{padding-bottom:15px;margin-bottom:13px;border-bottom:1px solid rgba(124,153,169,.22)}
+#formTitle{font-size:19px!important;color:#ffe0b7}
+.form-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 16px;padding:11px 14px;border:1px solid rgba(105,168,167,.27);border-radius:12px;background:linear-gradient(100deg,rgba(52,113,114,.13),rgba(216,155,85,.07));color:#c4d4dc;font-size:12px}
+.form-intro .intro-tag{display:inline-flex;align-items:center;gap:7px;color:#9fe0d0;font-weight:800}.form-intro .intro-tip{color:#b8c5cc}
+.form-section{padding:clamp(15px,1.6vw,22px);margin-top:13px;border-color:rgba(100,133,152,.30);border-radius:16px;background:linear-gradient(145deg,rgba(34,51,64,.72),rgba(18,31,42,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.form-section-head{margin-bottom:17px;padding-bottom:12px;border-bottom:1px solid rgba(122,153,171,.20)}
+.form-section-number{width:36px;height:36px;flex-basis:36px;border-radius:12px;background:linear-gradient(145deg,rgba(231,173,108,.26),rgba(153,92,47,.13));border-color:rgba(236,177,111,.48);color:#ffd09a;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.form-section-head strong{font-size:15px;color:#f2c58f}.form-section-head small{font-size:11px;color:#a5b6c1}
+.form-section-grid{gap:17px 16px}
+.field{padding:3px;border-radius:12px;transition:background .18s ease}.field:focus-within{background:rgba(93,147,161,.065)}
+.field label{font-size:12px!important;color:#dbe5ea!important;margin-bottom:6px!important}
+.field .input,.field select{min-height:47px;padding:11px 13px!important;border-radius:11px!important;border-color:#405866!important;background:#0f1b24!important;font-size:13px!important}
+.field .input:hover,.field select:hover{border-color:#6a8798!important;background:#14232d!important}
+.field .input:focus,.field select:focus{border-color:#e6ad6b!important;box-shadow:0 0 0 3px rgba(230,173,107,.13)!important;background:#14232d!important}
+.field-hint{font-size:10px;color:#8da4b2;margin-top:5px}
+.form-actions{bottom:10px;padding:13px 15px;border-radius:15px;border-color:rgba(219,166,103,.42);background:rgba(12,22,30,.94);box-shadow:0 12px 28px rgba(0,0,0,.38);backdrop-filter:blur(16px)}
+.form-actions .btn{min-height:47px;padding-inline:22px;font-weight:700}
+#saveMessage{font-size:12px;font-weight:700;min-width:190px}
+.message.error{color:#ff9ca5}
+.table-wrap{border-radius:13px;border-color:#344c5b}th{background:#2a3d4a;color:#ffd09a;font-size:11px}td{font-size:11px}
+.pill{padding:5px 11px;background:rgba(76,151,117,.19);border:1px solid rgba(103,190,145,.25);color:#a6e6c3;font-size:11px}
+#loginBtn{min-height:45px}
+@media(max-width:1050px){.form-section-grid{grid-template-columns:repeat(2,minmax(180px,1fr))}}
+@media(max-width:620px){.top{padding:12px}.brand h1{font-size:17px}.form-section-grid{grid-template-columns:1fr}.form-intro{align-items:flex-start}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* هشدار کد درخواست تکراری؛ صرفاً اطلاع‌رسانی است و ثبت را مسدود نمی‌کند */
+.field-code-duplicate .input{border-color:#ef727d!important;background:linear-gradient(120deg,rgba(112,35,46,.38),rgba(42,27,34,.82))!important;color:#ffe5e7!important;box-shadow:0 0 0 3px rgba(239,114,125,.15),0 7px 22px rgba(120,35,48,.12)!important}
+.field-code-duplicate label{color:#ffb7bd!important}
+.code-duplicate-status{display:block;min-height:23px;margin:6px 3px 0;padding:3px 9px;border-radius:8px;font-size:11px;line-height:1.8;color:#91a7b5;background:rgba(112,133,148,.09);border:1px solid transparent}
+.code-duplicate-status.duplicate{color:#ffc1c6;background:rgba(183,54,69,.16);border-color:rgba(239,114,125,.43);font-weight:800}
+.code-duplicate-status.unique{color:#9be0b6;background:rgba(64,145,99,.12);border-color:rgba(105,177,138,.25)}
+.code-duplicate-status.checking{color:#f0c68f;background:rgba(216,155,85,.10);border-color:rgba(216,155,85,.2)}
+
+
+/* Fast-entry ergonomics: searchable suggestions and clear keyboard focus */
+.quick-list-input{padding-left:42px!important;background-image:linear-gradient(45deg,transparent 50%,#e4a45d 50%),linear-gradient(135deg,#e4a45d 50%,transparent 50%)!important;background-position:calc(100% - 20px) 19px,calc(100% - 14px) 19px!important;background-size:6px 6px,6px 6px!important;background-repeat:no-repeat!important}
+.field:focus-within{position:relative;z-index:2}
+.field:focus-within label{color:#f2c58e!important}
+#recordFields input:focus-visible,#recordFields select:focus-visible,#recordFields textarea:focus-visible{outline:2px solid rgba(228,164,93,.65);outline-offset:2px}
+.time-match-panel{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;background:rgba(18,30,40,.72);padding:12px 14px;margin-top:2px}
+.time-match-panel[hidden]{display:none!important}
+.time-match-title{font-weight:800;color:var(--text);margin-bottom:8px}
+.time-match-note{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.9}
+.time-match-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;margin-top:7px;flex-wrap:wrap}
+.time-match-label{font-size:13px;color:var(--text);font-weight:700}
+.time-match-values{font-size:12px;color:var(--muted)}
+.time-match-status{font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.time-match-status.pending{color:#e8c27b;background:rgba(190,145,55,.13)}
+.time-match-status.ok{color:#77d5a5;background:rgba(55,155,105,.15)}
+.time-match-status.bad{color:#ff9292;background:rgba(205,75,75,.15)}
+
+.field-quick-search .field-hint{min-height:1.7em}
+
+
+/* Reliable keyboard navigation and visible focus tracking */
+#recordForm .field input:focus-visible,
+#recordForm .field select:focus-visible,
+#recordForm .field textarea:focus-visible,
+#recordForm .form-actions button:focus-visible{
+  outline:3px solid #f0b978!important;
+  outline-offset:3px!important;
+  border-color:#f0b978!important;
+  box-shadow:0 0 0 5px rgba(240,185,120,.16),0 8px 24px rgba(0,0,0,.22)!important;
+}
+#recordForm .field.keyboard-current{
+  z-index:3;
+  border-radius:13px;
+  background:rgba(228,164,93,.075);
+  box-shadow:inset 0 0 0 1px rgba(228,164,93,.26);
+}
+#recordForm [data-keyboard-focus]{scroll-margin-top:125px;scroll-margin-bottom:145px}
+.keyboard-position{
+  display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:4px 10px;
+  border:1px solid rgba(228,164,93,.28);border-radius:999px;
+  background:rgba(228,164,93,.09);color:#f3c48e;font-size:11px;font-weight:800;
+}
+#recordForm .form-intro{row-gap:8px}
+
+.master-export-box{margin-top:14px;padding:14px;border:1px solid rgba(111,145,163,.25);border-radius:12px;background:linear-gradient(135deg,rgba(18,31,42,.9),rgba(27,42,54,.75))}
+.master-export-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}.master-export-title strong{color:#f0c38e;font-size:13px}
+.master-export-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.master-export-row .input{flex:1;min-width:280px;direction:ltr;text-align:left;font-family:Consolas,Arial,sans-serif}
+.master-export-status{min-height:24px;margin:8px 0;color:#83d3aa;font-size:12px}.master-export-status.error{color:#f1979f}
+@media(max-width:650px){.master-export-row .input{min-width:100%}.master-export-row .btn{flex:1}}
+
+
+/* DABERIA 2.2.6 — Search & Entry first workspace redesign */
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#recordsWorkspace{display:grid;gap:14px}
+#recordsWorkspace>.card{margin:0}
+.top{position:sticky;top:8px;z-index:30;margin-bottom:14px;padding:11px 16px;border-radius:16px;backdrop-filter:blur(18px);background:rgba(17,29,39,.94);box-shadow:0 12px 30px #0005}
+.top .logo{width:42px;height:42px;border-radius:13px;font-size:17px}
+.top .brand h1{font-size:18px}
+.top .brand p{font-size:11px}
+.top-actions{align-items:center;gap:7px}
+.top-actions .btn{min-height:36px;padding:7px 11px;font-size:11px}
+.top-actions .pill{white-space:nowrap}
+.work-hero{position:relative;overflow:hidden;padding:clamp(18px,2.2vw,28px)!important;border-color:rgba(222,164,100,.34)!important;background:radial-gradient(ellipse at 8% -10%,rgba(89,157,169,.17),transparent 34%),radial-gradient(ellipse at 92% 0%,rgba(226,164,93,.17),transparent 28%),linear-gradient(125deg,#1b2b37 0%,#172530 55%,#1a2832 100%)!important}
+.work-hero:after{content:"";position:absolute;left:-55px;bottom:-120px;width:240px;height:240px;border:1px solid rgba(224,173,116,.10);border-radius:50%;box-shadow:0 0 0 22px rgba(224,173,116,.025),0 0 0 48px rgba(224,173,116,.018);pointer-events:none}
+.hero-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;position:relative;z-index:1}
+.hero-eyebrow{font:800 9px/1.4 Arial,sans-serif;letter-spacing:2px;color:#c99b6b;text-transform:uppercase;margin-bottom:5px}
+.hero-heading h2{margin:0;color:#f3f6f7;font-size:clamp(19px,2vw,25px);letter-spacing:-.5px}
+.hero-heading p{margin:4px 0 0;color:#aabac4;font-size:12px}
+.hero-counts{display:flex;gap:8px;flex:0 0 auto}
+.count-chip{min-width:108px;padding:8px 12px;border:1px solid rgba(152,181,194,.22);border-radius:11px;background:rgba(7,17,24,.28);display:flex;flex-direction:column;gap:1px}
+.count-chip span{font-size:10px;color:#a9bac4}.count-chip strong{font-size:20px;line-height:1.3;color:#f0bd7e;font-variant-numeric:tabular-nums}
+.primary-work-row{display:grid;grid-template-columns:minmax(300px,1fr) auto;gap:14px;align-items:end;margin-top:21px;position:relative;z-index:2}
+.quick-search-wrap>label{display:block;font-size:12px;font-weight:800;color:#e6edf0;margin:0 0 7px}
+.quick-search-line{display:flex;align-items:stretch;gap:8px}
+.quick-search-input-wrap{position:relative;flex:1;min-width:150px}
+.quick-search-input-wrap .input{height:48px;padding:10px 42px 10px 13px!important;border-radius:12px!important;background:#0d1821!important;border-color:#526a79!important;font-size:14px!important;box-shadow:inset 0 1px 3px #0004}
+.quick-search-input-wrap .input:focus{border-color:#e7ad70!important;box-shadow:0 0 0 3px rgba(231,173,112,.15)!important}
+.quick-search-input-wrap .input::placeholder{color:#8295a2}
+.search-symbol{position:absolute;right:13px;top:4px;font-size:27px;line-height:36px;color:#d5a36d;pointer-events:none}
+.quick-search-line .btn{min-height:48px;padding-inline:18px;border-radius:12px}
+.quick-search-line .search-submit{min-width:104px}
+.quick-search-line .clear-search{background:#273844;border-color:#526674;color:#c9d4da}
+.search-section-label{display:block;font-size:12px;font-weight:800;color:#e6edf0;margin:0 0 7px}
+.quick-search-line .quick-search-input-wrap{flex:1 1 220px;min-width:170px}
+.quick-search-line .quick-search-input-wrap .input{width:100%;height:48px;padding:10px 42px 10px 13px!important;border-radius:12px!important;background:#0d1821!important;border-color:#526a79!important;font-size:14px!important;box-shadow:inset 0 1px 3px #0004}
+.quick-search-line .quick-search-input-wrap .input:focus{border-color:#e7ad70!important;box-shadow:0 0 0 3px rgba(231,173,112,.15)!important}
+.quick-search-line .quick-search-input-wrap .input::placeholder{color:#8295a2}
+
+#searchTip{display:block;margin:5px 3px 0;color:#8296a4;font-size:10px}
+.new-record-cta{height:76px;min-width:205px;padding:10px 18px!important;display:flex;align-items:center;justify-content:center;gap:11px;border-radius:14px!important;box-shadow:0 10px 25px rgba(214,145,69,.17)!important}
+.new-record-cta .plus-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(31,39,43,.12);font-size:25px;line-height:1}
+.new-record-cta strong{display:block;font-size:14px}.new-record-cta small{display:block;font-size:10px;font-weight:500;opacity:.75;margin-top:1px}
+.hero-bottom-line{display:flex;align-items:center;gap:7px;margin-top:14px;padding-top:11px;border-top:1px solid rgba(155,181,194,.13);color:#91a5b2;font-size:10px;position:relative;z-index:1}
+.hero-online-dot{width:7px;height:7px;border-radius:50%;background:#71c69a;box-shadow:0 0 0 4px rgba(113,198,154,.1)}
+.hero-shortcut{margin-right:auto;color:#718897}
+.workspace-message{min-height:0;margin-top:4px;padding:0;font-size:11px}.workspace-message:not(:empty){padding:8px 10px;border-radius:9px;background:rgba(116,198,157,.08)}
+.advanced-search-card{padding:0!important;overflow:hidden}
+.advanced-filters{margin:0!important}
+.advanced-filters>summary,.excel-tools-card>details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;cursor:pointer;user-select:none}
+.advanced-filters>summary::-webkit-details-marker,.excel-tools-card>details>summary::-webkit-details-marker,.master-settings-details>summary::-webkit-details-marker{display:none}
+.summary-main{display:flex;align-items:center;gap:11px;min-width:0}
+.summary-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;color:#e9b77e;background:rgba(228,164,93,.11);border:1px solid rgba(228,164,93,.20);font-size:18px}
+.summary-main strong{display:block;color:#e5edf1;font-size:12px}.summary-main small{display:block;color:#8fa2ae;font-size:10px;margin-top:1px}
+.summary-action{display:inline-flex;align-items:center;gap:8px;color:#cba071;font-size:10px;white-space:nowrap}
+.chevron{display:inline-block;font-size:17px;transition:transform .18s ease}.advanced-filters[open]>summary .chevron,.excel-tools-card>details[open]>summary .chevron,.master-settings-details[open]>summary .chevron{transform:rotate(180deg)}
+.advanced-filter-body{padding:0 17px 16px;border-top:1px solid rgba(117,145,160,.14)}
+.advanced-filter-body .filter-grid{grid-template-columns:repeat(4,minmax(150px,1fr));gap:9px}
+.advanced-filter-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(117,145,160,.14)}
+.advanced-filter-foot .btn{min-height:36px;padding:7px 15px}
+.records-card{padding:16px!important}
+.records-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.records-head h2{margin:0!important;font-size:17px!important}
+.records-head .note{margin:3px 0 0;font-size:10px}
+.records-hint{padding:5px 9px;border-radius:8px;background:rgba(102,151,170,.09);border:1px solid rgba(102,151,170,.16);font-size:10px;color:#91a8b6;white-space:nowrap}
+.table-wrap{max-height:56vh!important;border-radius:12px!important}
+.records-card .pager{padding-top:9px;margin-top:8px;border-top:1px solid rgba(117,145,160,.13)}
+.excel-tools-card{padding:0!important;overflow:hidden}
+.excel-tools-card>details{margin:0!important}
+.excel-tools-body{padding:15px 17px 17px;border-top:1px solid rgba(117,145,160,.14)}
+.excel-actions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.excel-action-item{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:9px;padding:12px;border:1px solid rgba(117,145,160,.18);border-radius:12px;background:rgba(11,22,30,.34)}
+.excel-action-icon{grid-row:span 2;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(102,151,170,.12);color:#9fc1d1;font-size:18px}
+.excel-action-item>div:nth-child(2){min-width:0}.excel-action-item strong{display:block;color:#dbe5ea;font-size:11px}.excel-action-item small{display:block;color:#899eaa;font-size:9px;line-height:1.7;margin-top:2px}
+.excel-action-item .btn{grid-column:2;justify-self:start;min-height:33px;padding:5px 11px;font-size:10px;margin-top:3px}
+.master-settings-details{margin-top:13px!important;border:1px solid rgba(117,145,160,.18);border-radius:11px;overflow:hidden}
+.master-settings-details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;cursor:pointer;background:rgba(10,20,28,.30)}
+.master-settings-details .master-export-box{margin:0;border:0;border-top:1px solid rgba(117,145,160,.14);border-radius:0;background:rgba(10,20,28,.20)}
+.excel-schema-note{margin-top:11px;color:#7e929e;font-size:10px}
+#editCard{margin-top:0}
+#editCard .form-head{position:sticky;top:75px;z-index:12;padding:12px 14px;margin:-4px -4px 14px;border-radius:12px;border:1px solid rgba(117,145,160,.18);background:rgba(19,31,41,.96);backdrop-filter:blur(14px)}
+#editCard .form-head .note{max-width:800px}
+.back-to-list{border-color:rgba(228,164,93,.35);color:#efc28e}
+body.record-mode .top{margin-bottom:10px}
+body.record-mode #editCard{scroll-margin-top:84px}
+#editCard .form-intro{position:sticky;top:145px;z-index:11;padding:7px 10px;border:1px solid rgba(117,145,160,.14);border-radius:10px;background:rgba(19,31,41,.94);backdrop-filter:blur(10px)}
+@media(max-width:1050px){.advanced-filter-body .filter-grid{grid-template-columns:repeat(3,minmax(140px,1fr))}.excel-actions-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.hero-heading{flex-direction:column}.hero-counts{width:100%}.count-chip{flex:1}.primary-work-row{grid-template-columns:1fr}.new-record-cta{height:54px;min-width:0;justify-content:center}.new-record-cta .plus-mark{width:28px;height:28px}.advanced-filter-body .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{position:relative;top:auto}}
+@media(max-width:680px){.quick-search-line{display:grid;grid-template-columns:1fr 1fr}.quick-search-line .quick-search-input-wrap{grid-column:1/-1;min-width:0}.quick-search-line .search-submit,.quick-search-line .clear-search{width:100%}}
+@media(max-width:540px){.wrap{padding:10px}.top-actions{width:100%;justify-content:flex-start}.top-actions .btn{flex:1}.records-head{align-items:flex-start;flex-direction:column}.hero-shortcut{display:none}.count-chip{min-width:0}}
+@media(prefers-reduced-motion:reduce){.btn,.chevron{transition:none!important;scroll-behavior:auto!important}}
+
+
+
+/* DABERIA 2.2.8 — keep the page inside the browser viewport.
+   The request table remains horizontally scrollable inside its own frame. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-width:0}
+.wrap{width:100%;min-width:0;max-width:1840px}
+#app{width:100%;min-width:0;max-width:100%}
+#recordsWorkspace{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+#recordsWorkspace>.card,
+#recordsWorkspace>section,
+#recordsWorkspace .work-hero,
+#recordsWorkspace .records-card{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+#recordsWorkspace .primary-work-row{grid-template-columns:minmax(0,1fr) auto;min-width:0}
+#recordsWorkspace .quick-search-wrap{min-width:0}
+#recordsWorkspace .records-head,
+#recordsWorkspace .records-head>div{min-width:0}
+#recordsWorkspace .table-wrap{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto!important;
+  overflow-y:auto!important;
+  overscroll-behavior-x:contain;
+}
+#recordsWorkspace .table-wrap table{min-width:2200px;width:100%}
+@media(max-width:760px){
+  #recordsWorkspace .primary-work-row{grid-template-columns:minmax(0,1fr)}
+}
+
+
+/* Edit/new record parity and permanently accessible save bar. */
+#recordForm{display:flex;flex-direction:column;min-width:0;overflow:visible}
+#recordFields{width:100%;min-width:0}
+#recordForm .form-actions{position:sticky;bottom:max(8px,env(safe-area-inset-bottom));z-index:40;width:100%;min-width:0;align-self:stretch;isolation:isolate}
+#recordForm #saveRecordBtn{display:inline-flex;visibility:visible;align-items:center;justify-content:center;min-width:164px;opacity:1;white-space:normal}
+#recordForm #saveRecordBtn:disabled{opacity:.72;filter:saturate(.8)}
+#recordForm .form-actions #saveMessage{flex:1 1 240px;min-width:min(100%,220px)}
+@media(max-width:620px){#recordForm .form-actions{position:sticky;bottom:max(4px,env(safe-area-inset-bottom));z-index:40;padding:10px;gap:7px}#recordForm #saveRecordBtn{min-width:0;flex:1 1 100%}#recordForm #resetRecordBtn{flex:1 1 100%}}
+</style>
+
+<style id="daberiacom-custom-combobox">
+/* Chromium/WebView2 uses a native white datalist popup. Replace it with an
+   in-page midnight/plum menu so the desktop window matches the themed form. */
+.field-quick-search{position:relative}
+.field-quick-search:focus-within{z-index:120!important}
+.quick-suggest-wrap{position:relative;z-index:1}
+.quick-suggest-wrap .quick-list-input{padding-left:42px!important}
+.quick-suggest-wrap textarea.quick-list-input{min-height:88px;resize:vertical;line-height:1.8;padding-top:10px!important;padding-bottom:10px!important;background-position:calc(100% - 20px) 19px,calc(100% - 14px) 19px!important}
+.quick-suggestions[hidden]{display:none!important}
+.quick-suggestions{
+  position:absolute;top:calc(100% + 7px);right:0;left:0;z-index:150;
+  max-height:min(290px,42vh);overflow:auto;overscroll-behavior:contain;
+  padding:8px;border:1px solid rgba(177,153,207,.35);border-radius:16px;
+  background:linear-gradient(145deg,rgba(53,48,66,.985),rgba(39,36,49,.99));
+  box-shadow:0 18px 42px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.045);
+  backdrop-filter:blur(16px);direction:rtl;scrollbar-width:thin;
+  scrollbar-color:#8a78a6 #332f3b;
+}
+.quick-suggestion-option{
+  display:flex;align-items:center;gap:8px;width:100%;min-height:36px;
+  margin:2px 0;padding:7px 12px;border:0;border-radius:999px;
+  background:transparent;color:#eee8f5;text-align:right;
+  font:inherit;font-size:12px;line-height:1.7;cursor:pointer;
+  transition:background .12s ease,color .12s ease,transform .12s ease;
+}
+.quick-suggestion-option::before{
+  content:"";width:5px;height:5px;flex:0 0 5px;border-radius:50%;
+  background:rgba(173,151,207,.52);opacity:.75;
+}
+.quick-suggestion-option:hover,
+.quick-suggestion-option.is-active{
+  background:linear-gradient(100deg,#8975ad,#76649b);
+  color:#fff;box-shadow:0 3px 12px rgba(13,9,22,.18);
+}
+.quick-suggestion-option:hover::before,
+.quick-suggestion-option.is-active::before{background:#f4d39d;opacity:1}
+.quick-suggestion-empty{
+  padding:11px 12px;border-radius:11px;color:#c4bacf;
+  font-size:11px;text-align:center;line-height:1.8;
+}
+.quick-suggestion-count{
+  margin:6px 5px 2px;padding-top:7px;border-top:1px solid rgba(211,195,230,.12);
+  color:#b6aabe;font-size:10px;text-align:center;
+}
+.quick-suggestions::-webkit-scrollbar{width:9px}
+.quick-suggestions::-webkit-scrollbar-track{background:#302c38;border-radius:9px}
+.quick-suggestions::-webkit-scrollbar-thumb{background:#8975a3;border:2px solid #302c38;border-radius:9px}
+@media(forced-colors:active){
+  .quick-suggestions{border:1px solid CanvasText;background:Canvas;color:CanvasText}
+  .quick-suggestion-option{color:CanvasText}
+  .quick-suggestion-option.is-active{background:Highlight;color:HighlightText}
+}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <div class="logo">DA</div><h2>ورود به مدیریت اطلاعات DABERIA Personal</h2>
+    <p>با حساب شخصی مدیر برنامه وارد شوید. این نسخه فقط روی همین کامپیوتر اجرا می‌شود.</p>
+    <label for="username">نام کاربری</label><input id="username" class="input" autocomplete="username">
+    <label for="password">رمز عبور</label><input id="password" class="input" type="password" autocomplete="current-password">
+    <button class="btn primary" id="loginBtn">ورود</button><div class="message error" id="loginMessage"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px"><a href="/dashboard" style="color:#d9ad75">ورود به داشبورد تحلیلی</a><a href="/?welcome=1" style="color:#9bb4c2">صفحه آغاز DABERIA</a></div>
+    <small style="display:block;margin-top:18px;color:#8296a3">طراحی، توسعه و مالکیت: Eng. Davood Bagheri</small>
+  </div>
+</div>
+<div class="wrap" id="app" hidden>
+  <header class="top">
+    <div class="brand"><div class="logo">DA</div><div><h1>DABERIA | مرکز درخواست‌های نت</h1><p>جست‌وجوی سریع، ثبت و پیگیری درخواست‌ها · Eng. Davood Bagheri</p></div></div>
+    <div class="top-actions"><span class="pill" id="userLabel">کاربر</span><button class="btn" onclick="location.href='/?welcome=1'">صفحه آغاز DABERIA</button><button class="btn" onclick="location.href='/dashboard'">داشبورد تحلیلی</button><button class="btn" id="logoutBtn">خروج از حساب</button><button class="btn danger" type="button" data-daberia-exit>⏻ خروج امن از برنامه</button></div>
+  </header>
+  <main id="recordsWorkspace">
+    <section class="work-hero card" aria-label="ثبت و جست‌وجوی درخواست‌ها">
+      <div class="hero-heading">
+        <div>
+          <div class="hero-eyebrow">DABERIA · WORKSPACE</div>
+          <h2>مرکز ثبت و پیگیری درخواست‌ها</h2>
+          <p>جست‌وجو فقط بر اساس کد درخواست و محل اصلی دستگاه انجام می‌شود.</p>
+        </div>
+        <div class="hero-counts">
+          <div class="count-chip"><span>کل درخواست‌ها</span><strong id="totalCount">۰</strong></div>
+          <div class="count-chip"><span>نتایج جست‌وجو</span><strong id="filteredCount">۰</strong></div>
+        </div>
+      </div>
+      <div class="primary-work-row">
+        <div class="quick-search-wrap">
+          <label class="search-section-label">جست‌وجو بر اساس دو مشخصه</label>
+          <div class="quick-search-line">
+            <div class="quick-search-input-wrap"><span class="search-symbol" aria-hidden="true">⌕</span><label class="sr-only" for="requestCodeSearch">کد درخواست</label><input id="requestCodeSearch" class="input" placeholder="کد درخواست" autocomplete="off" aria-describedby="searchTip"></div>
+            <div class="quick-search-input-wrap"><span class="search-symbol" aria-hidden="true">⌖</span><label class="sr-only" for="mainLocationSearch">محل اصلی دستگاه</label><input id="mainLocationSearch" class="input" placeholder="محل اصلی دستگاه" autocomplete="off" aria-describedby="searchTip"></div>
+            <button class="btn primary search-submit" id="searchBtn" type="button">جست‌وجو</button>
+            <button class="btn clear-search" id="clearFilters" type="button">پاک‌کردن</button>
+          </div>
+          <small id="searchTip">هر کدام از دو فیلد را جداگانه یا هر دو را با هم وارد کن؛ با تایپ، نتایج به‌روز می‌شوند.</small>
+        </div>
+        <button class="btn primary new-record-cta" id="newRecord" type="button"><span class="plus-mark">＋</span><span><strong>ثبت رکورد جدید</strong><small>شروع ثبت درخواست</small></span></button>
+      </div>
+      <div class="hero-bottom-line">
+        <span class="hero-online-dot"></span><span>پایگاه اطلاعات محلی آماده است</span>
+        <span class="hero-shortcut">میانبر: Enter برای جست‌وجو</span>
+      </div>
+      <span id="dataLocation" class="sr-only">D:\سرور مرکزی داشبورد</span>
+      <div class="message workspace-message" id="importMessage" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card records-card">
+      <div class="records-head">
+        <div><div class="hero-eyebrow">RECORDS</div><h2 class="section-title">فهرست درخواست‌ها</h2><p class="note">برای مشاهده جزئیات، ویرایش یا حذف هر رکورد از ستون عملیات استفاده کن.</p></div>
+        <span class="records-hint">نمایش <b>۳۵</b> رکورد در هر صفحه</span>
+      </div>
+      <div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+      <div class="pager"><span id="pageInfo">صفحه ۱</span><div class="tools"><button class="btn" id="prevPage">قبلی</button><button class="btn" id="nextPage">بعدی</button></div></div>
+    </section>
+
+    <section class="card excel-tools-card">
+      <details id="excelToolsDetails">
+        <summary><span class="summary-main"><span class="summary-icon">⇄</span><span><strong>ابزارهای اکسل</strong><small>ورود فایل، خروجی فیلترشده و به‌روزرسانی فایل مرجع</small></span></span><span class="summary-action">بازکردن ابزارها <span class="chevron">⌄</span></span></summary>
+        <div class="excel-tools-body">
+          <div class="excel-actions-grid">
+            <div class="excel-action-item"><div class="excel-action-icon">⇧</div><div><strong>ورود و ادغام اکسل</strong><small>رکوردهای جدید اضافه و رکوردهای منطبق به‌روزرسانی می‌شوند.</small></div><label class="btn" for="excelFile">انتخاب فایل اکسل</label><input id="excelFile" type="file" accept=".xlsx" hidden></div>
+            <div class="excel-action-item"><div class="excel-action-icon">⇩</div><div><strong>خروجی از نتایج فعلی</strong><small>فقط رکوردهای فیلترشده را در یک فایل جداگانه دانلود کن.</small></div><button class="btn" id="exportFiltered" type="button">دانلود خروجی فیلترشده</button></div>
+            <div class="excel-action-item"><div class="excel-action-icon">⟳</div><div><strong>به‌روزرسانی فایل مرجع</strong><small>تمام اطلاعات فعلی را در همان فایل اکسل ذخیره می‌کند.</small></div><button class="btn primary" id="exportAll" type="button">به‌روزرسانی فایل کامل</button></div>
+          </div>
+          <details class="master-settings-details">
+            <summary><span class="summary-main"><span class="summary-icon">⚙</span><span><strong>تنظیم مسیر فایل اکسل مرجع</strong><small>این مسیر فقط برای خروجی اکسل است و مسیر پایگاه داده را تغییر نمی‌دهد.</small></span></span><span class="summary-action">تنظیم مسیر <span class="chevron">⌄</span></span></summary>
+            <div class="master-export-box" id="masterExportBox">
+              <div class="master-export-title"><strong>فایل اکسل مرجع روزانه</strong><span class="note">هر بار از روی اطلاعات فعلی پایگاه داده بازسازی می‌شود؛ ردیف تکراری به انتهای فایل اضافه نمی‌شود.</span></div>
+              <div class="master-export-row"><input class="input" id="masterExportPath" type="text" dir="ltr" spellcheck="false" placeholder="D:\Reports\DABERIA_Master.xlsx"><button class="btn" id="saveMasterExportPath" type="button">ذخیره مسیر</button></div>
+              <div class="master-export-status" id="masterExportStatus" role="status" aria-live="polite">در حال خواندن مسیر ذخیره...</div>
+              <div class="note">پیش از جایگزینی فایل موجود، نسخه پشتیبان تهیه می‌شود. هنگام به‌روزرسانی، فایل اکسل را ببند.</div>
+            </div>
+          </details>
+          <div class="note excel-schema-note">فایل ورودی باید XLSX باشد و نام و ترتیب ۳۹ ستون اصلی را حفظ کند.</div>
+        </div>
+      </details>
+    </section>
+  </main>
+  <section class="card" id="editCard">
+    <div class="form-head"><div><h2 class="section-title" id="formTitle">ثبت رکورد جدید</h2><div class="note">فرم ثبت درخواست · همه فیلدها اختیاری‌اند. تاریخ جمع‌آوری خودکار ثبت می‌شود و سال سایر تاریخ‌ها تکمیل می‌شود؛ ساعت‌ها با قالب ۲۴ ساعته هستند.</div></div><button class="btn back-to-list" id="cancelEdit" type="button">← بازگشت به فهرست</button></div>
+    <form id="recordForm"><div class="form-intro"><span class="intro-tag">✦ ثبت سریع درخواست <span class="pill">۳ مرحله</span></span><span class="intro-tip">همه فیلدها اختیاری هستند · با Tab به فیلد بعدی و با Shift + Tab به فیلد قبلی بروید.</span><span class="keyboard-position" id="keyboardPosition" aria-live="polite">آماده ثبت اطلاعات</span></div><div id="recordFields" class="form-grid" style="margin-top:12px"></div><div class="form-actions"><button class="btn primary" id="saveRecordBtn" type="submit">✓ ذخیره اطلاعات</button><button class="btn" id="resetRecordBtn" type="reset">پاک‌کردن فرم</button><span class="message" id="saveMessage" aria-live="polite"></span></div></form>
+  </section>
+</div>
+<script src="/static/daberia-exit.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+let accessDB=null, loggedUser=null, headers=[], fieldOptions={}, page=1, pages=1, total=0, currentFilters={}, editingId=null, editingOriginalRow=null;
+const PAGE_SIZE=35;
+const canEditRecords=()=>!!(loggedUser&&(loggedUser.root||loggedUser.permissions?.editRecords));
+const canImportExcel=()=>!!(loggedUser&&(loggedUser.root||loggedUser.permissions?.importExcel));
+const canExportExcel=()=>!!(loggedUser&&(loggedUser.root||loggedUser.permissions?.exportData));
+const faNum = n => Number(n||0).toLocaleString('fa-IR');
+const esc = v => String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const headerLabel = i => {
+  const h=headers[i]||`ستون ${i+1}`;
+  if(i===29) return 'ورژن برگه';
+  if(h==='روز') return i===4?'روز ـ تاریخ درخواست':i===12?'روز ـ تحویل به نت':'روز ـ تحویل به متقاضی';
+  if(h==='ماه') return i===5?'ماه ـ تاریخ درخواست':i===13?'ماه ـ تحویل به نت':'ماه ـ تحویل به متقاضی';
+  if(h==='سال') return i===6?'سال ـ تاریخ درخواست':i===14?'سال ـ تحویل به نت':'سال ـ تحویل به متقاضی';
+  return h;
+};
+async function jsonFetch(url, options={}){
+  const res=await fetch(url,options); let data={}; try{data=await res.json()}catch(_){}
+  if(!res.ok) throw new Error(data.error||`خطای سرور (${res.status})`);
+  return data;
+}
+function bytesToBase64(bytes){let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}
+async function deriveHash(password,salt64,iterations=150000){
+  const salt=Uint8Array.from(atob(salt64),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations,hash:'SHA-256'},key,256);
+  return bytesToBase64(new Uint8Array(bits));
+}
+async function login(){
+  const msg=$('loginMessage');msg.textContent='';
+  try{
+    if(!crypto.subtle) throw new Error('مرورگر باید رمزنگاری امن را پشتیبانی کند.');
+    accessDB=await jsonFetch('/api/access');
+    const username=$('username').value.trim().toLowerCase(), password=$('password').value;
+    const user=(accessDB.users||[]).find(u=>String(u.username||'').toLowerCase()===username&&u.active!==false);
+    if(!user) throw new Error('نام کاربری پیدا نشد یا غیرفعال است.');
+    const challenge=await jsonFetch('/api/auth-challenge?username='+encodeURIComponent(user.username));
+    const hash=await deriveHash(password,challenge.salt,Number(challenge.iterations)||150000);
+    const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(hash),c=>c.charCodeAt(0)),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+    const signature=await crypto.subtle.sign('HMAC',key,Uint8Array.from(atob(challenge.nonce),c=>c.charCodeAt(0)));
+    const proof=bytesToBase64(new Uint8Array(signature));
+    await jsonFetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:user.username,challengeId:challenge.challengeId,proof})});
+    loggedUser=user;
+    const p=user.permissions||{};
+    if(!user.root&&!p.importExcel&&!p.editRecords) throw new Error('این حساب مجوز مدیریت اطلاعات اصلی را ندارد.');
+    $('userLabel').textContent=`${user.name||user.username} · ${user.root?'مدیر اصلی':user.role||'کاربر'}`;
+    $('gate').classList.add('hidden');$('app').hidden=false;
+    await init();
+  }catch(err){msg.textContent=err.message||'ورود ناموفق بود.';}
+}
+async function tryExistingSession(){
+  try{
+    accessDB=await jsonFetch('/api/access');
+    const status=await jsonFetch('/api/status');
+    $('dataLocation').textContent=status.data_dir||'D:\\بانک اطلاعاتی محلی داشبورد';
+    const who=await jsonFetch('/api/whoami');
+    loggedUser=who;
+    if(!who.root&&!who.permissions?.importExcel&&!who.permissions?.editRecords) throw new Error('این حساب مجوز مدیریت اطلاعات اصلی را ندارد.');
+    $('userLabel').textContent=`${who.name||who.username} · ${who.root?'مدیر اصلی':who.role||'کاربر'}`;
+    $('gate').classList.add('hidden');$('app').hidden=false;await init();
+  }catch(err){if(loggedUser){$('gate').classList.add('hidden');$('app').hidden=false;showMessage('importMessage','بارگذاری اطلاعات کامل نشد: '+(err.message||String(err)),true);}}
+}
+
+const DROPDOWN_FIELDS = new Set([1,2,7,8,9,10,16,17,18,21,22,23,28,29,30,31,36,37,38]);
+const DATE_FIELDS = new Set([0,33,35]);
+const TIME_FIELDS = new Set([15,27,32,34]);
+const TEXTAREA_FIELDS = new Set([11,19,20]);
+const DATE_GROUPS = [
+  {key:'request',indices:[4,5,6],label:'تاریخ درخواست'},
+  {key:'toNet',indices:[12,13,14],label:'تاریخ تحویل به نت'},
+  {key:'toApplicant',indices:[24,25,26],label:'تاریخ تحویل به متقاضی'}
+];
+const DATE_GROUP_BY_INDEX = new Map();
+DATE_GROUPS.forEach(g=>g.indices.forEach((idx,part)=>DATE_GROUP_BY_INDEX.set(idx,{group:g,part})));
+const DATE_GROUP_PARTS = new Set([...DATE_GROUP_BY_INDEX.keys()]);
+function optionsForField(index){
+  const source=fieldOptions&&fieldOptions[String(index)];
+  if(!Array.isArray(source))return [];
+  const seen=new Set();
+  return source.map(value=>String(value??'').trim()).filter(value=>value&&!seen.has(value)&&seen.add(value));
+}
+const DATE_ORIGINAL = new Map();
+const DATE_DIRTY = new Set();
+const DATE_GROUP_ORIGINAL = new Map();
+const DATE_GROUP_DIRTY = new Set();
+function normalizeDigits(value){return String(value??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));}
+function jalaliToday(){
+  try{
+    const parts=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const get=t=>parts.find(p=>p.type===t)?.value||'';
+    const y=get('year'),m=get('month').padStart(2,'0'),d=get('day').padStart(2,'0');
+    if(/^\d{4,5}$/.test(y)&&/^\d{2}$/.test(m)&&/^\d{2}$/.test(d))return `${y}/${m}/${d}`;
+  }catch(_){}
+  // Fallback based on the Gregorian day of the local system clock.
+  const now=new Date(),gy=now.getFullYear(),gm=now.getMonth()+1,gd=now.getDate();
+  const gdm=[0,31,((gy%4===0&&gy%100!==0)||gy%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
+  let jy=gy-621, days=0;
+  const march=(gy%4===0&&gy%100!==0)||gy%400===0?20:21;
+  let dayOfYear=gd;for(let m=1;m<gm;m++)dayOfYear+=gdm[m];
+  if(gm>3||(gm===3&&gd>=march)){days=dayOfYear-(march-1);}
+  else{jy--;days=dayOfYear+(365-march+1);}
+  let jm,jd;if(days<=186){jm=Math.ceil(days/31);jd=days-(jm-1)*31;}else{days-=186;jm=7+Math.ceil(days/30);jd=days-(Math.ceil(days/30)-1)*30;}
+  return `${jy}/${String(jm).padStart(2,'0')}/${String(jd).padStart(2,'0')}`;
+}
+function maskDate(value){
+  const digits=normalizeDigits(value).replace(/\D/g,'').slice(0,8);
+  if(digits.length<=4)return digits;
+  if(digits.length<=6)return digits.slice(0,4)+'/'+digits.slice(4);
+  return digits.slice(0,4)+'/'+digits.slice(4,6)+'/'+digits.slice(6);
+}
+function maskDateWithFixedYear(value,year){
+  const fixed=String(year||jalaliToday().slice(0,4)).slice(0,4);
+  const digits=normalizeDigits(value).replace(/\D/g,'');
+  // The form pre-fills the Jalali year. The operator only types MMDD.
+  // Pasting a full date with the same year is also accepted.
+  const tail=(digits.startsWith(fixed)?digits.slice(fixed.length):digits).slice(0,4);
+  if(tail.length<=2)return `${fixed}/${tail}`;
+  return `${fixed}/${tail.slice(0,2)}/${tail.slice(2,4)}`;
+}
+function maskTime(value){
+  const digits=normalizeDigits(value).replace(/\D/g,'').slice(0,4);
+  return digits.length<=2?digits:digits.slice(0,2)+':'+digits.slice(2);
+}
+function parseJalaliDate(value){
+  const v=maskDate(value),m=/^(\d{4})\/(\d{2})\/(\d{2})$/.exec(v);
+  if(!m)return null;
+  const y=Number(m[1]),mo=Number(m[2]),d=Number(m[3]);
+  if(y<1300||y>1500||mo<1||mo>12||d<1||d>(mo<=6?31:mo<=11?30:30))return null;
+  return {year:String(y),month:String(mo).padStart(2,'0'),day:String(d).padStart(2,'0'),text:v};
+}
+function timeToText(value){
+  if(value===null||value===undefined||value==='')return '';
+  if(typeof value==='number'&&Number.isFinite(value)){
+    let mins=Math.round((((value%1)+1)%1)*1440);if(mins>=1440)mins=0;
+    return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');
+  }
+  const raw=normalizeDigits(value).trim();
+  const m=/^(\d{1,2}):(\d{1,2})$/.exec(raw);
+  if(m)return String(Number(m[1])).padStart(2,'0')+':'+String(Number(m[2])).padStart(2,'0');
+  if(/^\d+(\.\d+)?$/.test(raw)){
+    const n=Number(raw);if(Number.isFinite(n)&&n>=0&&n<=1){let mins=Math.round((n%1)*1440);if(mins>=1440)mins=0;return String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');}
+  }
+  return maskTime(raw);
+}
+function parseTime(value){
+  const m=/^(\d{2}):(\d{2})$/.exec(maskTime(value));if(!m)return null;
+  const h=Number(m[1]),min=Number(m[2]);
+  if(h>23||min>59)return null;
+  return (h*60+min)/1440;
+}
+function readComparableTime(index){
+  const el=$(`field_${index}`);if(!el)return {raw:'',minutes:null,invalid:false};
+  const raw=normalizeDigits(String(el.value||'').trim());
+  if(!raw)return {raw:'',minutes:null,invalid:false};
+  const m=/^(\d{1,2}):(\d{1,2})$/.exec(raw);
+  if(!m)return {raw,minutes:null,invalid:true};
+  const h=Number(m[1]),min=Number(m[2]);
+  if(h>23||min>59)return {raw,minutes:null,invalid:true};
+  return {raw:String(h).padStart(2,'0')+':'+String(min).padStart(2,'0'),minutes:h*60+min,invalid:false};
+}
+function setTimeMatchStatus(statusId,valuesId,a,b){
+  const status=$(statusId),values=$(valuesId);if(!status||!values)return;
+  values.textContent=`تحویل: ${a.raw||'—'}  |  توقف: ${b.raw||'—'}`;
+  status.className='time-match-status';
+  if(a.invalid||b.invalid){status.classList.add('bad');status.textContent='ساعت نامعتبر';return;}
+  if(a.minutes===null||b.minutes===null){status.classList.add('pending');status.textContent='در انتظار تکمیل هر دو ساعت';return;}
+  if(a.minutes===b.minutes){status.classList.add('ok');status.textContent='✓ منطبق';}
+  else{status.classList.add('bad');status.textContent='✕ عدم انطباق';}
+}
+function updateTimeMatchPanel(){
+  const panel=$('timeMatchPanel');if(!panel)return;
+  const enabled=String($('field_30')?.value||'').trim()==='بله';
+  panel.hidden=!enabled;
+  if(!enabled)return;
+  setTimeMatchStatus('timeMatchNetStatus','timeMatchNetValues',readComparableTime(15),readComparableTime(32));
+  setTimeMatchStatus('timeMatchApplicantStatus','timeMatchApplicantValues',readComparableTime(27),readComparableTime(34));
+}
+function resetProductionReportTracking({inferExisting=false}={}){
+  const report=$('field_30');
+  const cause=$('field_31');
+  const description=$('field_11');
+  const reportValue=String(report?.value||'').trim();
+  if(report)report._lastProductionReportValue=reportValue;
+  if(cause){
+    cause._failureCopyState='inactive';
+    if(inferExisting && reportValue==='بله'){
+      const causeValue=String(cause.value||'');
+      const descriptionValue=String(description?.value||'');
+      // Keep a deliberately different historical cause. Treat it as auto-linked
+      // only when empty or exactly equal to the failure description.
+      if(!causeValue.trim() || causeValue===descriptionValue){
+        if(!causeValue.trim() && descriptionValue)cause.value=descriptionValue;
+        cause._failureCopyState='auto';
+      }else{
+        cause._failureCopyState='manual';
+      }
+    }
+  }
+}
+function handleProductionReportValueChange(){
+  const report=$('field_30');
+  if(!report){updateTimeMatchPanel();return;}
+  const value=String(report.value||'').trim();
+  const previous=report._lastProductionReportValue??'';
+  const cause=$('field_31');
+  const description=$('field_11');
+  // Same behavior in new and edit modes: a transition to «بله» copies the
+  // exact description (including line breaks), and the operator can edit it.
+  if(value==='بله' && previous!=='بله'){
+    if(cause&&description){
+      cause.value=description.value;
+      cause._failureCopyState='auto';
+    }
+  }else if(value!=='بله' && cause){
+    cause._failureCopyState='inactive';
+  }
+  report._lastProductionReportValue=value;
+  updateTimeMatchPanel();
+}
+function syncFailureDescriptionToCause(){
+  const report=$('field_30'),description=$('field_11'),cause=$('field_31');
+  if(!report||!description||!cause)return;
+  if(String(report.value||'').trim()==='بله' && cause._failureCopyState==='auto'){
+    cause.value=description.value;
+  }
+}
+function setSingleDate(index,value){
+  const el=$(`field_${index}`);if(!el)return;
+  delete el.dataset.fixedJalaliYear;
+  const original=value==null?'':String(value);DATE_ORIGINAL.set(index,value==null?null:value);DATE_DIRTY.delete(index);
+  el.value=maskDate(original.replace(/-/g,'/'));
+}
+function setDateGroup(group,values){
+  const el=$(`dategroup_${group.key}`);if(!el)return;
+  delete el.dataset.fixedJalaliYear;
+  const original=(values||[]).slice(0,3);while(original.length<3)original.push(null);
+  DATE_GROUP_ORIGINAL.set(group.key,original);DATE_GROUP_DIRTY.delete(group.key);
+  const [day,month,year]=original.map(v=>v==null?'':String(v).trim());
+  el.value=(year||month||day)?`${year}${month?'/'+month.padStart(2,'0'):''}${day?'/'+day.padStart(2,'0'):''}`:'';
+}
+function applyManualDateYearDefaults(){
+  const year=(jalaliToday().split('/')[0]||'1405').slice(0,4);
+  DATE_GROUPS.forEach(group=>{
+    const el=$(`dategroup_${group.key}`);if(!el)return;
+    DATE_GROUP_ORIGINAL.set(group.key,[null,null,null]);DATE_GROUP_DIRTY.delete(group.key);
+    el.dataset.fixedJalaliYear=year;el.value=`${year}/`;
+  });
+  [33,35].forEach(index=>{
+    const el=$(`field_${index}`);if(!el)return;
+    DATE_ORIGINAL.set(index,null);DATE_DIRTY.delete(index);
+    el.dataset.fixedJalaliYear=year;el.value=`${year}/`;
+  });
+}
+function applyEditDateYearDefaults(){
+  const year=(jalaliToday().split('/')[0]||'1405').slice(0,4);
+  // In edit mode, never replace an existing historical date. Only a wholly
+  // empty date gets the same year-prefix assistance as a new record.
+  DATE_GROUPS.forEach(group=>{
+    const el=$(`dategroup_${group.key}`);if(!el)return;
+    const original=DATE_GROUP_ORIGINAL.get(group.key)||[null,null,null];
+    const hasAny=original.some(value=>value!==null&&value!==undefined&&String(value).trim()!=='');
+    if(!hasAny){el.dataset.fixedJalaliYear=year;el.value=`${year}/`;}
+  });
+  [33,35].forEach(index=>{
+    const el=$(`field_${index}`);if(!el)return;
+    const original=DATE_ORIGINAL.get(index);
+    if(original===null||original===undefined||String(original).trim()===''){
+      el.dataset.fixedJalaliYear=year;el.value=`${year}/`;
+    }
+  });
+}
+function dateFieldHtml(index,label,hint='سال جاری شمسی خودکار درج شده است؛ فقط ماه و روز را وارد کنید (مثلاً ۰۸۱۶).'){
+  return `<div class="field field-date"><label for="field_${index}">${esc(label)}</label><input class="input" id="field_${index}" data-field-index="${index}" data-date-field="${index}" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="۱۴۰۵/ماه/روز"><small class="field-hint">${esc(hint)}</small></div>`;
+}
+function dateGroupHtml(group){
+  return `<div class="field field-date"><label for="dategroup_${group.key}">${esc(group.label)}</label><input class="input" id="dategroup_${group.key}" data-date-group="${group.key}" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="۱۴۰۵/ماه/روز"><small class="field-hint">سال جاری شمسی خودکار درج شده است؛ فقط ماه و روز را وارد کنید (مثلاً ۰۸۱۶).</small></div>`;
+}
+function timeFieldHtml(index,label){
+  return `<div class="field field-time"><label for="field_${index}">${esc(label)}</label><input class="input" id="field_${index}" data-field-index="${index}" data-time-field="${index}" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="۰۸:۳۰"><small class="field-hint">ساعت ۲۴ ساعته؛ فقط چهار رقم وارد کنید.</small></div>`;
+}
+function timeMatchPanelHtml(){
+  return `<div class="time-match-panel" id="timeMatchPanel" hidden aria-live="polite">
+    <div class="time-match-title">کنترل تطابق زمان‌های گزارش تولید</div>
+    <div class="time-match-note">این کنترل فقط وقتی «ثبت در گزارش تولید» برابر «بله» باشد فعال است. هر دو جفت ساعت باید دقیقاً یکسان باشند.</div>
+    <div class="time-match-row"><div><div class="time-match-label">تحویل به نت ↔ شروع توقف</div><div class="time-match-values" id="timeMatchNetValues">—</div></div><span class="time-match-status pending" id="timeMatchNetStatus">در انتظار تکمیل</span></div>
+    <div class="time-match-row"><div><div class="time-match-label">تحویل به متقاضی ↔ اتمام توقف</div><div class="time-match-values" id="timeMatchApplicantValues">—</div></div><span class="time-match-status pending" id="timeMatchApplicantStatus">در انتظار تکمیل</span></div>
+  </div>`;
+}
+function fieldHtml(index,searchAllDropdowns=false){
+  const label=headerLabel(index);
+  if(DATE_FIELDS.has(index))return dateFieldHtml(index,label,index===0?'به‌صورت خودکار تاریخ امروز سیستم (شمسی) درج می‌شود؛ در صورت نیاز تغییر دهید.':undefined);
+  if(DATE_GROUP_BY_INDEX.has(index)){
+    const info=DATE_GROUP_BY_INDEX.get(index);return info.part===0?dateGroupHtml(info.group):'';
+  }
+  if(TIME_FIELDS.has(index))return timeFieldHtml(index,label);
+  if(DROPDOWN_FIELDS.has(index)){
+    const values=optionsForField(index);
+    // Both new-record and edit modes use the same searchable combobox behavior
+    // already used by «محل فرعی دستگاه»; options and keyboard behavior stay identical.
+    if(index===10 || index===18 || searchAllDropdowns){
+      const hint=index===18
+        ?'نام مجری را تایپ کنید؛ از پیشنهادها انتخاب کنید یا چند نام را با / جدا کنید.'
+        :index===10
+          ?'نام محل فرعی را تایپ کنید؛ با چند حرف، پیشنهادهای مرتبط نمایش داده می‌شوند.'
+          :index===31
+            ?'با انتخاب «بله» در ثبت گزارش تولید، شرح خرابی اینجا کپی می‌شود؛ متن کپی‌شده قابل ویرایش است.'
+            :'مقدار را تایپ کنید؛ از پیشنهادهای مرتبط انتخاب کنید یا مقدار جدید وارد کنید.';
+      const searchableControl=index===31
+        ?`<textarea class="input quick-list-input" id="field_${index}" data-field-index="${index}" data-quick-suggest="${index}" rows="3" autocomplete="off" placeholder="جستجو یا تایپ ${esc(label)}..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="field_suggestions_${index}" aria-describedby="field_hint_${index}"></textarea>`
+        :`<input class="input quick-list-input" id="field_${index}" data-field-index="${index}" data-quick-suggest="${index}" autocomplete="off" placeholder="جستجو یا تایپ ${esc(label)}..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="field_suggestions_${index}" aria-describedby="field_hint_${index}">`;
+      return `<div class="field field-quick-search ${index===31?'field-long-text':''}"><label for="field_${index}">${esc(label)}</label><div class="quick-suggest-wrap">${searchableControl}<div class="quick-suggestions" id="field_suggestions_${index}" role="listbox" hidden></div></div><small class="field-hint" id="field_hint_${index}">${hint}</small></div>${index===30?timeMatchPanelHtml():''}`;
+    }
+    return `<div class="field"><label for="field_${index}">${esc(label)}</label><select class="input" id="field_${index}" data-field-index="${index}"><option value="">— انتخاب کنید —</option>${values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}<option value="__custom__">＋ ورود مقدار جدید...</option></select><input class="input custom-value" id="field_custom_${index}" data-custom-for="${index}" placeholder="مقدار جدید را وارد کنید" hidden></div>${index===30?timeMatchPanelHtml():''}`;
+  }
+  if(index===3)return `<div class="field field-code" id="codeRequestField"><label for="field_3">${esc(label)}</label><input class="input" id="field_3" data-field-index="3" inputmode="text" autocomplete="off" placeholder="کد درخواست را وارد کنید"><small class="field-hint">پس از واردکردن کد، تکراری‌بودن آن به‌صورت خودکار بررسی می‌شود.</small><small class="code-duplicate-status" id="codeDuplicateMessage" role="status" aria-live="polite">برای بررسی کد، آن را وارد کنید.</small></div>`;
+  if(TEXTAREA_FIELDS.has(index))return `<div class="field field-long-text"><label for="field_${index}">${esc(label)}</label><textarea class="input" id="field_${index}" data-field-index="${index}" rows="3" placeholder="${index===11?'شرح خرابی را وارد کنید':index===19?'اقدامات انجام‌شده را شرح دهید':'قطعات مصرفی را وارد کنید'}"></textarea><small class="field-hint">برای نوشتن توضیحات، چند خط قابل استفاده است.</small></div>`;
+  return `<div class="field"><label for="field_${index}">${esc(label)}</label><input class="input" id="field_${index}" data-field-index="${index}" ${[22,23].includes(index)?'type="number" step="any"':''}></div>`;
+}
+function buildForm(searchAllDropdowns=false){
+  const sections=[
+    {number:'۱',title:'اطلاعات درخواست',note:'اطلاعات اولیه، درخواست‌کننده و مشخصات دستگاه',from:0,to:11},
+    {number:'۲',title:'تحویل و عملیات نت',note:'تحویل فرم، مجری، اقدامات تعمیر و علت خرابی',from:12,to:23},
+    {number:'۳',title:'تحویل، توقف و کنترل نهایی',note:'تحویل به متقاضی، زمان‌های توقف، گزارش تولید و انطباق',from:24,to:38}
+  ];
+  $('recordFields').innerHTML=sections.map(section=>{
+    const controls=[];for(let i=section.from;i<=section.to;i++)controls.push(fieldHtml(i,searchAllDropdowns));
+    return `<section class="form-section"><header class="form-section-head"><span class="form-section-number">${section.number}</span><div><strong>${section.title}</strong><small>${section.note}</small></div></header><div class="form-section-grid">${controls.join('')}</div></section>`;
+  }).join('');
+  const searchableFields=searchAllDropdowns?DROPDOWN_FIELDS:new Set([10,18]);
+  searchableFields.forEach(index=>{
+    const input=$(`field_${index}`);
+    if(input&&input.hasAttribute('data-quick-suggest'))input._quickSuggestionValues=optionsForField(index).slice();
+  });
+  setSingleDate(0,jalaliToday());
+  resetProductionReportTracking();
+  updateTimeMatchPanel();
+}
+function addOptionToField(index,value){
+  const control=$(`field_${index}`);if(!control||value==null||String(value)==='')return;
+  const text=String(value);
+  if((control.tagName==='INPUT'||control.tagName==='TEXTAREA') && control.hasAttribute('data-quick-suggest')){
+    const values=Array.isArray(control._quickSuggestionValues)?control._quickSuggestionValues:(control._quickSuggestionValues=[]);
+    if(!values.includes(text)){values.push(text);}
+    return;
+  }
+  if(control.tagName!=='SELECT')return;
+  const exists=Array.from(control.options).some(o=>o.value===text);
+  if(!exists){const opt=document.createElement('option');opt.value=text;opt.textContent=text;const custom=Array.from(control.options).find(o=>o.value==='__custom__');control.insertBefore(opt,custom||null);}
+}
+function normalizeQuickSuggestionText(value){
+  return String(value??'').normalize('NFKC').replace(/ي/g,'ی').replace(/ك/g,'ک').trim().toLocaleLowerCase();
+}
+function quickSuggestionQuery(input){
+  const raw=String(input.value||'');
+  return Number(input.dataset.quickSuggest)===18?raw.split('/').pop().trim():raw.trim();
+}
+function closeQuickSuggestions(input){
+  if(!input)return;
+  const popup=input.closest('.quick-suggest-wrap')?.querySelector('.quick-suggestions');
+  if(popup){popup.hidden=true;popup.replaceChildren();popup._visibleOptions=[];}
+  input.setAttribute('aria-expanded','false');
+  input._quickActiveIndex=-1;
+}
+function closeAllQuickSuggestions(except=null){
+  document.querySelectorAll('[data-quick-suggest]').forEach(input=>{
+    if(input!==except)closeQuickSuggestions(input);
+  });
+}
+function setQuickSuggestionActive(input,index){
+  const popup=input.closest('.quick-suggest-wrap')?.querySelector('.quick-suggestions');
+  if(!popup||popup.hidden)return;
+  const options=Array.from(popup.querySelectorAll('.quick-suggestion-option'));
+  if(!options.length)return;
+  const next=Math.max(0,Math.min(options.length-1,index));
+  options.forEach((el,i)=>{
+    el.classList.toggle('is-active',i===next);
+    el.setAttribute('aria-selected',i===next?'true':'false');
+  });
+  input._quickActiveIndex=next;
+  options[next].scrollIntoView({block:'nearest'});
+}
+function showQuickSuggestions(input){
+  const index=Number(input.dataset.quickSuggest);
+  const popup=input.closest('.quick-suggest-wrap')?.querySelector('.quick-suggestions');
+  if(!popup)return;
+  closeAllQuickSuggestions(input);
+  const values=Array.isArray(input._quickSuggestionValues)?input._quickSuggestionValues:optionsForField(index);
+  const query=normalizeQuickSuggestionText(quickSuggestionQuery(input));
+  const matches=values.filter(value=>!query||normalizeQuickSuggestionText(value).includes(query));
+  const limit=55;
+  const shown=matches.slice(0,limit);
+  popup.replaceChildren();
+  popup._visibleOptions=shown;
+  if(!shown.length){
+    const empty=document.createElement('div');
+    empty.className='quick-suggestion-empty';
+    empty.textContent='موردی پیدا نشد؛ می‌توانید مقدار دلخواه را تایپ و ثبت کنید.';
+    popup.appendChild(empty);
+  }else{
+    shown.forEach((value,i)=>{
+      const option=document.createElement('button');
+      option.type='button';option.className='quick-suggestion-option';
+      option.setAttribute('role','option');option.setAttribute('aria-selected','false');
+      option.dataset.suggestionIndex=String(i);option.textContent=value;
+      popup.appendChild(option);
+    });
+    if(matches.length>limit){
+      const count=document.createElement('div');
+      count.className='quick-suggestion-count';
+      count.textContent=`نمایش ${faNum(limit)} مورد از ${faNum(matches.length)} مورد؛ برای محدودتر شدن جست‌وجو تایپ کنید.`;
+      popup.appendChild(count);
+    }
+  }
+  popup.hidden=false;input.setAttribute('aria-expanded','true');input._quickActiveIndex=-1;
+}
+function chooseQuickSuggestion(input,value){
+  const index=Number(input.dataset.quickSuggest);
+  const picked=String(value??'').trim();
+  if(!picked)return;
+  if(index===18){
+    const parts=String(input.value||'').split('/');
+    if(parts.length>1){
+      const committed=parts.slice(0,-1).map(part=>part.trim()).filter(Boolean);
+      if(!committed.some(part=>normalizeQuickSuggestionText(part)===normalizeQuickSuggestionText(picked)))committed.push(picked);
+      input.value=committed.join(' / ');
+    }else input.value=picked;
+  }else input.value=picked;
+  if(index===31 && input._failureCopyState==='auto')input._failureCopyState='manual';
+  if(index===30){
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  closeQuickSuggestions(input);
+  input.focus({preventScroll:true});
+  input.setSelectionRange(input.value.length,input.value.length);
+}
+function handleQuickSuggestionKeydown(input,event){
+  const popup=input.closest('.quick-suggest-wrap')?.querySelector('.quick-suggestions');
+  const isOpen=!!popup&&!popup.hidden;
+  if(event.key==='ArrowDown'){
+    event.preventDefault();
+    if(!isOpen){showQuickSuggestions(input);setQuickSuggestionActive(input,0);}
+    else setQuickSuggestionActive(input,(input._quickActiveIndex??-1)+1);
+  }else if(event.key==='ArrowUp'){
+    event.preventDefault();
+    if(!isOpen){showQuickSuggestions(input);const count=popup.querySelectorAll('.quick-suggestion-option').length;setQuickSuggestionActive(input,count-1);}
+    else{
+      const count=popup.querySelectorAll('.quick-suggestion-option').length;
+      const active=input._quickActiveIndex??-1;
+      setQuickSuggestionActive(input,active<0?count-1:active-1);
+    }
+  }else if(event.key==='Enter'&&isOpen){
+    const matches=popup._visibleOptions||[];
+    const active=input._quickActiveIndex??-1;
+    const query=normalizeQuickSuggestionText(quickSuggestionQuery(input));
+    const value=active>=0?matches[active]:(matches.find(item=>normalizeQuickSuggestionText(item)===query)||(matches.length===1?matches[0]:undefined));
+    event.preventDefault();
+    if(value!==undefined)chooseQuickSuggestion(input,value);
+    else closeQuickSuggestions(input);
+  }else if(event.key==='Escape'&&isOpen){
+    event.preventDefault();closeQuickSuggestions(input);
+  }else if(event.key==='Tab'){
+    closeQuickSuggestions(input);
+  }
+}
+function setFormFieldValue(index,value){
+  if(DATE_FIELDS.has(index)){setSingleDate(index,value);return;}
+  if(DATE_GROUP_BY_INDEX.has(index))return; // date groups are loaded together in editRecord()
+  const el=$(`field_${index}`);if(!el)return;
+  const custom=$(`field_custom_${index}`);
+  if(el.tagName==='SELECT'){
+    addOptionToField(index,value);
+    if(Array.from(el.options).some(o=>o.value===String(value??''))){el.value=value??'';if(custom){custom.value='';custom.hidden=true;}}
+    else{el.value='__custom__';if(custom){custom.value=value??'';custom.hidden=false;}}
+  }else if(TIME_FIELDS.has(index))el.value=timeToText(value);
+  else{
+    const text=value??'';
+    if(el.hasAttribute('data-quick-suggest') && index!==31 && text!==''){
+      const suggestionValues=index===18
+        ?String(text).split('/').map(part=>part.trim()).filter(Boolean)
+        :[String(text)];
+      suggestionValues.forEach(item=>addOptionToField(index,item));
+    }
+    el.value=text;
+  }
+}
+function fieldValue(index){
+  const groupInfo=DATE_GROUP_BY_INDEX.get(index);
+  if(groupInfo){
+    if(!DATE_GROUP_DIRTY.has(groupInfo.group.key))return DATE_GROUP_ORIGINAL.get(groupInfo.group.key)?.[groupInfo.part]??null;
+    const parsed=parseJalaliDate($(`dategroup_${groupInfo.group.key}`)?.value||'');
+    if(!parsed)return null;
+    return [parsed.day,parsed.month,parsed.year][groupInfo.part];
+  }
+  if(DATE_FIELDS.has(index)){
+    if(!DATE_DIRTY.has(index))return DATE_ORIGINAL.get(index)??null;
+    const parsed=parseJalaliDate($(`field_${index}`)?.value||'');return parsed?parsed.text:null;
+  }
+  const el=$(`field_${index}`);if(!el)return null;
+  let value=el.value;
+  if(el.tagName==='SELECT'&&value==='__custom__'){
+    const custom=$(`field_custom_${index}`);value=custom&&custom.value.trim()?custom.value.trim():'';
+  }
+  if(value==='')return null;
+  if(TIME_FIELDS.has(index))return parseTime(value);
+  if([22,23].includes(index)){const n=Number(value);return Number.isFinite(n)?n:value;}
+  return value;
+}
+function resetDateState(){
+  DATE_ORIGINAL.clear();DATE_DIRTY.clear();DATE_GROUP_ORIGINAL.clear();DATE_GROUP_DIRTY.clear();
+  DATE_FIELDS.forEach(i=>{const el=$(`field_${i}`);if(el){el.value='';delete el.dataset.fixedJalaliYear;}});
+  DATE_GROUPS.forEach(g=>{const el=$(`dategroup_${g.key}`);if(el){el.value='';delete el.dataset.fixedJalaliYear;}});
+}
+function validateDateAndTimeInputs(){
+  for(const index of DATE_FIELDS){
+    if(DATE_DIRTY.has(index)&&$('field_'+index).value.trim()&&!parseJalaliDate($('field_'+index).value)){
+      showMessage('saveMessage',`تاریخ «${headerLabel(index)}» را به شکل سال/ماه/روز و با ارقام کامل وارد کنید؛ نمونه: ۱۴۰۵/۰۸/۱۱.`,true);$('field_'+index).focus();return false;
+    }
+  }
+  for(const group of DATE_GROUPS){
+    if(DATE_GROUP_DIRTY.has(group.key)&&$('dategroup_'+group.key).value.trim()&&!parseJalaliDate($('dategroup_'+group.key).value)){
+      showMessage('saveMessage',`تاریخ «${group.label}» کامل یا معتبر نیست. نمونه: ۱۴۰۵/۰۸/۱۱.`,true);$('dategroup_'+group.key).focus();return false;
+    }
+  }
+  for(const index of TIME_FIELDS){
+    const el=$(`field_${index}`);if(el&&el.value.trim()&&parseTime(el.value)===null){
+      showMessage('saveMessage',`زمان «${headerLabel(index)}» را به شکل ساعت و دقیقه وارد کنید؛ نمونه: ۰۸:۳۰.`,true);el.focus();return false;
+    }
+  }
+  return true;
+}
+function displayCellValue(index,value){if(TIME_FIELDS.has(index))return timeToText(value);if(DATE_FIELDS.has(index)&&value!=null)return String(value).replace(/-/g,'/');return value??'';}
+function refreshDropdownOptions(options){
+  fieldOptions=options||fieldOptions;
+  for(const index of DROPDOWN_FIELDS){
+    const control=$(`field_${index}`);if(!control)continue;
+    const current=control.value;
+    optionsForField(index).forEach(value=>addOptionToField(index,value));
+    if(current)control.value=current;
+  }
+}
+async function loadFieldOptions(){
+  const result=await jsonFetch('/api/field-options');
+  fieldOptions=result.options||{};
+}
+let codeCheckTimer=null, codeCheckSequence=0;
+function resetCodeDuplicateState(){
+  if(codeCheckTimer)clearTimeout(codeCheckTimer);
+  codeCheckSequence++;
+  const field=$('codeRequestField'),input=$('field_3'),status=$('codeDuplicateMessage');
+  if(field)field.classList.remove('field-code-duplicate');
+  if(input)input.removeAttribute('aria-invalid');
+  if(status){status.className='code-duplicate-status';status.textContent='برای بررسی کد، آن را وارد کنید.';}
+}
+function scheduleCodeDuplicateCheck(){
+  if(codeCheckTimer)clearTimeout(codeCheckTimer);
+  const input=$('field_3'),status=$('codeDuplicateMessage');
+  if(!input||!status)return;
+  const code=input.value.trim();
+  const field=$('codeRequestField');
+  if(!code){resetCodeDuplicateState();return;}
+  const seq=++codeCheckSequence;
+  if(field)field.classList.remove('field-code-duplicate');
+  input.removeAttribute('aria-invalid');
+  status.className='code-duplicate-status checking';
+  status.textContent='در حال بررسی کد درخواست…';
+  codeCheckTimer=setTimeout(async()=>{
+    try{
+      const params=new URLSearchParams({code});
+      if(editingId)params.set('exclude_id',String(editingId));
+      const result=await jsonFetch('/api/check-request-code?'+params.toString());
+      if(seq!==codeCheckSequence||input.value.trim()!==code)return;
+      if(result.duplicate){
+        if(field)field.classList.add('field-code-duplicate');
+        input.setAttribute('aria-invalid','true');
+        status.className='code-duplicate-status duplicate';
+        status.textContent=`⚠ این کد قبلاً در ${faNum(result.count)} رکورد ثبت شده است؛ ثبت مجدد مجاز است.`;
+      }else{
+        if(field)field.classList.remove('field-code-duplicate');
+        input.removeAttribute('aria-invalid');
+        status.className='code-duplicate-status unique';
+        status.textContent='✓ این کد در رکوردهای موجود تکراری نیست.';
+      }
+    }catch(err){
+      if(seq!==codeCheckSequence)return;
+      if(field)field.classList.remove('field-code-duplicate');
+      input.removeAttribute('aria-invalid');
+      status.className='code-duplicate-status';
+      status.textContent='بررسی تکراری‌بودن کد در دسترس نیست؛ همچنان می‌توانید رکورد را ثبت کنید.';
+    }
+  },320);
+}
+
+function readFilters(){
+  const f={};
+  const code=$('requestCodeSearch').value.trim();
+  const location=$('mainLocationSearch').value.trim();
+  if(code)f['3']=code;
+  if(location)f['9']=location;
+  return f;
+}
+function renderTable(data){
+  const items=data.items||[];total=data.total||0;pages=data.pages||1;page=data.page||1;
+  $('filteredCount').textContent=faNum(total);$('tableHead').innerHTML='<tr><th>شناسه</th>'+headers.map((h,i)=>`<th title="${esc(headerLabel(i))}">${esc(headerLabel(i))}</th>`).join('')+'<th>عملیات</th></tr>';
+  $('tableBody').innerHTML=items.map(item=>'<tr><td>'+faNum(item.id)+'</td>'+headers.map((h,i)=>{const shown=displayCellValue(i,item.row[i]);return `<td title="${esc(shown)}">${esc(shown)}</td>`}).join('')+(canEditRecords()?`<td><div class="row-actions"><button class="mini" data-edit="${item.id}">ویرایش</button><button class="mini danger" data-delete="${item.id}">حذف</button></div></td>`:'<td>فقط مشاهده</td>')+'</tr>')||`<tr><td colspan="${headers.length+2}" style="text-align:center;color:#a7b4be;padding:22px">رکوردی پیدا نشد.</td></tr>`;
+  $('pageInfo').textContent=`صفحه ${faNum(page)} از ${faNum(pages)} · ${faNum(total)} رکورد`;
+  $('prevPage').disabled=page<=1;$('nextPage').disabled=page>=pages;
+}
+async function fetchRecords(){
+  $('app').classList.add('loading');
+  try{
+    currentFilters=readFilters();
+    const params=new URLSearchParams({page:String(page),page_size:String(PAGE_SIZE),filters:JSON.stringify(currentFilters)});
+    const data=await jsonFetch('/api/records?'+params.toString());
+    headers=data.headers||headers;renderTable(data);
+  }catch(err){showMessage('importMessage',err.message,true);}
+  finally{$('app').classList.remove('loading');}
+}
+function showMessage(id,msg,isError=false){const el=$(id);el.textContent=msg||'';el.classList.toggle('error',!!isError);}
+function setMasterExportStatus(msg,isError=false){const el=$('masterExportStatus');if(!el)return;el.textContent=msg||'';el.classList.toggle('error',!!isError);}
+async function loadMasterExportSettings(){
+  if(!canExportExcel())return;
+  try{const data=await jsonFetch('/api/export-target');$('masterExportPath').value=data.target_path||'';
+    if(data.exists){setMasterExportStatus(`فایل مرجع موجود است · آخرین خروجی: ${data.last_export_at||'هنوز ثبت نشده'} · حجم: ${faNum(Math.round((data.size||0)/1024))} کیلوبایت`);}
+    else{setMasterExportStatus('مسیر ذخیره شد؛ با اولین خروجی کامل، فایل اکسل مرجع ساخته می‌شود.');}
+    $('saveMasterExportPath').hidden=!data.can_change;
+  }catch(err){setMasterExportStatus(err.message||String(err),true);}
+}
+async function saveMasterExportPath(){
+  const target=$('masterExportPath').value.trim();if(!target){setMasterExportStatus('مسیر کامل فایل .xlsx را وارد کنید.',true);$('masterExportPath').focus();return;}
+  const btn=$('saveMasterExportPath');btn.disabled=true;setMasterExportStatus('در حال بررسی و ذخیره مسیر...');
+  try{const result=await jsonFetch('/api/export-target',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({target_path:target})});
+    $('masterExportPath').value=result.target_path;setMasterExportStatus(result.exists?'مسیر ذخیره شد؛ فایل مرجع موجود است و خروجی بعدی آن را به‌روزرسانی می‌کند.':'مسیر ذخیره شد؛ فایل مرجع هنگام اولین خروجی کامل ساخته می‌شود.');
+  }catch(err){setMasterExportStatus(err.message||String(err),true)}finally{btn.disabled=false}
+}
+async function updateMasterExport(){
+  if(!canExportExcel())return;const btn=$('exportAll');btn.disabled=true;const old=btn.textContent;btn.textContent='در حال به‌روزرسانی فایل مرجع...';setMasterExportStatus('در حال ساخت خروجی کامل از تمام رکوردهای پایگاه داده...');
+  try{
+    if(window.DABERIA_MOBILE&&typeof window.DABERIA_MOBILE.saveBase64==='function'){
+      const response=await fetch('/api/export-master.xlsx',{method:'POST',credentials:'same-origin',cache:'no-store'});
+      if(!response.ok){let payload={};try{payload=await response.json()}catch(_){}throw new Error(payload.error||'ساخت فایل اکسل ناموفق بود.');}
+      const blob=await response.blob();
+      const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=reject;reader.readAsDataURL(blob)});
+      window.DABERIA_MOBILE.saveBase64('DABERIA_Master.xlsx',blob.type||'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',String(dataUrl).split(',').pop());
+      setMasterExportStatus('✓ فایل اکسل کامل آماده ذخیره در گوشی است.');
+      showMessage('importMessage','خروجی کامل در پنجره ذخیره گوشی باز شد.');
+    }else{
+      const result=await jsonFetch('/api/export-master.xlsx',{method:'POST'});
+      const backupText=result.backup_path?` نسخه قبلی پشتیبان شد.`:' فایل مرجع برای اولین بار ساخته شد.';
+      setMasterExportStatus(`✓ فایل اکسل مرجع به‌روزرسانی شد؛ ${faNum(result.count)} رکورد.${backupText}`);
+      showMessage('importMessage',`✓ خروجی کامل در همان مسیر ذخیره شد: ${result.path}`);
+    }
+  }catch(err){setMasterExportStatus(err.message||String(err),true);showMessage('importMessage','به‌روزرسانی فایل اکسل انجام نشد: '+(err.message||String(err)),true);}
+  finally{btn.disabled=false;btn.textContent=old}
+}
+function setFormVisibility(show){
+  const card=$('editCard');
+  const workspace=$('recordsWorkspace');
+  card.hidden=!show;
+  card.classList.toggle('hidden',!show);
+  if(workspace){workspace.hidden=!!show;workspace.setAttribute('aria-hidden',show?'true':'false');}
+  if(show){card.setAttribute('aria-expanded','true');document.body.classList.add('record-mode');}
+  else{card.setAttribute('aria-expanded','false');document.body.classList.remove('record-mode');}
+}
+async function init(){
+  const status=await jsonFetch('/api/status');
+  const firstPage=await jsonFetch('/api/records?page=1&page_size=1');
+  headers=firstPage.headers||[];
+  if(!headers.length)throw new Error('سرستون‌های بانک اطلاعاتی دریافت نشد. لطفاً سرور را بررسی کنید.');
+  $('totalCount').textContent=faNum(status.count);$('dataLocation').textContent=status.data_dir||'D:\\بانک اطلاعاتی محلی داشبورد';
+  $('newRecord').hidden=!canEditRecords();
+  $('editCard').hidden=!canEditRecords();setFormVisibility(false);
+  $('excelFile').disabled=!canImportExcel();document.querySelector('label[for="excelFile"]').hidden=!canImportExcel();
+  $('exportFiltered').hidden=!canExportExcel();$('exportAll').hidden=!canExportExcel();$('masterExportBox').hidden=!canExportExcel();
+  if(canExportExcel())await loadMasterExportSettings();
+  await loadFieldOptions();buildForm();await fetchRecords();setFormVisibility(false);
+}
+function resetCustomFields(){document.querySelectorAll('[data-custom-for]').forEach(el=>{el.value='';el.hidden=true;});document.querySelectorAll('[data-field-index]').forEach(el=>{if(el.tagName==='SELECT')el.value='';});}
+function clearRecordForm(){closeAllQuickSuggestions();document.querySelectorAll('[data-field-index]').forEach(el=>{if(el.tagName==='SELECT')el.value='';else el.value='';});resetCustomFields();resetDateState();updateTimeMatchPanel();}
+function setRecordFormMode(mode){
+  const save=$('saveRecordBtn');
+  const reset=$('resetRecordBtn');
+  if(save){save.disabled=false;save.removeAttribute('aria-busy');save.textContent=mode==='edit'?'✓ ذخیره تغییرات':'✓ ذخیره اطلاعات';}
+  if(reset)reset.textContent=mode==='edit'?'↶ بازگردانی مقادیر اولیه':'پاک‌کردن فرم';
+}
+function restoreEditingRecord(){
+  if(!editingId||!Array.isArray(editingOriginalRow))return;
+  closeAllQuickSuggestions();clearRecordForm();
+  editingOriginalRow.forEach((value,index)=>{if(!DATE_GROUP_BY_INDEX.has(index))setFormFieldValue(index,value);});
+  DATE_GROUPS.forEach(group=>setDateGroup(group,group.indices.map(index=>editingOriginalRow[index])));
+  applyEditDateYearDefaults();
+  resetProductionReportTracking({inferExisting:true});
+  resetCodeDuplicateState();scheduleCodeDuplicateCheck();updateTimeMatchPanel();
+  setRecordFormMode('edit');showMessage('saveMessage','مقادیر اولیه رکورد بازیابی شدند.');
+}
+async function startNew(){
+  try{
+    if(!headers.length){
+      const data=await jsonFetch('/api/records?page=1&page_size=1');headers=data.headers||[];
+      if(!headers.length)throw new Error('سرستون‌های فرم از سرور دریافت نشد. صفحه را تازه‌سازی کنید.');
+      await loadFieldOptions();buildForm();
+    }
+    if(!$('recordFields').querySelector('[data-field-index]')){await loadFieldOptions();}
+    // Rebuild the form with searchable versions of every dropdown.
+    buildForm(true);
+    editingId=null;editingOriginalRow=null;
+    $('recordForm').reset();
+    resetCustomFields();resetDateState();resetCodeDuplicateState();resetProductionReportTracking();
+    setSingleDate(0,jalaliToday());
+    applyManualDateYearDefaults();
+    $('formTitle').textContent='ثبت رکورد جدید';
+    setRecordFormMode('new');
+    showMessage('saveMessage','');
+    setFormVisibility(true);
+    requestAnimationFrame(()=>{
+      $('editCard').scrollIntoView({behavior:'smooth',block:'start'});
+      const first=$('field_1')||$('field_0');if(first){first.focus({preventScroll:true});keepFocusedControlVisible(first);}
+    });
+  }catch(err){showMessage('importMessage','باز کردن فرم ثبت ناموفق بود: '+(err.message||String(err)),true);}
+}
+async function editRecord(id){
+  try{
+    const item=await jsonFetch('/api/records/'+id);
+    if(!Array.isArray(item.row))throw new Error('ساختار اطلاعات رکورد برای ویرایش معتبر نیست.');
+    buildForm(true);
+    editingId=id;editingOriginalRow=item.row.slice();
+    clearRecordForm();resetCodeDuplicateState();
+    item.row.forEach((value,index)=>{if(!DATE_GROUP_BY_INDEX.has(index))setFormFieldValue(index,value);});
+    DATE_GROUPS.forEach(group=>setDateGroup(group,group.indices.map(index=>item.row[index])));
+    applyEditDateYearDefaults();
+    resetProductionReportTracking({inferExisting:true});
+    updateTimeMatchPanel();setRecordFormMode('edit');
+    $('formTitle').textContent=`ویرایش رکورد شماره ${id}`;
+    setFormVisibility(true);scheduleCodeDuplicateCheck();
+    $('editCard').scrollIntoView({behavior:'auto',block:'start'});
+    const first=visibleRecordControls()[0];if(first){first.focus({preventScroll:true});keepFocusedControlVisible(first);}
+  }catch(err){alert(err.message)}
+}
+async function saveRecord(ev){
+  ev.preventDefault();
+  const button=$('saveRecordBtn');
+  if(button.disabled)return;
+  if(!validateDateAndTimeInputs())return;
+  const wasEditing=editingId!==null&&editingId!==undefined;
+  const recordId=editingId;
+  const row=headers.map((h,i)=>fieldValue(i));
+  button.disabled=true;button.setAttribute('aria-busy','true');
+  button.textContent='در حال ذخیره…';
+  showMessage('saveMessage','اطلاعات در حال ارسال به پایگاه داده مرکزی است.');
+  let result;
+  try{
+    result=await jsonFetch('/api/records',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:recordId,row})});
+  }catch(err){
+    button.disabled=false;button.removeAttribute('aria-busy');
+    button.textContent=wasEditing?'تلاش دوباره برای ذخیره تغییرات':'تلاش دوباره برای ذخیره';
+    showMessage('saveMessage','ذخیره انجام نشد: '+(err.message||String(err)),true);
+    return;
+  }
+
+  // The database has confirmed the save. Keep edit mode active and the button
+  // enabled so a second correction can be saved without reopening the record.
+  if(wasEditing){
+    editingOriginalRow=row.slice();
+    setRecordFormMode('edit');
+    button.textContent='✓ تغییرات ذخیره شد';
+    showMessage('saveMessage',`رکورد شماره ${faNum(result.id)} با موفقیت به‌روزرسانی شد. برای ثبت اصلاح بعدی، دوباره همین دکمه را بزنید.`);
+  }else{
+    editingId=null;editingOriginalRow=null;
+    clearRecordForm();resetCustomFields();resetCodeDuplicateState();resetProductionReportTracking();
+    setSingleDate(0,jalaliToday());applyManualDateYearDefaults();
+    setRecordFormMode('new');
+    showMessage('saveMessage',`✓ رکورد شماره ${faNum(result.id)} ذخیره شد؛ فرم برای ثبت رکورد بعدی آماده است.`);
+  }
+
+  // Refreshing counters and the table must not turn a successful database save
+  // into a false "save failed" message if only the refresh request has an issue.
+  try{
+    const status=await jsonFetch('/api/status');
+    $('totalCount').textContent=faNum(status.count);
+    row.forEach((value,index)=>{if(DROPDOWN_FIELDS.has(index)&&value!=null)addOptionToField(index,value);});
+    page=1;await fetchRecords();
+  }catch(refreshError){
+    showMessage('saveMessage',`اطلاعات ذخیره شد، اما تازه‌سازی فهرست کامل نشد: ${refreshError.message||String(refreshError)}. برای مشاهده فهرست صفحه را تازه‌سازی کنید.`,true);
+  }finally{
+    button.disabled=false;button.removeAttribute('aria-busy');
+    if(wasEditing && button.textContent==='در حال ذخیره…')button.textContent='✓ ذخیره تغییرات';
+  }
+
+  // After a successful NEW-record save only, return the operator to the first
+  // data-entry field. Edit mode deliberately keeps its current values/focus.
+  if(!wasEditing){
+    requestAnimationFrame(()=>{
+      if(editingId!==null&&editingId!==undefined)return;
+      const first=$('field_1')||$('field_0')||visibleRecordControls()[0];
+      if(first&&first.isConnected&&!first.disabled&&!first.hidden){
+        first.focus({preventScroll:true});
+        keepFocusedControlVisible(first);
+      }
+    });
+  }
+}
+
+async function deleteRecord(id){
+  if(!confirm(`رکورد شماره ${id} حذف شود؟ این عملیات از پایگاه داده مرکزی انجام می‌شود.`))return;
+  try{await jsonFetch('/api/records/'+id,{method:'DELETE'});$('totalCount').textContent=faNum((await jsonFetch('/api/status')).count);await fetchRecords();}
+  catch(err){alert(err.message)}
+}
+async function importFile(file){
+  if(!file)return;showMessage('importMessage','در حال خواندن و ادغام فایل اکسل...');
+  const form=new FormData();form.append('file',file,file.name);
+  try{const result=await jsonFetch('/api/import',{method:'POST',body:form});
+    showMessage('importMessage',`عملیات موفق بود؛ ${faNum(result.inserted)} رکورد جدید اضافه شد، ${faNum(result.updated)} رکورد به‌روزرسانی شد. مجموع رکوردهای پایگاه داده: ${faNum(result.total_records)}.`);
+    $('totalCount').textContent=faNum(result.total_records);const optResult=await jsonFetch('/api/field-options');refreshDropdownOptions(optResult.options);page=1;await fetchRecords();
+  }catch(err){showMessage('importMessage',err.message,true)}
+  $('excelFile').value='';
+}
+function exportFile(filtered){
+  if(!filtered){updateMasterExport();return;}
+  const f=readFilters();const params=new URLSearchParams({filters:JSON.stringify(f)});
+  location.href='/api/export.xlsx?'+params.toString();
+}
+$('loginBtn').addEventListener('click',login);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('username').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+$('searchBtn').addEventListener('click',()=>{page=1;fetchRecords()});
+$('clearFilters').addEventListener('click',()=>{ $('requestCodeSearch').value='';$('mainLocationSearch').value='';page=1;fetchRecords();});
+let quickSearchTimer=null;
+['requestCodeSearch','mainLocationSearch'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(quickSearchTimer);quickSearchTimer=setTimeout(()=>{page=1;fetchRecords();},420);}));
+$('prevPage').addEventListener('click',()=>{if(page>1){page--;fetchRecords()}});$('nextPage').addEventListener('click',()=>{if(page<pages){page++;fetchRecords()}});
+$('newRecord').addEventListener('click',()=>{startNew();});$('cancelEdit').addEventListener('click',()=>{editingId=null;editingOriginalRow=null;setFormVisibility(false);requestAnimationFrame(()=>{window.scrollTo({top:0,behavior:'smooth'});$('requestCodeSearch').focus({preventScroll:true});});});$('recordForm').addEventListener('submit',saveRecord);$('recordForm').addEventListener('reset',e=>{
+  if(editingId&&Array.isArray(editingOriginalRow)){e.preventDefault();restoreEditingRecord();return;}
+  setTimeout(()=>{
+    resetCustomFields();resetDateState();resetCodeDuplicateState();
+    if(!editingId){setSingleDate(0,jalaliToday());applyManualDateYearDefaults();}
+    resetProductionReportTracking();updateTimeMatchPanel();setRecordFormMode('new');showMessage('saveMessage','');
+  },0);
+});
+// Keyboard navigation preserves native Tab/Shift+Tab order and native SELECT
+// behavior, while the long searchable lists use a themed in-page combobox.
+function visibleRecordControls(){
+  return Array.from($('recordFields').querySelectorAll('input:not([type="hidden"]),select,textarea'))
+    .filter(el=>!el.disabled&&!el.hidden&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden');
+}
+function updateKeyboardPosition(target){
+  const badge=$('keyboardPosition');if(!badge)return;
+  if(!target||!target.closest('#recordFields')){badge.textContent='پایان فیلدهای ثبت';return;}
+  const controls=visibleRecordControls();
+  const index=controls.indexOf(target);
+  const label=target.closest('.field')?.querySelector('label')?.textContent?.trim()||'فیلد ثبت';
+  badge.textContent=index>=0?`فیلد ${faNum(index+1)} از ${faNum(controls.length)} · ${label}`:label;
+}
+function keepFocusedControlVisible(target){
+  if(!target||!target.isConnected)return;
+  document.querySelectorAll('#recordFields .field.keyboard-current').forEach(el=>el.classList.remove('keyboard-current'));
+  const field=target.closest('.field');if(field)field.classList.add('keyboard-current');
+  target.setAttribute('data-keyboard-focus','');
+  // Immediate nearest-centre scrolling avoids a smooth-scroll race when the
+  // operator presses Tab repeatedly. Centre placement also clears the sticky footer.
+  requestAnimationFrame(()=>{
+    if(target!==document.activeElement||!target.isConnected)return;
+    target.scrollIntoView({behavior:'auto',block:'center',inline:'nearest'});
+  });
+  updateKeyboardPosition(target);
+}
+$('recordForm').addEventListener('focusin',e=>{
+  const target=e.target.closest('input,select,textarea,button');
+  if(!target)return;
+  if(target.dataset?.fixedJalaliYear && typeof target.setSelectionRange==='function'){
+    const end=target.value.length;target.setSelectionRange(end,end);
+  }
+  if(target.matches('input,select,textarea'))keepFocusedControlVisible(target);
+  else updateKeyboardPosition(target);
+});
+$('recordForm').addEventListener('focusout',e=>{
+  const next=e.relatedTarget;
+  if(next&&$('recordForm').contains(next))return;
+  document.querySelectorAll('#recordFields .field.keyboard-current').forEach(el=>el.classList.remove('keyboard-current'));
+});
+// Keep Tab navigation in the browser's native DOM order. This deliberately
+// avoids custom Tab interception, which breaks datalist acceptance in Chromium
+// and native option selection in SELECT controls. Enter remains native too.
+$('recordFields').addEventListener('focusin',e=>{
+  const input=e.target.closest('[data-quick-suggest]');
+  if(input)showQuickSuggestions(input);
+});
+$('recordFields').addEventListener('input',e=>{
+  const input=e.target.closest('[data-quick-suggest]');
+  if(input){showQuickSuggestions(input);}
+});
+$('recordFields').addEventListener('keydown',e=>{
+  const input=e.target.closest('[data-quick-suggest]');
+  if(input)handleQuickSuggestionKeydown(input,e);
+});
+$('recordFields').addEventListener('pointerdown',e=>{
+  const option=e.target.closest('.quick-suggestion-option');
+  if(option)e.preventDefault();
+});
+$('recordFields').addEventListener('click',e=>{
+  const option=e.target.closest('.quick-suggestion-option');
+  if(!option)return;
+  const input=option.closest('.quick-suggest-wrap')?.querySelector('[data-quick-suggest]');
+  const index=Number(option.dataset.suggestionIndex);
+  const value=input?.closest('.quick-suggest-wrap')?.querySelector('.quick-suggestions')?._visibleOptions?.[index];
+  if(input&&value!==undefined)chooseQuickSuggestion(input,value);
+});
+$('recordFields').addEventListener('pointerover',e=>{
+  const option=e.target.closest('.quick-suggestion-option');
+  if(!option)return;
+  const input=option.closest('.quick-suggest-wrap')?.querySelector('[data-quick-suggest]');
+  if(input)setQuickSuggestionActive(input,Number(option.dataset.suggestionIndex));
+});
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.quick-suggest-wrap'))closeAllQuickSuggestions();
+});
+$('recordFields').addEventListener('input',e=>{const date=e.target.closest('[data-date-field]');const group=e.target.closest('[data-date-group]');const time=e.target.closest('[data-time-field]');if(date){date.value=date.dataset.fixedJalaliYear?maskDateWithFixedYear(date.value,date.dataset.fixedJalaliYear):maskDate(date.value);DATE_DIRTY.add(Number(date.dataset.dateField));}else if(group){group.value=group.dataset.fixedJalaliYear?maskDateWithFixedYear(group.value,group.dataset.fixedJalaliYear):maskDate(group.value);DATE_GROUP_DIRTY.add(group.dataset.dateGroup);}else if(time){time.value=maskTime(time.value);}if([15,27,32,34].includes(Number(e.target?.dataset?.fieldIndex)))updateTimeMatchPanel();});
+$('recordFields').addEventListener('input',e=>{
+  if(editingId){const save=$('saveRecordBtn');if(save&&!save.disabled)save.textContent='✓ ذخیره تغییرات';}
+  if(e.target&&e.target.id==='field_3')scheduleCodeDuplicateCheck();
+  if(e.target?.id==='field_30')handleProductionReportValueChange();
+  if(e.target?.id==='field_11')syncFailureDescriptionToCause();
+  if(e.target?.id==='field_31'&&e.target._failureCopyState==='auto')e.target._failureCopyState='manual';
+});
+$('recordFields').addEventListener('change',e=>{
+  const select=e.target.closest('select[data-field-index]');
+  if(select){const custom=$(`field_custom_${select.dataset.fieldIndex}`);if(custom){if(select.value==='__custom__'){custom.hidden=false;custom.focus();}else{custom.value='';custom.hidden=true;}}}
+  if(e.target?.id==='field_30')handleProductionReportValueChange();
+  else if([15,27,32,34].includes(Number(e.target?.dataset?.fieldIndex)))updateTimeMatchPanel();
+});
+$('excelFile').addEventListener('change',e=>importFile(e.target.files&&e.target.files[0]));$('exportFiltered').addEventListener('click',()=>exportFile(true));$('exportAll').addEventListener('click',()=>exportFile(false));$('saveMasterExportPath').addEventListener('click',saveMasterExportPath);$('masterExportPath').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveMasterExportPath();}});
+$('tableBody').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]');const del=e.target.closest('[data-delete]');if(edit)editRecord(edit.dataset.edit);if(del)deleteRecord(del.dataset.delete)});
+$('logoutBtn').addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST'})}catch(_){}location.href='/'});
+['requestCodeSearch','mainLocationSearch'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(quickSearchTimer);e.preventDefault();page=1;fetchRecords()}}));
+// The dashboard normally creates the shared server session. If this page is opened
+// separately, it can authenticate with the same user account.
+tryExistingSession();
+})();
+</script>
+<style id="avden-admin-storage-style">
+#avdenStorageDialog{width:min(590px,calc(100vw - 28px));border:1px solid rgba(215,155,91,.38);border-radius:20px;padding:0;background:#101d28;color:#edf3f5;box-shadow:0 30px 100px #000b;direction:rtl}
+#avdenStorageDialog::backdrop{background:rgba(2,8,13,.78);backdrop-filter:blur(7px)}
+#avdenStorageDialog .avden-box{padding:24px;background:radial-gradient(ellipse at 90% 0,rgba(215,155,91,.13),transparent 42%),linear-gradient(145deg,#142633,#0d1822)}
+#avdenStorageDialog h2{margin:0 0 8px;color:#f0c28e;font-size:19px}#avdenStorageDialog p{color:#9fb2bc;font-size:12px;line-height:1.9;margin:0 0 15px}
+#avdenStorageDialog label{display:block;color:#d8e1e5;font-size:12px;margin:0 0 8px}
+#avdenStorageDialog input{width:100%;height:46px;padding:0 13px;border-radius:11px;border:1px solid rgba(143,176,191,.25);background:#08141e;color:#eff5f6;font:13px Consolas,'Segoe UI',sans-serif;direction:ltr;text-align:left;outline:none}
+#avdenStorageDialog input:focus{border-color:#d79b5b;box-shadow:0 0 0 3px rgba(215,155,91,.12)}
+#avdenStorageDialog .avden-current{padding:10px 12px;border:1px solid rgba(89,199,183,.2);border-radius:10px;background:rgba(89,199,183,.06);color:#b5d6d2;font-size:11px;line-height:1.8;direction:ltr;text-align:left;overflow-wrap:anywhere;margin-bottom:14px}
+#avdenStorageDialog .avden-warning{border-right:3px solid #d79b5b;padding:8px 11px;background:rgba(215,155,91,.07);color:#d9c3a9;font-size:11px;line-height:1.9;border-radius:7px;margin-top:13px}
+#avdenStorageDialog .avden-status{min-height:23px;margin:12px 0 0;font-size:12px;line-height:1.8;color:#91cfc4}
+#avdenStorageDialog .avden-actions{display:flex;gap:9px;justify-content:flex-start;flex-wrap:wrap;margin-top:17px}
+#avdenStorageDialog button{border-radius:10px;padding:10px 15px;font:inherit;font-size:12px;cursor:pointer;border:1px solid rgba(150,180,193,.22);background:#182c39;color:#dce7eb}
+#avdenStorageDialog button.primary{background:linear-gradient(135deg,#e4b174,#b97942);border-color:#e8bd89;color:#17232a;font-weight:800}
+#avdenStorageDialog button:disabled{opacity:.55;cursor:wait}
+#avdenStorageHint{position:fixed;bottom:16px;left:16px;z-index:99999;max-width:min(440px,calc(100vw - 32px));padding:12px 16px;border:1px solid rgba(215,155,91,.3);border-radius:12px;background:#132431;color:#e8eef1;box-shadow:0 12px 40px #0008;font:12px/1.8 'Segoe UI',Tahoma,sans-serif;direction:rtl}
+</style>
+<dialog id="avdenStorageDialog">
+ <div class="avden-box">
+  <h2>تنظیمات پیشرفته محل پایگاه داده</h2>
+  <p>این بخش فقط برای مدیر سامانه است. با انتقال، پایگاه داده، کاربران، پشتیبان‌ها و فایل‌های اکسل اصلی به پوشه مقصد کپی می‌شوند.</p>
+  <label>مسیر فعلی داده‌ها</label><div class="avden-current" id="avdenCurrentPath">در حال دریافت...</div>
+  <label for="avdenNewDataPath">مسیر جدید پایگاه داده</label>
+  <input id="avdenNewDataPath" type="text" placeholder="D:\DABERIA_Data" autocomplete="off" spellcheck="false">
+  <div class="avden-warning">پوشه مقصد باید خالی و روی دیسک محلی همین کامپیوتر باشد (مانند D:\DABERIA_Data). این نسخه شخصی به پوشه‌های شبکه‌ای یا کامپیوترهای دیگر متصل نمی‌شود. پس از انتقال موفق، مسیر جدید فعال و پوشه قبلی حفظ می‌شود.</div>
+  <div class="avden-status" id="avdenStorageStatus" role="status"></div>
+  <div class="avden-actions">
+   <button class="primary" id="avdenMoveStorage">انتقال اطلاعات و تغییر مسیر</button>
+   <button id="avdenCloseStorage">بستن</button>
+  </div>
+ </div>
+</dialog>
+<script id="avden-admin-storage-script">
+(()=>{'use strict';
+ const dialog=document.getElementById('avdenStorageDialog');if(!dialog)return;
+ const $=id=>document.getElementById(id), pathInput=$('avdenNewDataPath'),status=$('avdenStorageStatus'),move=$('avdenMoveStorage');
+ function notice(text,ms=6500){let n=$('avdenStorageHint');if(!n){n=document.createElement('div');n.id='avdenStorageHint';document.body.appendChild(n)}n.textContent=text;n.hidden=false;clearTimeout(notice.timer);notice.timer=setTimeout(()=>n.remove(),ms)}
+ async function openSettings(){
+   dialog.showModal();status.textContent='در حال بررسی دسترسی مدیر...';move.disabled=true;pathInput.value='';$('avdenCurrentPath').textContent='در حال دریافت...';
+   try{
+    const response=await fetch('/api/admin/data-location',{credentials:'same-origin',cache:'no-store'});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok){status.textContent=data.error||'دسترسی به تنظیمات پیشرفته امکان‌پذیر نیست.';if(response.status===401)status.textContent+=' ابتدا از صفحه مدیریت وارد حساب مدیر اصلی شوید.';move.disabled=true;return}
+    $('avdenCurrentPath').textContent=data.data_dir+'  ·  '+(data.record_count??0)+' رکورد';
+    pathInput.value=data.data_dir;move.disabled=false;status.textContent='دسترسی مدیر تأیید شد. مسیر جدید را وارد کنید.';pathInput.focus();pathInput.select();
+   }catch(_){status.textContent='ارتباط با سرور برقرار نشد. مطمئن شوید DABERIA در حال اجراست.';move.disabled=true}
+ }
+ document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&e.shiftKey&&String(e.key).toLowerCase()==='s'){e.preventDefault();openSettings()}});
+ $('avdenCloseStorage').addEventListener('click',()=>dialog.close());
+ move.addEventListener('click',async()=>{
+   const target=pathInput.value.trim();if(!target){status.textContent='مسیر جدید را وارد کنید.';pathInput.focus();return}
+   if(!confirm('اطلاعات فعلی DABERIA به مسیر زیر کپی و بررسی سلامت می‌شود. پس از تأیید، برنامه همان لحظه از مسیر جدید استفاده می‌کند و پوشه قبلی باقی می‌ماند. ادامه می‌دهید؟\n\n'+target)){return}
+   move.disabled=true;status.textContent='در حال تهیه نسخه پشتیبان، انتقال و بررسی سلامت اطلاعات...';
+   try{
+    const response=await fetch('/api/admin/data-location',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({data_dir:target})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok){status.textContent=data.error||'انتقال انجام نشد.';move.disabled=false;return}
+    if(data.same_location){status.textContent='این مسیر همین حالا مسیر فعال سرور است.';move.disabled=false;return}
+    status.textContent='انتقال موفق بود؛ '+data.record_count+' رکورد کپی و بررسی شد. مسیر جدید همین حالا فعال است.';
+    $('avdenCloseStorage').textContent='متوجه شدم';
+   }catch(_){status.textContent='پاسخ سرور قطع شد. اگر انتقال انجام شده، برنامه را دوباره اجرا کنید و مسیر جدید را بررسی کنید.';move.disabled=false}
+ });
+})();
+</script>
+</body></html>

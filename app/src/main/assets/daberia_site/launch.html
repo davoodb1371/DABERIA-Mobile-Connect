@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1118">
+<title>DABERIA | سامانه هوشمند نگهداری و قابلیت اطمینان</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1118;--bg2:#101b24;--panel:#14212b;--panel2:#192a36;--line:rgba(154,181,197,.18);--text:#eff5f7;--muted:#a0b1bc;--copper:#d69a5b;--copper2:#efbd82;--teal:#54c5b3;--blue:#7ab6d3;--red:#e47b78;--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,rgba(65,112,135,.22),transparent 32%),radial-gradient(ellipse at 93% 18%,rgba(200,126,63,.16),transparent 26%),linear-gradient(135deg,#080f15 0%,#0e1922 54%,#0a141c 100%);color:var(--text);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.8;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(133,165,182,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(133,165,182,.17) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(180deg,#000,transparent 82%)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.shell{position:relative;max-width:1440px;margin:auto;padding:26px clamp(16px,4vw,56px) 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:26px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:52px;height:52px;display:grid;place-items:center;position:relative;flex:none;border:1px solid rgba(239,189,130,.55);border-radius:16px;background:linear-gradient(145deg,rgba(214,154,91,.23),rgba(25,43,55,.7));box-shadow:inset 0 1px rgba(255,255,255,.1),0 8px 26px rgba(0,0,0,.2)}.brand-mark svg{width:34px;height:34px}.brand-name{font-size:25px;line-height:1;font-weight:900;letter-spacing:2.6px;color:#f4f7f8}.brand-sub{margin-top:6px;font-size:9px;letter-spacing:2.1px;color:#99acb8;direction:ltr;text-align:right}.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.server-pill{display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(48,139,124,.12);border:1px solid rgba(84,197,179,.25);color:#9ee4d8;font-size:11px}.dot{width:7px;height:7px;background:var(--teal);border-radius:50%;box-shadow:0 0 0 4px rgba(84,197,179,.12)}.icon-btn{border:1px solid var(--line);background:rgba(255,255,255,.035);color:#dce7eb;padding:8px 13px;border-radius:11px;font-size:12px}.icon-btn:hover{border-color:rgba(214,154,91,.55);background:rgba(214,154,91,.08)}.icon-btn.exit-btn{border-color:rgba(228,123,120,.42);color:#f0aaa5;background:rgba(228,123,120,.07)}.icon-btn.exit-btn:hover{border-color:rgba(228,123,120,.72);background:rgba(228,123,120,.13)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(48px,8vh,88px) 0 46px}.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--copper2);font-size:11px;letter-spacing:1.5px;font-weight:800}.kicker:before{content:"";width:28px;height:1px;background:var(--copper)}h1{font-size:clamp(32px,4.5vw,59px);line-height:1.3;letter-spacing:-1.3px;margin:17px 0 13px;font-weight:850}.hero h1 span{color:var(--copper2);white-space:nowrap}.lead{max-width:640px;color:#b8c6ce;font-size:15px;line-height:2.2;margin:0 0 26px}.actions{display:flex;gap:12px;flex-wrap:wrap}.action{min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border:1px solid transparent;border-radius:13px;font-weight:800;font-size:13px;transition:transform .18s,box-shadow .18s,border-color .18s}.action:hover{transform:translateY(-2px)}.action.primary{color:#17212a;background:linear-gradient(135deg,#efbd82,#c98243);box-shadow:0 10px 28px rgba(201,130,67,.18)}.action.primary:hover{box-shadow:0 14px 32px rgba(201,130,67,.27)}.action.secondary{color:#e6eef2;background:rgba(255,255,255,.035);border-color:rgba(154,181,197,.25)}.action.secondary:hover{border-color:rgba(214,154,91,.6);background:rgba(214,154,91,.07)}.action svg{width:18px;height:18px}.trustline{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:25px;color:#8fa2ae;font-size:10px}.trustline span{display:flex;align-items:center;gap:7px}.trustline i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--copper)}
+.visual{position:relative;min-height:420px;border:1px solid rgba(142,174,191,.2);border-radius:28px;background:linear-gradient(145deg,rgba(24,42,54,.92),rgba(12,23,32,.93));box-shadow:0 30px 90px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.055);overflow:hidden;padding:22px}.visual:before{content:"";position:absolute;width:390px;height:390px;right:-92px;top:-145px;border:1px solid rgba(214,154,91,.23);border-radius:50%;box-shadow:0 0 0 35px rgba(214,154,91,.035),0 0 0 70px rgba(214,154,91,.022)}.visual:after{content:"";position:absolute;inset:auto -5% -32% -5%;height:65%;background:radial-gradient(ellipse,rgba(64,132,144,.2),transparent 65%);pointer-events:none}.visual-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.visual-head strong{font-size:12px;letter-spacing:1px}.visual-head small{display:block;color:#8297a5;font-size:9px;letter-spacing:1.1px;direction:ltr;text-align:right}.live{font-size:9px;color:#91dccd;display:flex;align-items:center;gap:7px}.plant{position:relative;z-index:1;height:226px;margin:18px 0 12px;display:grid;place-items:center}.plant svg{width:100%;height:100%;overflow:visible}.metric-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.metric{padding:12px 13px;border:1px solid rgba(144,174,190,.16);border-radius:13px;background:rgba(8,17,24,.38)}.metric small{display:block;color:#8ea2af;font-size:9px}.metric strong{display:block;color:#e6edf0;font-size:17px;margin-top:3px;direction:ltr;text-align:right}.metric em{font-size:9px;color:var(--teal);font-style:normal}
+.modules{padding:16px 0 44px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:17px}.section-head small{color:var(--copper2);font-size:10px;letter-spacing:1.6px;direction:ltr}.section-head h2{font-size:20px;margin:4px 0 0}.section-head p{font-size:11px;color:#8fa1ac;margin:0;max-width:450px}.module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.module{min-height:148px;padding:18px;border-radius:17px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(24,40,52,.76),rgba(15,27,36,.82));transition:.18s}.module:hover{transform:translateY(-3px);border-color:rgba(214,154,91,.43);background:linear-gradient(145deg,rgba(33,52,65,.88),rgba(15,27,36,.9))}.module-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;color:var(--copper2);background:rgba(214,154,91,.1);border:1px solid rgba(214,154,91,.17);font-size:17px}.module h3{font-size:13px;margin:12px 0 3px}.module p{font-size:10px;color:#91a4af;margin:0;line-height:1.8}
+.start-config{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 21px;border:1px solid rgba(214,154,91,.22);border-radius:18px;background:linear-gradient(100deg,rgba(214,154,91,.075),rgba(24,42,54,.65));margin:2px 0 30px}.start-config strong{font-size:13px}.start-config p{margin:3px 0 0;color:#95a8b3;font-size:10px}.start-config button{white-space:nowrap}
+.footer{border-top:1px solid var(--line);padding:18px 0 4px;display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;color:#81939e;font-size:10px}.owner{color:#c8d2d8}.owner strong{color:#e9eff1}.footer-brand{direction:ltr;text-align:left;letter-spacing:1px;color:#9eacb4}.footer-brand b{color:var(--copper2)}
+dialog{width:min(520px,calc(100vw - 30px));padding:0;border:1px solid rgba(158,185,199,.24);border-radius:20px;background:#14232d;color:var(--text);box-shadow:0 30px 100px #000b}dialog::backdrop{background:rgba(2,8,12,.75);backdrop-filter:blur(7px)}.dialog-inner{padding:24px}.dialog-inner h2{margin:0 0 5px;font-size:18px}.dialog-inner p{margin:0 0 18px;color:#9fb0bb;font-size:11px}.choices{display:grid;gap:9px}.choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid rgba(150,179,194,.18);border-radius:12px;background:rgba(255,255,255,.025);font-size:12px}.choice:has(input:checked){border-color:rgba(214,154,91,.65);background:rgba(214,154,91,.09)}.choice input{accent-color:var(--copper);width:16px;height:16px}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.dialog-actions button{min-width:100px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:54px}.visual{max-width:680px;width:100%;margin-inline:auto}.module-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.shell{padding:16px}.top{align-items:flex-start}.top-right{justify-content:flex-end}.server-pill{font-size:9px}.brand-mark{width:44px;height:44px}.brand-name{font-size:21px}.hero{padding:42px 0 30px}h1{font-size:34px}.lead{font-size:13px}.actions{display:grid}.action{width:100%}.visual{min-height:385px;padding:16px}.plant{height:205px}.metric{padding:9px}.metric strong{font-size:14px}.module-grid{grid-template-columns:1fr 1fr;gap:9px}.module{min-height:140px;padding:13px}.section-head{display:block}.section-head p{margin-top:7px}.start-config{align-items:flex-start;flex-direction:column}.footer{align-items:flex-start}.footer-brand{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="brand" href="/?welcome=1" aria-label="صفحه آغاز DABERIA">
+      <span class="brand-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4.5 41.2 14.4v19.2L24 43.5 6.8 33.6V14.4L24 4.5Z" stroke="#E6B77F" stroke-width="1.6"/><path d="m13.5 32 10.4-18L34.5 32M18 25h11.8" stroke="#F5D3A9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4.5v7" stroke="#54C5B3" stroke-width="2"/></svg></span>
+      <span><span class="brand-name">DABERIA</span><span class="brand-sub">INDUSTRIAL INTELLIGENCE</span></span>
+    </a>
+    <div class="top-right"><span class="server-pill"><i class="dot"></i> محیط عملیاتی آماده</span><button class="icon-btn" id="aboutBtn">درباره DABERIA</button><button class="icon-btn exit-btn" type="button" data-daberia-exit>⏻ خروج امن از برنامه</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="kicker">DABERIA INDUSTRIAL SUITE <span style="color:#718894">/</span> MAINTENANCE &amp; RELIABILITY</div>
+        <h1>کنترل هوشمندتر،<br><span>نگهداری قابل‌اتکاتر.</span></h1>
+        <p class="lead">محیط یکپارچه ثبت و مدیریت درخواست‌های تعمیراتی، پایش توقفات تجهیزات و تحلیل قابلیت اطمینان. داده عملیاتی را یک‌بار ثبت کنید و از همان منبع برای تصمیم‌گیری، گزارش و بهبود عملکرد استفاده کنید.</p>
+        <div class="actions">
+          <a class="action primary" href="/dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3h8v4h-8zM3 17h8v4H3z"/></svg> ورود به داشبورد تحلیلی <span>←</span></a>
+          <a class="action secondary" href="/manage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h6"/></svg> ثبت درخواست و مدیریت اطلاعات <span>←</span></a>
+        </div>
+        <div class="trustline"><span><i></i> تحلیل MTTR / MTBF</span><span><i></i> تحلیل وایبول و پارتو</span><span><i></i> بانک اطلاعات مرکزی</span></div>
+      </div>
+
+      <div class="visual" aria-label="نمای مفهومی سامانه صنعتی DABERIA">
+        <div class="visual-head"><div><strong>OPERATIONAL INTELLIGENCE</strong><small>DABERIA / RELIABILITY OVERVIEW</small></div><span class="live"><i class="dot"></i> SECURE WORKSPACE</span></div>
+        <div class="plant">
+          <svg viewBox="0 0 540 250" role="img" aria-label="نمای گرافیکی تجهیزات و اتصال‌های صنعتی">
+            <defs><linearGradient id="tank" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34576a" stop-opacity=".72"/><stop offset="1" stop-color="#132a38" stop-opacity=".4"/></linearGradient><linearGradient id="pipe" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d69a5b"/><stop offset=".55" stop-color="#5cc8b7"/><stop offset="1" stop-color="#d69a5b"/></linearGradient></defs>
+            <g opacity=".22" stroke="#9bb4c2" stroke-width=".8"><path d="M18 210H522M18 170H522M18 130H522M18 90H522M18 50H522" stroke-dasharray="3 8"/><path d="M70 20V225M150 20V225M230 20V225M310 20V225M390 20V225M470 20V225" stroke-dasharray="3 8"/></g>
+            <g stroke="#9eb8c6" stroke-width="1.5" fill="url(#tank)"><path d="M76 91q0-13 14-13h55q14 0 14 13v107H76z"/><path d="M68 91h93M84 78v-14h67v14M90 108h55M90 126h55M90 144h55"/><path d="M226 116q0-16 15-16h59q15 0 15 16v82H226z"/><path d="M218 116h105M238 99V84h66v15M240 132h58M240 149h58"/><path d="M383 77q0-14 15-14h55q15 0 15 14v121H383z"/><path d="M375 77h101M394 63V48h63v15M397 95h57M397 114h57M397 133h57M397 152h57"/></g>
+            <g stroke="url(#pipe)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M159 177h67M315 161h68M46 177h30M469 177h34v-47h-38"/><path d="M159 106h35v-28h32M315 132h35V77h33" stroke-width="3" opacity=".8"/></g>
+            <g fill="#d69a5b" stroke="#f5d3a9" stroke-width="1.2"><circle cx="193" cy="177" r="6"/><circle cx="349" cy="161" r="6"/><circle cx="195" cy="78" r="5"/><circle cx="350" cy="77" r="5"/></g>
+            <g fill="#87d8cb"><circle cx="46" cy="177" r="4"/><circle cx="503" cy="130" r="4"/></g>
+            <g font-family="Tahoma, sans-serif" font-size="9" fill="#afc3cd"><text x="105" y="220" text-anchor="middle">ASSET 01</text><text x="270" y="220" text-anchor="middle">ASSET 02</text><text x="426" y="220" text-anchor="middle">ASSET 03</text></g>
+          </svg>
+        </div>
+        <div class="metric-grid"><div class="metric"><small>RELIABILITY</small><strong>MTBF</strong><em>تحلیل فاصله خرابی</em></div><div class="metric"><small>MAINTENANCE</small><strong>MTTR</strong><em>تحلیل زمان تعمیر</em></div><div class="metric"><small>PERFORMANCE</small><strong>OEE / KPI</strong><em>پایش شاخص‌ها</em></div></div>
+      </div>
+    </section>
+
+    <section class="modules">
+      <div class="section-head"><div><small>ONE CONNECTED WORKSPACE</small><h2>یک محیط، چهار جریان کاری</h2></div><p>از ورود اطلاعات تا تحلیل و گزارش‌گیری؛ مسیرهای اصلی کار در دسترس و روشن هستند.</p></div>
+      <div class="module-grid">
+        <a class="module" href="/manage"><span class="module-icon">▤</span><h3>ثبت و مدیریت درخواست</h3><p>ثبت سریع، اصلاح سوابق، جست‌وجو و مدیریت بانک اطلاعاتی</p></a>
+        <a class="module" href="/dashboard"><span class="module-icon">▥</span><h3>داشبورد مدیریتی</h3><p>نمای کلی توقفات، شاخص‌های نت و گزارش‌های عملیاتی</p></a>
+        <a class="module" href="/dashboard"><span class="module-icon">⌁</span><h3>قابلیت اطمینان</h3><p>MTTR، MTBF، وایبول، پارتو و تحلیل خرابی‌های تکراری</p></a>
+        <a class="module" href="/dashboard"><span class="module-icon">◫</span><h3>گزارش و تصمیم‌سازی</h3><p>مقایسه دوره‌ای، کنترل کیفیت داده و خروجی گزارش‌ها</p></a>
+      </div>
+    </section>
+
+    <section class="start-config">
+      <div><strong>نحوه شروع برنامه را انتخاب کنید</strong><p>مشخص کنید DABERIA در دفعات بعد با کدام صفحه باز شود؛ این انتخاب فقط در همین مرورگر ذخیره می‌شود.</p></div>
+      <button class="icon-btn" id="startupBtn">تنظیم صفحه آغاز برنامه ⚙</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><div class="owner">طراحی، توسعه و مالکیت نرم‌افزار: <strong>Eng. Davood Bagheri</strong></div><div style="margin-top:3px">DABERIA · سامانه هوشمند نگهداری و قابلیت اطمینان</div></div>
+    <div class="footer-brand"><b>DABERIA</b> INDUSTRIAL SUITE · PERSONAL EDITION</div>
+  </footer>
+</div>
+
+<dialog id="startupDialog"><div class="dialog-inner"><h2>تنظیم صفحه آغاز DABERIA</h2><p>در هر بار اجرای برنامه، کدام صفحه به‌صورت خودکار باز شود؟ ورود کاربری همچنان الزامی است.</p><form id="startupForm"><div class="choices"><label class="choice"><input type="radio" name="startTarget" value="welcome"> نمایش صفحه شروع DABERIA</label><label class="choice"><input type="radio" name="startTarget" value="dashboard"> ورود مستقیم به داشبورد تحلیلی</label><label class="choice"><input type="radio" name="startTarget" value="manage"> ورود مستقیم به ثبت و مدیریت اطلاعات</label></div><div class="dialog-actions"><button type="button" class="icon-btn" id="cancelStartup">انصراف</button><button type="submit" class="action primary" style="min-height:42px;padding:7px 17px">ذخیره تنظیمات</button></div></form></div></dialog>
+<dialog id="aboutDialog"><div class="dialog-inner"><h2>درباره DABERIA</h2><p>DABERIA Industrial Suite یک محیط یکپارچه برای مدیریت داده‌های نگهداری و تعمیرات، تحلیل توقفات و پشتیبانی از تصمیم‌های قابلیت اطمینان است.</p><div class="choices"><div class="choice">نام محصول: DABERIA Industrial Maintenance &amp; Reliability Suite</div><div class="choice">مالک، طراح و توسعه‌دهنده: Eng. Davood Bagheri</div><div class="choice">ذخیره‌سازی مرکزی: پایگاه داده محلی SQLite روی درایو سرور</div></div><div class="dialog-actions"><button type="button" class="action primary" id="closeAbout" style="min-height:42px;padding:7px 17px">بستن</button></div></div></dialog>
+<script src="/static/daberia-exit.js"></script>
+<script>
+(()=>{'use strict';const key='AVDEN_STARTUP_PREFS_V2';const params=new URLSearchParams(location.search);let prefs={target:'welcome'};try{prefs=Object.assign(prefs,JSON.parse(localStorage.getItem(key)||'{}'))}catch(_){}
+function storePrefs(value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_){return false}}
+const destinations={dashboard:'/dashboard',manage:'/manage'};
+if(!params.has('welcome')&&prefs.target&&prefs.target!=='welcome'&&destinations[prefs.target]){location.replace(destinations[prefs.target]);return;}
+const startupDialog=document.getElementById('startupDialog'),aboutDialog=document.getElementById('aboutDialog');
+document.getElementById('startupBtn').addEventListener('click',()=>{const current=prefs.target||'welcome';const radio=document.querySelector(`input[name="startTarget"][value="${current}"]`);if(radio)radio.checked=true;startupDialog.showModal()});
+document.getElementById('cancelStartup').addEventListener('click',()=>startupDialog.close());
+document.getElementById('startupForm').addEventListener('submit',e=>{e.preventDefault();const target=new FormData(e.currentTarget).get('startTarget')||'welcome';prefs={target};const persisted=storePrefs(prefs);startupDialog.close();const msg=document.createElement('div');msg.textContent=persisted?'تنظیم صفحه آغاز ذخیره شد.':'ذخیره‌سازی مرورگر در دسترس نیست؛ این انتخاب فقط برای همین نشست معتبر است.';msg.style.cssText='position:fixed;bottom:22px;left:22px;padding:12px 18px;border:1px solid rgba(84,197,179,.4);border-radius:12px;background:#16332f;color:#b9eee4;z-index:99;font-size:12px;box-shadow:0 10px 35px #0006';document.body.appendChild(msg);setTimeout(()=>msg.remove(),2600)});
+document.getElementById('aboutBtn').addEventListener('click',()=>aboutDialog.showModal());document.getElementById('closeAbout').addEventListener('click',()=>aboutDialog.close());
+})();
+</script>
+<style id="avden-admin-storage-style">
+#avdenStorageDialog{width:min(590px,calc(100vw - 28px));border:1px solid rgba(215,155,91,.38);border-radius:20px;padding:0;background:#101d28;color:#edf3f5;box-shadow:0 30px 100px #000b;direction:rtl}
+#avdenStorageDialog::backdrop{background:rgba(2,8,13,.78);backdrop-filter:blur(7px)}
+#avdenStorageDialog .avden-box{padding:24px;background:radial-gradient(ellipse at 90% 0,rgba(215,155,91,.13),transparent 42%),linear-gradient(145deg,#142633,#0d1822)}
+#avdenStorageDialog h2{margin:0 0 8px;color:#f0c28e;font-size:19px}#avdenStorageDialog p{color:#9fb2bc;font-size:12px;line-height:1.9;margin:0 0 15px}
+#avdenStorageDialog label{display:block;color:#d8e1e5;font-size:12px;margin:0 0 8px}
+#avdenStorageDialog input{width:100%;height:46px;padding:0 13px;border-radius:11px;border:1px solid rgba(143,176,191,.25);background:#08141e;color:#eff5f6;font:13px Consolas,'Segoe UI',sans-serif;direction:ltr;text-align:left;outline:none}
+#avdenStorageDialog input:focus{border-color:#d79b5b;box-shadow:0 0 0 3px rgba(215,155,91,.12)}
+#avdenStorageDialog .avden-current{padding:10px 12px;border:1px solid rgba(89,199,183,.2);border-radius:10px;background:rgba(89,199,183,.06);color:#b5d6d2;font-size:11px;line-height:1.8;direction:ltr;text-align:left;overflow-wrap:anywhere;margin-bottom:14px}
+#avdenStorageDialog .avden-warning{border-right:3px solid #d79b5b;padding:8px 11px;background:rgba(215,155,91,.07);color:#d9c3a9;font-size:11px;line-height:1.9;border-radius:7px;margin-top:13px}
+#avdenStorageDialog .avden-status{min-height:23px;margin:12px 0 0;font-size:12px;line-height:1.8;color:#91cfc4}
+#avdenStorageDialog .avden-actions{display:flex;gap:9px;justify-content:flex-start;flex-wrap:wrap;margin-top:17px}
+#avdenStorageDialog button{border-radius:10px;padding:10px 15px;font:inherit;font-size:12px;cursor:pointer;border:1px solid rgba(150,180,193,.22);background:#182c39;color:#dce7eb}
+#avdenStorageDialog button.primary{background:linear-gradient(135deg,#e4b174,#b97942);border-color:#e8bd89;color:#17232a;font-weight:800}
+#avdenStorageDialog button:disabled{opacity:.55;cursor:wait}
+#avdenStorageHint{position:fixed;bottom:16px;left:16px;z-index:99999;max-width:min(440px,calc(100vw - 32px));padding:12px 16px;border:1px solid rgba(215,155,91,.3);border-radius:12px;background:#132431;color:#e8eef1;box-shadow:0 12px 40px #0008;font:12px/1.8 'Segoe UI',Tahoma,sans-serif;direction:rtl}
+</style>
+<dialog id="avdenStorageDialog">
+ <div class="avden-box">
+  <h2>تنظیمات پیشرفته محل پایگاه داده</h2>
+  <p>این بخش فقط برای مدیر سامانه است. با انتقال، پایگاه داده، کاربران، پشتیبان‌ها و فایل‌های اکسل اصلی به پوشه مقصد کپی می‌شوند.</p>
+  <label>مسیر فعلی داده‌ها</label><div class="avden-current" id="avdenCurrentPath">در حال دریافت...</div>
+  <label for="avdenNewDataPath">مسیر جدید پایگاه داده</label>
+  <input id="avdenNewDataPath" type="text" placeholder="D:\DABERIA_Data" autocomplete="off" spellcheck="false">
+  <div class="avden-warning">پوشه مقصد باید خالی و روی دیسک محلی همین کامپیوتر باشد (مانند D:\DABERIA_Data). مسیر شبکه‌ای یا پوشه اشتراکی برای پایگاه داده زنده قابل استفاده نیست. پس از انتقال موفق، مسیر جدید فعال و پوشه قبلی حفظ می‌شود.</div>
+  <div class="avden-status" id="avdenStorageStatus" role="status"></div>
+  <div class="avden-actions">
+   <button class="primary" id="avdenMoveStorage">انتقال اطلاعات و تغییر مسیر</button>
+   <button id="avdenCloseStorage">بستن</button>
+  </div>
+ </div>
+</dialog>
+<script id="avden-admin-storage-script">
+(()=>{'use strict';
+ const dialog=document.getElementById('avdenStorageDialog');if(!dialog)return;
+ const $=id=>document.getElementById(id), pathInput=$('avdenNewDataPath'),status=$('avdenStorageStatus'),move=$('avdenMoveStorage');
+ function notice(text,ms=6500){let n=$('avdenStorageHint');if(!n){n=document.createElement('div');n.id='avdenStorageHint';document.body.appendChild(n)}n.textContent=text;n.hidden=false;clearTimeout(notice.timer);notice.timer=setTimeout(()=>n.remove(),ms)}
+ async function openSettings(){
+   dialog.showModal();status.textContent='در حال بررسی دسترسی مدیر...';move.disabled=true;pathInput.value='';$('avdenCurrentPath').textContent='در حال دریافت...';
+   try{
+    const response=await fetch('/api/admin/data-location',{credentials:'same-origin',cache:'no-store'});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok){status.textContent=data.error||'دسترسی به تنظیمات پیشرفته امکان‌پذیر نیست.';if(response.status===401)status.textContent+=' ابتدا از صفحه مدیریت وارد حساب مدیر اصلی شوید.';move.disabled=true;return}
+    $('avdenCurrentPath').textContent=data.data_dir+'  ·  '+(data.record_count??0)+' رکورد';
+    pathInput.value=data.data_dir;move.disabled=false;status.textContent='دسترسی مدیر تأیید شد. مسیر جدید را وارد کنید.';pathInput.focus();pathInput.select();
+   }catch(_){status.textContent='ارتباط با سرور برقرار نشد. مطمئن شوید DABERIA در حال اجراست.';move.disabled=true}
+ }
+ document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&e.shiftKey&&String(e.key).toLowerCase()==='s'){e.preventDefault();openSettings()}});
+ $('avdenCloseStorage').addEventListener('click',()=>dialog.close());
+ move.addEventListener('click',async()=>{
+   const target=pathInput.value.trim();if(!target){status.textContent='مسیر جدید را وارد کنید.';pathInput.focus();return}
+   if(!confirm('اطلاعات فعلی DABERIA به مسیر زیر کپی و بررسی سلامت می‌شود. پس از تأیید، برنامه همان لحظه از مسیر جدید استفاده می‌کند و پوشه قبلی باقی می‌ماند. ادامه می‌دهید؟\n\n'+target)){return}
+   move.disabled=true;status.textContent='در حال تهیه نسخه پشتیبان، انتقال و بررسی سلامت اطلاعات...';
+   try{
+    const response=await fetch('/api/admin/data-location',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({data_dir:target})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok){status.textContent=data.error||'انتقال انجام نشد.';move.disabled=false;return}
+    if(data.same_location){status.textContent='این مسیر همین حالا مسیر فعال سرور است.';move.disabled=false;return}
+    status.textContent='انتقال موفق بود؛ '+data.record_count+' رکورد کپی و بررسی شد. مسیر جدید همین حالا فعال است.';
+    $('avdenCloseStorage').textContent='متوجه شدم';
+   }catch(_){status.textContent='پاسخ سرور قطع شد. اگر انتقال انجام شده، برنامه را دوباره اجرا کنید و مسیر جدید را بررسی کنید.';move.disabled=false}
+ });
+})();
+</script>
+</body>
+</html>
