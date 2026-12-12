@@ -87,31 +87,6 @@ jobs:
           :app:assembleDebug
           :app:assembleRelease
 
-      - name: Install and launch APK on Android emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
-        timeout-minutes: 15
-        with:
-          api-level: 30
-          target: default
-          arch: x86_64
-          profile: pixel_2
-          emulator-boot-timeout: 600
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          disable-animations: true
-          script: |
-            set -euo pipefail
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
-            adb shell am force-stop com.daberia.connect || true
-            adb shell am start -W -n com.daberia.connect/.MainActivity
-            sleep 12
-            if ! adb shell pidof com.daberia.connect; then
-              adb logcat -d -t 3000
-              exit 1
-            fi
-            adb shell dumpsys package com.daberia.connect | grep -E 'versionCode=|versionName='
-
       - name: Align unsigned release APK and assemble signing kit
         shell: bash
         run: |
@@ -120,7 +95,7 @@ jobs:
           test -x "$BUILD_TOOLS/zipalign"
           test -f "$BUILD_TOOLS/lib/apksigner.jar"
           mkdir -p release-signing-kit
-          "$BUILD_TOOLS/zipalign" -f -v 4 app/build/outputs/apk/release/app-release-unsigned.apk release-signing-kit/DABERIA-2.0.0-release-unsigned-aligned.apk
+          "$BUILD_TOOLS/zipalign" -P 16 -f -v 4 app/build/outputs/apk/release/app-release-unsigned.apk release-signing-kit/DABERIA-2.0.0-release-unsigned-aligned.apk
           cp "$BUILD_TOOLS/lib/apksigner.jar" release-signing-kit/apksigner.jar
           printf '%s\n' 'DABERIA Android 2.0.0 release signing kit.' 'The APK is aligned but unsigned. Sign with the owners existing DABERIA PKCS12 keystore.' 'Application ID: com.daberia.connect. Never upload the private keystore or its password to this repository.' > release-signing-kit/README.txt
 
@@ -148,3 +123,29 @@ jobs:
           path: app/build/reports/lint-results-debug.html
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: Install and launch APK on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
+        timeout-minutes: 15
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell am force-stop com.daberia.connect || true
+            adb shell am start -W -n com.daberia.connect/.MainActivity
+            sleep 12
+            if ! adb shell pidof com.daberia.connect; then
+              adb logcat -d -t 3000
+              exit 1
+            fi
+            adb shell dumpsys package com.daberia.connect | grep -E 'versionCode=|versionName='
+
