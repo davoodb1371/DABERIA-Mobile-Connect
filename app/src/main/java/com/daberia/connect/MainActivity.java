@@ -596,7 +596,16 @@ public class MainActivity extends Activity {
         changeServer.setBackgroundColor(Color.TRANSPARENT);
         toolbar.addView(changeServer, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, dp(52)));
-        changeServer.setOnClickListener(v -> showSetupScreen(true));
+        changeServer.setOnClickListener(v -> {
+            if (localServerActive) {
+                localServerActive = false;
+                serverOrigin = "";
+                getPreferences(Context.MODE_PRIVATE).edit()
+                        .remove(PREF_SERVER).putBoolean(PREF_LOCAL_MODE, false).apply();
+                stopLocalPersonalServerAsync();
+            }
+            showSetupScreen(true);
+        });
         container.addView(toolbar, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(52)));
 
