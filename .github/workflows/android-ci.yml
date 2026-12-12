@@ -47,18 +47,44 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      - name: Run unit tests, lint, and build debug APK
+      - name: Run unit tests, lint, and build debug and release APKs
         run: >-
           gradle --no-daemon --stacktrace
           :app:testDebugUnitTest
           :app:lintDebug
           :app:assembleDebug
+          :app:assembleRelease
+
+      - name: Prepare unsigned release package and signing tool
+        run: |
+          BUILD_TOOLS="${ANDROID_HOME}/build-tools/36.0.0"
+          test -x "$BUILD_TOOLS/zipalign"
+          test -f "$BUILD_TOOLS/lib/apksigner.jar"
+          mkdir -p release-signing-kit
+          "$BUILD_TOOLS/zipalign" -f -v 4 \
+            app/build/outputs/apk/release/app-release-unsigned.apk \
+            release-signing-kit/DABERIA-Connect-release-unsigned-aligned.apk
+          cp "$BUILD_TOOLS/lib/apksigner.jar" release-signing-kit/apksigner.jar
+          cat > release-signing-kit/README.txt <<'EOF'
+          DABERIA Connect Release signing kit
+          The APK in this package is aligned but UNSIGNED.
+          Sign it with the owner-controlled PKCS12 keystore using apksigner.
+          Never upload the private keystore or its password to the public repository.
+          EOF
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: DABERIA-Connect-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload unsigned release signing kit
+        uses: actions/upload-artifact@v4
+        with:
+          name: DABERIA-Connect-unsigned-release-signing-kit
+          path: release-signing-kit/
           if-no-files-found: error
           retention-days: 14
 
