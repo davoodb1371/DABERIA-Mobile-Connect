@@ -6,9 +6,9 @@
 **Android application ID:** `com.daberia.connect`  
 **Suggested tagline:** DABERIA — the maintenance team's mobile companion
 
-A secure Android companion for an existing DABERIA Enterprise Central server. It validates the configured HTTPS server before connecting, supports the organization's public root CA installation flow, spreadsheet uploads, and authenticated downloads through Android WebView.
+A secure Android client for an existing DABERIA-compatible HTTPS server. The server address can point to a personal computer, private/VPS host, cloud deployment, or organization server. The app validates the DABERIA health endpoint before opening the workspace and supports a public root CA installation flow, spreadsheet uploads, and authenticated downloads through Android WebView.
 
-> This is a mobile client for an existing DABERIA Central installation. It does not replace the Windows server, host the SQLite database on the phone, or provide offline operation.
+> Important scope: this change makes the client host-agnostic; it does **not** make the Android phone a server. The DABERIA backend and database must still run on a separate host. Phone-hosted backend, local database lifecycle, and background server service are not included in this build.
 
 ## Current build status
 
@@ -22,7 +22,7 @@ The latest verified GitHub Actions run is [Android CI #22](https://github.com/da
 - The APK artifact was uploaded as `DABERIA-Connect-debug-apk`.
 - The Lint report contains two remaining security-design warnings described below.
 - The APK is a Debug build for internal testing, not a production-signed Cafe Bazaar release.
-- Real-device QA and connection testing against a company's live DABERIA Central server remain outstanding.
+- Real-device QA and connection testing against personal, cloud, and organization DABERIA-compatible servers remain outstanding.
 
 ## Repository contents
 
@@ -56,12 +56,11 @@ Two Lint warnings remain intentionally visible:
 
 Never place a CA private key, APK signing key, passwords, API tokens, or real company data in this repository.
 
-## Company prerequisites
+## Supported server locations and limits
 
-1. DABERIA Central must be installed and running on the organization's Windows server.
-2. The Android device must be on the company LAN/Wi-Fi or an approved private network with access to the server.
-3. The user needs the HTTPS server address and the public `root.crt` from company IT.
-4. The Windows server remains responsible for authentication, business logic, and SQLite data.
+The connection screen accepts an HTTPS origin for a DABERIA-compatible service, whether it is hosted on a personal computer, a private/cloud host, or an organization's server. The host must be running, reachable from the phone, and serve the DABERIA web workspace at `/`. Its `GET /healthz` endpoint must return HTTP 200 JSON with `ok: true` and `service: "daberia"`; the optional `mode` field is no longer restricted to `central`.
+
+The app still does not start or install the backend. In particular, `localhost` on Android points to the phone itself, and this build does not provide a local server there. To use a PC as the host, install and run the DABERIA backend on that PC, enable HTTPS, and connect the phone to a network/VPN that can reach it. Do not expose the database port or use direct public port forwarding as a shortcut. For an organization server, follow that server owner's approved network and certificate instructions.
 
 ## Before Cafe Bazaar publication
 

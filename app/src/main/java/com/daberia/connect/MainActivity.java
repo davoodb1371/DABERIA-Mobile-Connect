@@ -52,7 +52,7 @@ import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.util.Locale;
 
-/** Secure Android companion for an organization-hosted DABERIA Central server. */
+/** Secure Android client for any HTTPS-hosted, DABERIA-compatible server. */
 public class MainActivity extends Activity {
     private static final String PREFS = "daberia_connect_settings";
     private static final String PREF_SERVER = "server_origin";
@@ -183,14 +183,14 @@ public class MainActivity extends Activity {
         brand.setLetterSpacing(0.04f);
         page.addView(brand, matchWrap());
 
-        TextView subtitle = text("CONNECT  ·  ENTERPRISE WORKSPACE", 10, MUTED, true);
+        TextView subtitle = text("CONNECT  ·  PERSONAL & ORGANIZATION", 10, MUTED, true);
         subtitle.setGravity(Gravity.CENTER);
         subtitle.setTextDirection(View.TEXT_DIRECTION_LTR);
         LinearLayout.LayoutParams subtitleParams = matchWrap();
         subtitleParams.topMargin = dp(2);
         page.addView(subtitle, subtitleParams);
 
-        TextView intro = text("دسترسی امن و یکپارچه به سامانه نگهداری و قابلیت اطمینان شرکت", 16, INK, true);
+        TextView intro = text("دسترسی امن به سامانه دبیریا برای استفاده شخصی، مجموعه‌ها و سازمان‌ها", 16, INK, true);
         intro.setGravity(Gravity.CENTER);
         intro.setLineSpacing(dp(4), 1.0f);
         LinearLayout.LayoutParams introParams = matchWrap();
@@ -204,7 +204,7 @@ public class MainActivity extends Activity {
         card.setBackground(rounded(Color.WHITE, Color.rgb(219, 232, 231), 20));
         page.addView(card, matchWrap());
 
-        TextView heading = text("اتصال به سرور شرکت", 18, DARK, true);
+        TextView heading = text("اتصال به سرور DABERIA", 18, DARK, true);
         card.addView(heading, matchWrap());
 
         TextView serverLabel = text("نشانی سرور (HTTPS)", 13, INK, true);
@@ -227,19 +227,19 @@ public class MainActivity extends Activity {
         inputParams.topMargin = dp(8);
         card.addView(serverInput, inputParams);
 
-        TextView hint = text("آدرس سرور را از مدیر فناوری اطلاعات شرکت دریافت کنید. گوشی باید به همان شبکه داخلی متصل باشد.", 12, MUTED, false);
+        TextView hint = text("نشانی HTTPS می‌تواند متعلق به رایانه شخصی، سرور خصوصی، فضای ابری یا سرور سازمان باشد. میزبان باید روشن و از شبکه گوشی قابل دسترسی باشد.", 12, MUTED, false);
         hint.setLineSpacing(dp(3), 1.0f);
         LinearLayout.LayoutParams hintParams = matchWrap();
         hintParams.topMargin = dp(8);
         card.addView(hint, hintParams);
 
-        Button certificateButton = actionButton("۱) نصب گواهی امن شرکت (.crt)", false);
+        Button certificateButton = actionButton("۱) نصب گواهی ریشه سرور (.crt)", false);
         LinearLayout.LayoutParams certParams = matchWrap();
         certParams.topMargin = dp(18);
         card.addView(certificateButton, certParams);
-        certificateButton.setOnClickListener(v -> chooseCompanyCertificate());
+        certificateButton.setOnClickListener(v -> chooseServerCertificate());
 
-        TextView certificateHint = text("فقط فایل root.crt عمومی را از مدیر شرکت بگیرید؛ فایل کلید خصوصی را هرگز دریافت یا نصب نکنید.", 11, MUTED, false);
+        TextView certificateHint = text("فقط گواهی ریشه عمومی سرور را از مالک یا مدیر همان میزبان بگیرید؛ فایل کلید خصوصی را هرگز دریافت یا نصب نکنید.", 11, MUTED, false);
         certificateHint.setLineSpacing(dp(3), 1.0f);
         LinearLayout.LayoutParams certHintParams = matchWrap();
         certHintParams.topMargin = dp(7);
@@ -251,7 +251,7 @@ public class MainActivity extends Activity {
         progressParams.topMargin = dp(14);
         card.addView(progressBar, progressParams);
 
-        statusView = text("برای اتصال، ابتدا گواهی شرکت را نصب کنید و سپس نشانی سرور را بررسی کنید.", 12, MUTED, false);
+        statusView = text("نشانی سرور DABERIA را وارد کنید؛ در صورت استفاده از گواهی خصوصی، گواهی ریشه عمومی همان سرور را نصب کنید.", 12, MUTED, false);
         statusView.setLineSpacing(dp(3), 1.0f);
         LinearLayout.LayoutParams statusParams = matchWrap();
         statusParams.topMargin = dp(10);
@@ -271,7 +271,7 @@ public class MainActivity extends Activity {
             page.addView(saved, savedParams);
         }
 
-        TextView footer = text("اتصال فقط از طریق HTTPS انجام می‌شود. برنامه بدون سرور مرکزی شرکت قابل استفاده نیست.", 11, MUTED, false);
+        TextView footer = text("اتصال فقط از طریق HTTPS انجام می‌شود. در این نسخه، Backend باید روی یک میزبان جداگانه (رایانه یا سرور) اجرا باشد؛ اجرای سرور داخل خود گوشی هنوز پشتیبانی نمی‌شود.", 11, MUTED, false);
         footer.setGravity(Gravity.CENTER);
         footer.setLineSpacing(dp(3), 1.0f);
         LinearLayout.LayoutParams footerParams = matchWrap();
@@ -286,7 +286,7 @@ public class MainActivity extends Activity {
                 LinearLayout.LayoutParams.WRAP_CONTENT);
     }
 
-    private void chooseCompanyCertificate() {
+    private void chooseServerCertificate() {
         Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         picker.addCategory(Intent.CATEGORY_OPENABLE);
         picker.setType("*/*");
@@ -319,22 +319,22 @@ public class MainActivity extends Activity {
             certificate.checkValidity();
             if (certificate.getBasicConstraints() < 0
                     || !certificate.getSubjectX500Principal().equals(certificate.getIssuerX500Principal())) {
-                throw new IllegalArgumentException("این فایل گواهی ریشه خودامضا (CA) نیست؛ فایل root.crt شرکت را انتخاب کنید.");
+                throw new IllegalArgumentException("این فایل گواهی ریشه خودامضا (CA) نیست؛ گواهی ریشه عمومی سرور را انتخاب کنید.");
             }
             certificate.verify(certificate.getPublicKey());
             byte[] encodedCertificate = certificate.getEncoded();
             String fingerprint = sha256Fingerprint(encodedCertificate);
             String message = "صادرکننده: " + certificate.getSubjectX500Principal()
                     + "\n\nاثر انگشت SHA-256:\n" + fingerprint
-                    + "\n\nاثر انگشت را با مدیر فناوری اطلاعات شرکت تطبیق دهید. فقط در صورت تطابق، نصب را ادامه دهید.";
+                    + "\n\nاثر انگشت را با مالک یا مدیر همان سرور تطبیق دهید. فقط در صورت تطابق، نصب را ادامه دهید.";
             new AlertDialog.Builder(this)
-                    .setTitle("تأیید گواهی ریشه شرکت")
+                    .setTitle("تأیید گواهی ریشه سرور")
                     .setMessage(message)
                     .setNegativeButton("لغو", (dialog, which) -> dialog.dismiss())
                     .setPositiveButton("تأیید و نصب", (dialog, which) -> {
                         Intent installIntent = KeyChain.createInstallIntent();
                         installIntent.putExtra(KeyChain.EXTRA_CERTIFICATE, encodedCertificate);
-                        installIntent.putExtra(KeyChain.EXTRA_NAME, "DABERIA Company Root CA");
+                        installIntent.putExtra(KeyChain.EXTRA_NAME, "DABERIA Server Root CA");
                         startActivityForResult(installIntent, REQ_INSTALL_CERTIFICATE);
                     })
                     .show();
@@ -369,7 +369,7 @@ public class MainActivity extends Activity {
 
         connectButton.setEnabled(false);
         progressBar.setVisibility(View.VISIBLE);
-        setStatus("در حال بررسی HTTPS و سلامت سرور مرکزی...", MUTED);
+        setStatus("در حال بررسی HTTPS و سلامت سرویس DABERIA...", MUTED);
 
         new Thread(() -> {
             HttpURLConnection connection = null;
@@ -391,9 +391,8 @@ public class MainActivity extends Activity {
                 }
                 JSONObject health = new JSONObject(data.toString("UTF-8"));
                 if (!health.optBoolean("ok", false)
-                        || !"daberia".equals(health.optString("service"))
-                        || !"central".equals(health.optString("mode"))) {
-                    throw new IllegalStateException("این نشانی به سرور مرکزی معتبر DABERIA متصل نیست.");
+                        || !"daberia".equals(health.optString("service"))) {
+                    throw new IllegalStateException("این نشانی پاسخ سلامت معتبر از سرویس DABERIA ارائه نمی‌کند.");
                 }
                 getPreferences(Context.MODE_PRIVATE).edit().putString(PREF_SERVER, candidate).apply();
                 runOnUiThread(() -> {
@@ -406,14 +405,14 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> {
                     progressBar.setVisibility(View.GONE);
                     connectButton.setEnabled(true);
-                    setStatus("اعتبار گواهی TLS تأیید نشد. گواهی root.crt مخصوص همین شرکت را نصب کنید؛ برنامه اتصال ناامن را نمی‌پذیرد.", Color.rgb(160, 76, 20));
+                    setStatus("اعتبار گواهی TLS تأیید نشد. گواهی ریشه عمومی مربوط به همین سرور را دریافت و نصب کنید؛ اتصال ناامن پذیرفته نمی‌شود.", Color.rgb(160, 76, 20));
                 });
             } catch (Exception ex) {
                 String message = safeMessage(ex);
                 runOnUiThread(() -> {
                     progressBar.setVisibility(View.GONE);
                     connectButton.setEnabled(true);
-                    setStatus("اتصال برقرار نشد: " + message + " سرور باید روشن باشد و گوشی به شبکه داخلی شرکت وصل باشد.", Color.rgb(160, 76, 20));
+                    setStatus("اتصال برقرار نشد: " + message + " میزبان باید روشن باشد و از شبکه گوشی قابل دسترسی باشد.", Color.rgb(160, 76, 20));
                 });
             } finally {
                 if (connection != null) connection.disconnect();
@@ -529,7 +528,7 @@ public class MainActivity extends Activity {
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) {
                     Toast.makeText(MainActivity.this,
-                            "ارتباط با سرور قطع شد. شبکه داخلی و روشن بودن سرور را بررسی کنید.", Toast.LENGTH_LONG).show();
+                            "ارتباط با میزبان قطع شد. روشن بودن سرویس و دسترسی شبکه به نشانی تنظیم‌شده را بررسی کنید.", Toast.LENGTH_LONG).show();
                 }
             }
         });
@@ -562,7 +561,7 @@ public class MainActivity extends Activity {
         webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
             Uri downloadUri = Uri.parse(url);
             if (!isServerUrl(downloadUri)) {
-                Toast.makeText(this, "دانلود از نشانی خارج از سرور شرکت مجاز نیست.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "دانلود از نشانی خارج از سرور تنظیم‌شده مجاز نیست.", Toast.LENGTH_LONG).show();
                 return;
             }
             PendingDownload request = new PendingDownload(url, userAgent, contentDisposition, mimeType);
@@ -586,7 +585,7 @@ public class MainActivity extends Activity {
         try {
             Uri downloadUri = Uri.parse(download.url);
             if (!isServerUrl(downloadUri)) {
-                Toast.makeText(this, "دانلود از نشانی خارج از سرور شرکت مجاز نیست.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "دانلود از نشانی خارج از سرور تنظیم‌شده مجاز نیست.", Toast.LENGTH_LONG).show();
                 return;
             }
             String fileName = URLUtil.guessFileName(

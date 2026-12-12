@@ -4,7 +4,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Locale;
 
-/** Validates an organization-owned DABERIA HTTPS origin before it is stored or opened. */
+/** Validates a DABERIA-compatible HTTPS server origin before it is stored or opened. */
 public final class ServerAddress {
     private ServerAddress() { }
 
@@ -38,7 +38,7 @@ public final class ServerAddress {
                 || hostWithoutBrackets.equals("::1")
                 || hostWithoutBrackets.equals("0.0.0.0")
                 || hostWithoutBrackets.startsWith("127.")) {
-            throw new IllegalArgumentException("نشانی localhost مربوط به خود گوشی است؛ IP یا نام سرور شرکت را وارد کنید.");
+            throw new IllegalArgumentException("این نشانی به خود گوشی اشاره می‌کند. این نسخه هنوز سرور داخلی گوشی را اجرا نمی‌کند؛ نشانی میزبان جداگانه را وارد کنید.");
         }
 
         String path = uri.getPath();
