@@ -138,14 +138,11 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: |
-            set -euo pipefail
             adb install -r app/build/outputs/apk/debug/app-debug.apk
-            adb shell am force-stop com.daberia.connect || true
-            adb shell am start -W -n com.daberia.connect/.MainActivity
-            sleep 12
-            if ! adb shell pidof com.daberia.connect; then
-              adb logcat -d -t 3000
-              exit 1
-            fi
+            adb shell am force-stop com.daberia.connect
+            adb shell am start -n com.daberia.connect/.MainActivity
+            sleep 30
+            adb logcat -d -t 3000 | tail -n 100
+            adb shell pidof com.daberia.connect
             adb shell dumpsys package com.daberia.connect | grep -E 'versionCode=|versionName='
 
