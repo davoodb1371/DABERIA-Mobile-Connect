@@ -141,10 +141,23 @@ jobs:
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb shell am force-stop com.daberia.connect
             adb shell am start -n com.daberia.connect/.MainActivity
-            sleep 30
-            adb logcat -d -t 3000 | tail -n 100
+            # First Chaquopy/Python startup can take over a minute on a cold emulator.
+            # Wait for the native loading panel to disappear before capturing the screen.
+            for attempt in $(seq 1 18); do
+              adb shell uiautomator dump /sdcard/daberia-window.xml >/dev/null 2>&1 || true
+              if ! adb shell cat /sdcard/daberia-window.xml 2>/dev/null | grep -q 'در حال آماده‌سازی موتور آفلاین'; then
+                break
+              fi
+              sleep 10
+            done
+            adb logcat -d -t 3000 | tail -n 120
             adb shell pidof com.daberia.connect
             adb shell dumpsys package com.daberia.connect | grep -E 'versionCode=|versionName='
+            adb shell uiautomator dump /sdcard/daberia-window-final.xml >/dev/null 2>&1 || true
+            if adb shell cat /sdcard/daberia-window-final.xml 2>/dev/null | grep -q 'در حال آماده‌سازی موتور آفلاین'; then
+              echo 'DABERIA remained on its startup loading panel; refusing to publish a misleading screenshot.'
+              exit 1
+            fi
             mkdir -p screenshots
             adb exec-out screencap -p > screenshots/DABERIA-Android-Main.png
       - name: Upload authentic emulator screenshots
