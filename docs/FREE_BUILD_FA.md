@@ -1,37 +1,21 @@
-# ساخت رایگان DABERIA Connect
+# ساخت رایگان نسخه مستقل دبیریا
 
-## وضعیت فعلی
+مخزن عمومی GitHub از Runner استاندارد `ubuntu-latest` استفاده می‌کند. با Push به `main`، Pull Request به `main` یا اجرای دستی از Actions، خط ساخت Android اجرا می‌شود.
 
-مخزن عمومی است و آخرین اجرای CI موفق، اجرای #22 است:
+مراحل Workflow:
+1. بازیابی سورس Java فشرده‌شده.
+2. نصب Java 17، Android SDK 36 و Gradle 8.11.1.
+3. اجرای unit test، Android Lint و ساخت APKهای Debug و Release.
+4. اجرای آزمون یکپارچگی SQLite روی شبیه‌ساز Android.
+5. بارگذاری APK آزمایشی Debug و بسته امضای Release به‌عنوان Artifact با مهلت نگهداری ۱۴ روز.
 
-https://github.com/davoodb1371/DABERIA-Mobile-Connect/actions/runs/48931916505
-
-این اجرا آزمون‌های واحد، Android Lint و ساخت APK آزمایشی را با موفقیت انجام داد و Artifact زیر را بارگذاری کرد:
-
-- `DABERIA-Connect-debug-apk`
-- `DABERIA-Connect-lint-report`
-
-نسخه Debug برای تست داخلی است و Release امضاشده برای بازار نیست.
-
-## ساخت ابری رایگان GitHub
-
-Workflow از Runner استاندارد `ubuntu-latest` استفاده می‌کند. GitHub استفاده از Runnerهای استاندارد را در مخازن عمومی رایگان و نامحدود اعلام کرده است:
-
-https://docs.github.com/en/actions/concepts/billing-and-usage
-
-Workflow با Push به شاخه `main`، Pull Request به `main` یا اجرای دستی از Actions شروع می‌شود. در صفحه اجرا، Artifact با نام `DABERIA-Connect-debug-apk` قابل دریافت است. Artifactها موقت هستند؛ برای این پروژه مدت نگهداری ۱۴ روز تنظیم شده است.
+نسخه Debug فقط برای آزمون داخلی است. APK انتشار باید با کلید خصوصی مالک امضا شود؛ کلید و رمز آن نباید وارد GitHub شوند.
 
 ## ساخت محلی در Windows
 
-همراه گفتگو، بسته `DABERIA-Connect-Free-Local-Build.zip` آماده شده است:
+1. سورس پروژه را کامل Extract کنید.
+2. Java 17، Android SDK و Gradle 8.11.1 را نصب کنید.
+3. از پوشه پروژه فرمان `gradle :app:assembleDebug` را اجرا کنید.
+4. APK خروجی در `app/build/outputs/apk/debug/app-debug.apk` قرار می‌گیرد.
 
-1. ZIP را کامل Extract کنید.
-2. روی `BUILD_DABERIA_CONNECT_FREE.bat` دوبار کلیک کنید.
-3. در صورت موفقیت، فایل `DABERIA-Connect-debug.apk` کنار همان Batch قرار می‌گیرد.
-4. در صورت شکست، گزارش `DABERIA-CONNECT-BUILD-LOG.txt` برای تشخیص علت ایجاد می‌شود.
-
-این روش از JDK و Android SDK نصب‌شده روی رایانه Windows استفاده می‌کند و به پرداخت ابری نیاز ندارد.
-
-## پیش از انتشار عمومی در بازار
-
-خروجی Debug فقط برای آزمایش داخلی است. انتشار در کافه‌بازار به آزمون گوشی واقعی، اتصال به سرور واقعی سازمان، بررسی مدل اعتماد CA داخلی، سیاست حریم خصوصی تکمیل‌شده و عمومی، و Release امضاشده با کلید دائمی مالک نیاز دارد. کلید امضا نباید وارد GitHub شود.
+این نسخه برای اجرا به سرور یا اینترنت نیاز ندارد؛ خودِ ساخت محلی Gradle برای دریافت وابستگی‌های اولیه به اینترنت نیاز دارد مگر اینکه آن‌ها از قبل cache شده باشند.

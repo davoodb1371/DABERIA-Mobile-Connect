@@ -9,10 +9,10 @@ android {
     defaultConfig {
         applicationId = "com.daberia.connect"
         minSdk = 26
-        targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.1"
-        testInstrumentationRunner = "android.test.InstrumentationTestRunner"
+        targetSdk = 35
+        versionCode = 4
+        versionName = "1.2.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     compileOptions {
@@ -21,16 +21,15 @@ android {
     }
 
     buildTypes {
-        release {
-            isMinifyEnabled = false
-        }
+        release { isMinifyEnabled = false }
     }
 
-    testOptions {
-        unitTests.isReturnDefaultValues = true
-    }
+    testOptions { unitTests.isReturnDefaultValues = true }
 }
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test:core:1.6.1")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }
