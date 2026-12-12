@@ -32,6 +32,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.net.http.SslError;
+import android.util.Base64;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -464,12 +465,23 @@ public class MainActivity extends Activity {
 
     private void copyBundledPersonalServer(File destination) throws Exception {
         File temporary = new File(destination.getParentFile(), destination.getName() + ".tmp");
-        try (InputStream input = getAssets().open("daberia-personal.zip");
-             FileOutputStream output = new FileOutputStream(temporary)) {
+        try (ByteArrayOutputStream encoded = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[8192];
-            int count;
-            while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
-            output.getFD().sync();
+            for (int part = 0; part < 55; part++) {
+                String assetName = String.format(Locale.ROOT, "daberia-personal-%02d.b64", part);
+                try (InputStream input = getAssets().open(assetName)) {
+                    int count;
+                    while ((count = input.read(buffer)) != -1) encoded.write(buffer, 0, count);
+                }
+            }
+            byte[] archive = Base64.decode(encoded.toByteArray(), Base64.DEFAULT);
+            if (archive.length < 100_000) {
+                throw new IllegalStateException("بسته داخلی سرور شخصی ناقص است.");
+            }
+            try (FileOutputStream output = new FileOutputStream(temporary)) {
+                output.write(archive);
+                output.getFD().sync();
+            }
         }
         if (destination.exists() && !destination.delete()) {
             throw new IllegalStateException("بسته قبلی سرور شخصی جایگزین نشد.");
@@ -525,7 +537,12 @@ public class MainActivity extends Activity {
                     if (connectButton != null) connectButton.setEnabled(true);
                     if (localServerButton != null) localServerButton.setEnabled(true);
                     setStatus("راه‌اندازی سرور شخصی ممکن نشد: " + message, Color.rgb(160, 76, 20));
-                    if (restoring) showSetupScreen(true);
+                    if (restoring) {
+                        serverOrigin = "";
+                        getPreferences(Context.MODE_PRIVATE).edit()
+                                .remove(PREF_SERVER).putBoolean(PREF_LOCAL_MODE, false).apply();
+                        showSetupScreen(true);
+                    }
                 });
             }
         }, "daberia-personal-server-start").start();
