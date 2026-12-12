@@ -1,36 +1,37 @@
-# مسیر ساخت رایگان DABERIA Connect
+# ساخت رایگان DABERIA Connect
 
-## مسیر ابری رایگان GitHub برای مخزن عمومی
+## وضعیت فعلی
 
-طبق مستندات GitHub، استفاده از Runnerهای استاندارد GitHub-hosted در مخازن عمومی رایگان است. Workflow این پروژه از Runner استاندارد `ubuntu-latest` استفاده می‌کند و Runner بزرگ یا Self-hosted پولی را درخواست نمی‌کند.
+مخزن عمومی است و آخرین اجرای CI موفق، اجرای #22 است:
 
-مخزن تا زمانی که Private است نباید Workflow را اجرا کند؛ در این وضعیت حساب، خطای Billing/Spending نشان داده است. پس از عمومی‌شدن مخزن:
+https://github.com/davoodb1371/DABERIA-Mobile-Connect/actions/runs/48931916505
 
-1. به زبانه Actions بروید.
-2. Workflow با نام Android CI را انتخاب کنید.
-3. روی Run workflow و شاخه main کلیک کنید.
-4. پس از پایان موفق، Artifact با نام `DABERIA-Connect-debug-apk` را از همان اجرای Workflow دریافت کنید.
+این اجرا آزمون‌های واحد، Android Lint و ساخت APK آزمایشی را با موفقیت انجام داد و Artifact زیر را بارگذاری کرد:
 
-Workflow در حال حاضر فقط `workflow_dispatch` دارد تا تا پیش از عمومی‌شدن مخزن، اجرای خودکار ناموفق تکرار نشود. پس از عمومی‌شدن، می‌توان Push trigger را نیز فعال کرد.
+- `DABERIA-Connect-debug-apk`
+- `DABERIA-Connect-lint-report`
 
-منبع رسمی GitHub:
+نسخه Debug برای تست داخلی است و Release امضاشده برای بازار نیست.
+
+## ساخت ابری رایگان GitHub
+
+Workflow از Runner استاندارد `ubuntu-latest` استفاده می‌کند. GitHub استفاده از Runnerهای استاندارد را در مخازن عمومی رایگان و نامحدود اعلام کرده است:
+
 https://docs.github.com/en/actions/concepts/billing-and-usage
 
-## مسیر جایگزین: ساخت محلی در Windows
+Workflow با Push به شاخه `main`، Pull Request به `main` یا اجرای دستی از Actions شروع می‌شود. در صفحه اجرا، Artifact با نام `DABERIA-Connect-debug-apk` قابل دریافت است. Artifactها موقت هستند؛ برای این پروژه مدت نگهداری ۱۴ روز تنظیم شده است.
 
-از بسته همراه گفتگو با نام `DABERIA-Connect-Free-Local-Build.zip` استفاده کنید:
+## ساخت محلی در Windows
+
+همراه گفتگو، بسته `DABERIA-Connect-Free-Local-Build.zip` آماده شده است:
 
 1. ZIP را کامل Extract کنید.
 2. روی `BUILD_DABERIA_CONNECT_FREE.bat` دوبار کلیک کنید.
 3. در صورت موفقیت، فایل `DABERIA-Connect-debug.apk` کنار همان Batch قرار می‌گیرد.
 4. در صورت شکست، گزارش `DABERIA-CONNECT-BUILD-LOG.txt` برای تشخیص علت ایجاد می‌شود.
 
-این Batch از نصب قبلی JDK و Android SDK و Gradle Wrapper پروژه قبلی DABERIA استفاده می‌کند و برای ساخت، GitHub Actions یا پرداخت ابری لازم ندارد. بالاترین SDK نصب‌شده بین API 26 و 36 را برای Build انتخاب می‌کند و پروژه اصلی را تغییر نمی‌دهد.
+این روش از JDK و Android SDK نصب‌شده روی رایانه Windows استفاده می‌کند و به پرداخت ابری نیاز ندارد.
 
-## محدودیت انتشار
+## پیش از انتشار عمومی در بازار
 
-خروجی Debug فقط برای آزمایش داخلی است. انتشار در کافه‌بازار به Release امضاشده با کلید دائمی مالک، آزمون گوشی واقعی، تکمیل سیاست حریم خصوصی و بازبینی پنل ناشر نیاز دارد. کلید امضا نباید وارد GitHub شود.
-
-## ملاحظات عمومی‌کردن مخزن
-
-با تغییر مخزن از Private به Public، تمام سورس، تاریخچه Commit و تاریخچه/لاگ اجرای Actions برای عموم قابل مشاهده می‌شوند و دیگران می‌توانند مخزن را Fork کنند. فایل‌ها و تاریخچه را پیش از تغییر Visibility بازبینی کنید.
+خروجی Debug فقط برای آزمایش داخلی است. انتشار در کافه‌بازار به آزمون گوشی واقعی، اتصال به سرور واقعی سازمان، بررسی مدل اعتماد CA داخلی، سیاست حریم خصوصی تکمیل‌شده و عمومی، و Release امضاشده با کلید دائمی مالک نیاز دارد. کلید امضا نباید وارد GitHub شود.
