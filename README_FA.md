@@ -28,6 +28,7 @@
 - `app/` — سورس برنامه Android
 - `.github/workflows/android-ci.yml` — آزمون واحد، Lint و ساخت APK آزمایشی در GitHub Actions
 - `docs/PROJECT_AUDIT_FA.md` — گزارش ممیزی ZIP اولیه
+- `docs/FREE_BUILD_FA.md` — مسیر ساخت رایگان و جایگزین ابری رایگان
 - `docs/BAZAAR_RELEASE_FA.md` — چک‌لیست آماده‌سازی انتشار در بازار
 - `docs/PRIVACY_POLICY_FA.md` — پیش‌نویس سیاست حریم خصوصی که باید تکمیل و در وب منتشر شود
 
