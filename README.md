@@ -11,7 +11,7 @@ A secure Android companion for an existing DABERIA Enterprise Central server. It
 ## Repository contents
 
 - `app/` — Java Android application and unit tests.
-- `.github/workflows/android-ci.yml` — automated Android tests, lint, and debug APK build.
+- `docs/FREE_BUILD_FA.md` — free local Android build route and Appcircle Starter alternative.
 - `docs/` — Persian technical audit, Bazaar release checklist, privacy-policy draft, and repository notes.
 - `README_FA.md` — Persian project guide.
 
@@ -38,6 +38,6 @@ The app accepts HTTPS only and disables cleartext traffic. Android system and us
 
 ## Status
 
-The Android source and documentation are committed to this private repository. GitHub Actions has recorded two failed CI runs, but the job API exposed no step list or downloadable logs and no APK artifact was produced. The exact startup failure remains undiagnosed. A real-device QA pass, signed release build, publisher details, public privacy-policy URL, and Cafe Bazaar review are still required before store submission.
+The Android source and documentation are committed to this private repository. GitHub-hosted Actions was removed after GitHub reported that payment/spending controls were preventing runner startup; no cloud build or APK artifact was produced. Use the accompanying free Windows local-build package or the free Appcircle Starter option described in `docs/FREE_BUILD_FA.md`. A real-device QA pass, signed release build, publisher details, public privacy-policy URL, and Cafe Bazaar review are still required before store submission.
 
 See `README_FA.md`, `docs/BAZAAR_RELEASE_FA.md`, and `docs/PRIVACY_POLICY_FA.md` before preparing a public release.
