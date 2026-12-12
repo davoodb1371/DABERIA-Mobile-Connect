@@ -15,8 +15,8 @@ android {
         applicationId = "com.daberia.connect"
         minSdk = 24
         targetSdk = 35
-        versionCode = 6
-        versionName = "2.0.1"
+        versionCode = 7
+        versionName = "2.0.2"
         ndk {
             // Python 3.11 supports both current 64-bit phones and older 32-bit Android devices.
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
