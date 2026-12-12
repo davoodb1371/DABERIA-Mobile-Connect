@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build-and-test:
-    name: Test and build standalone DABERIA Android app
+    name: Build DABERIA offline Android app
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -69,15 +69,6 @@ jobs:
           :app:assembleDebug
           :app:assembleRelease
 
-      - name: Verify SQLite behavior on Android emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          script: gradle --no-daemon --stacktrace :app:connectedDebugAndroidTest
-
       - name: Align unsigned release APK
         run: |
           BUILD_TOOLS="${ANDROID_HOME}/build-tools/36.0.0"
@@ -117,3 +108,15 @@ jobs:
           path: app/build/reports/lint-results-debug.html
           if-no-files-found: ignore
           retention-days: 14
+
+      # Run emulator verification after artifacts have been published so a slow
+      # emulator boot can never block delivery of the compiled APKs.
+      - name: Verify SQLite behavior on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-boot-timeout: 600
+          script: gradle --no-daemon --stacktrace :app:connectedDebugAndroidTest
