@@ -14,6 +14,14 @@ public class ServerAddressTest {
                 ServerAddress.normalize("https://DABERIA.company.test:8443"));
     }
 
+
+    @Test public void acceptsPersonalOrCloudHostWithCustomPort() {
+        assertEquals("https://my-home-daberia.example:9443",
+                ServerAddress.normalize("https://MY-HOME-DABERIA.example:9443/"));
+        assertEquals("https://daberia.example.net",
+                ServerAddress.normalize("https://daberia.example.net"));
+    }
+
     @Test public void rejectsCleartextHttp() {
         assertInvalid("http://192.168.1.20");
     }
