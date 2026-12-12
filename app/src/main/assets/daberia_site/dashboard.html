@@ -1469,6 +1469,22 @@ body.acu-access-ready #quickNav button.acu-nav-hidden{display:none!important}
 /* DABERIA PERSONAL EDITION: local user and permission management remains available to the root administrator. */
 </style>
 
+
+<style id="daberia-developer-credit-styles">
+#developer-credit-section{max-width:1120px;margin:0 auto 24px;padding:12px 0}
+.developer-credit-card{position:relative;overflow:hidden;padding:clamp(22px,4vw,38px);border:1px solid rgba(201,133,67,.38);border-radius:20px;background:radial-gradient(ellipse at 12% 0%,rgba(201,133,67,.14),transparent 42%),linear-gradient(145deg,rgba(24,38,49,.98),rgba(14,24,33,.98));box-shadow:0 18px 48px rgba(0,0,0,.2)}
+.developer-credit-card:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;border:1px solid rgba(255,255,255,.035)}
+.developer-credit-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.developer-credit-mark{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#d9a05f,#9e6535);color:#15212b;font-size:19px;font-weight:900;box-shadow:0 8px 24px rgba(201,133,67,.22)}
+.developer-credit-kicker{color:#d9aa73;font-size:10px;font-weight:800;letter-spacing:1.6px}
+.developer-credit-title{margin:3px 0 0;color:#eef3f6;font-size:clamp(19px,2.7vw,27px);font-weight:850}
+.developer-credit-name{margin:15px 0 4px;color:#f2c58f;font-size:clamp(22px,3vw,31px);font-weight:900}
+.developer-credit-role{margin:0 0 14px;color:#e3eaf0;font-size:14px;font-weight:750}
+.developer-credit-description{max-width:850px;margin:0;color:#aebdc8;font-size:13px;line-height:2.2}
+.developer-credit-responsibilities{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+.developer-credit-responsibilities span{padding:6px 12px;border:1px solid rgba(216,166,108,.25);border-radius:99px;background:rgba(216,166,108,.08);color:#e8c69f;font-size:11px;font-weight:700}
+@media(max-width:600px){.developer-credit-top{align-items:flex-start}.developer-credit-mark{width:48px;height:48px;flex-basis:48px;border-radius:14px}.developer-credit-description{font-size:12px}}
+</style>
 </head>
 <body>
 <div class="gate-overlay no-print" id="gateOverlay">
@@ -1488,7 +1504,7 @@ body.acu-access-ready #quickNav button.acu-nav-hidden{display:none!important}
     </div>
     <div class="gate-err" id="gateErr" role="alert" aria-live="polite"></div>
     <button id="gateSubmit" type="button">ورود</button>
-    <div class="acu-gate-foot">این نسخه برای استفاده شخصی روی همین کامپیوتر تنظیم شده است.<br><span style="display:inline-block;margin-top:9px;color:#8d9da8">طراحی، توسعه و مالکیت: Eng. Davood Bagheri</span></div>
+    <div class="acu-gate-foot">این نسخه برای استفادهٔ مستقل و محلی روی همین دستگاه تنظیم شده است.<br><span style="display:inline-block;margin-top:9px;color:#8d9da8">طراحی، ساخت، توسعه و مالکیت: مهندس داود باقری</span></div>
   </div>
 </div>
 <div class="print-watermark">DABERIA</div>
@@ -1496,7 +1512,7 @@ body.acu-access-ready #quickNav button.acu-nav-hidden{display:none!important}
 
   <div class="print-letterhead">
     <div class="brand">DABERIA</div>
-    <div class="sub">واحد فنی‌مهندسی — گزارش نگهداری و تعمیرات</div>
+    <div class="sub">مهندس داود باقری — گزارش نگهداری و تعمیرات</div>
   </div>
 
   <div class="toolbar no-print">
@@ -1535,6 +1551,7 @@ body.acu-access-ready #quickNav button.acu-nav-hidden{display:none!important}
     <button data-target="management-monthly-report-section">📑 گزارش مدیریتی ماهانه</button>
     <button data-target="handover-report-section">🗒️ تحویل شیفت</button>
     <button data-target="access-management-section">🔐 مدیریت کاربران و دسترسی</button>
+    <button data-target="developer-credit-section">👤 درباره سازنده</button>
   </nav>
 
   <div id="emptyStateBanner" class="empty-banner no-print" style="display:none;">
@@ -2326,14 +2343,32 @@ body.acu-access-ready #quickNav button.acu-nav-hidden{display:none!important}
     <p class="aop-footnote">حساب‌ها، نقش‌ها، مجوزها و گزارش فعالیت در پوشه داده‌های بانک اطلاعاتی محلی نگهداری می‌شوند. برای نگهداری نسخه جداگانه، از خروجی پشتیبان JSON استفاده کنید و آن را محرمانه نگه دارید.</p>
   </section>
 
-  <footer><div class="credit">طراحی و توسعه: واحد فنی‌مهندسی کارخانه آستریا</div></footer>
+  <section id="developer-credit-section" class="developer-credit-section">
+    <div class="developer-credit-card">
+      <div class="developer-credit-top">
+        <div class="developer-credit-mark" aria-hidden="true">DB</div>
+        <div>
+          <div class="developer-credit-kicker">DABERIA / CREATOR &amp; DEVELOPMENT</div>
+          <h2 class="developer-credit-title">درباره سازندهٔ DABERIA</h2>
+        </div>
+      </div>
+      <p class="developer-credit-name">مهندس داود باقری</p>
+      <p class="developer-credit-role">طراح، سازنده و توسعه‌دهندهٔ نرم‌افزار DABERIA</p>
+      <p class="developer-credit-description">ایده‌پردازی، تحلیل نیازمندی‌ها، طراحی ساختار و تجربهٔ کاربری، پیاده‌سازی، ساخت، توسعه و بهبود نرم‌افزار DABERIA توسط مهندس داود باقری انجام شده است. این بخش برای معرفی روشن پدیدآورنده و مسئول توسعهٔ محصول در خود برنامه درج شده است.</p>
+      <div class="developer-credit-responsibilities" aria-label="مسئولیت‌های سازنده">
+        <span>ایده‌پردازی و تحلیل</span><span>طراحی نرم‌افزار</span><span>ساخت و پیاده‌سازی</span><span>توسعه و بهبود</span><span>مالکیت محصول</span>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="credit">طراحی، ساخت، توسعه و مالکیت نرم‌افزار: مهندس داود باقری</div></footer>
 </div>
 
 <div id="reliabilityPrintReport" aria-hidden="true">
   <div class="rpr-page">
     <div class="rpr-head">
       <div class="rpr-brand">DABERIA</div>
-      <div class="rpr-org">واحد فنی‌مهندسی — گزارش مدیریتی قابلیت اطمینان تجهیزات</div>
+      <div class="rpr-org">مهندس داود باقری — گزارش مدیریتی قابلیت اطمینان تجهیزات</div>
     </div>
     <h1 class="rpr-title">گزارش قابلیت اطمینان — MTTR ، MTBF و دسترس‌پذیری</h1>
     <p class="rpr-sub" id="rprSub">—</p>
@@ -2413,7 +2448,7 @@ body.acu-access-ready #quickNav button.acu-nav-hidden{display:none!important}
   <div class="rpr-page mrpr-page">
     <div class="rpr-head">
       <div class="rpr-brand">DABERIA</div>
-      <div class="rpr-org">واحد فنی‌مهندسی — گزارش مدیریتی مقایسهٔ ماهانهٔ قابلیت اطمینان</div>
+      <div class="rpr-org">مهندس داود باقری — گزارش مدیریتی مقایسهٔ ماهانهٔ قابلیت اطمینان</div>
     </div>
     <h1 class="rpr-title">گزارش مقایسهٔ ماهانهٔ قابلیت اطمینان — MTTR ، MTBF و دسترس‌پذیری</h1>
     <p class="rpr-sub" id="mrprSub">—</p>
@@ -2527,7 +2562,8 @@ body.acu-access-ready #quickNav button.acu-nav-hidden{display:none!important}
     goals: {title:'اهداف مدیریتی و هشدارهای قابل توضیح', target:'management-goals-section'},
     monthlyreport: {title:'گزارش مدیریتی ماهانه', target:'management-monthly-report-section'},
     handover: {title:'گزارش تحویل شیفت', target:'handover-report-section'},
-    access: {title:'مدیریت کاربران و سطح دسترسی', target:'access-management-section'}
+    access: {title:'مدیریت کاربران و سطح دسترسی', target:'access-management-section'},
+    developer: {title:'درباره سازنده DABERIA', target:'developer-credit-section'}
   };
   const targetToKey = Object.fromEntries(Object.entries(pages).map(([key,p])=>[p.target,key]));
   const labelOverrides = {
@@ -2535,9 +2571,9 @@ body.acu-access-ready #quickNav button.acu-nav-hidden{display:none!important}
     ai:'پرس‌وجوی هوشمند', weibull:'تحلیل وایبول و R(t)', pareto:'تحلیل پارتو', repeat:'خرابی‌های تکراری', abc:'تحلیل ABC و بحرانی‌بودن دستگاه‌ها',
     sla:'عملکرد SLA', benchmark:'بنچمارک', compliance:'وضعیت انطباق و علت عدم انطباق',
     devices:'تحلیل دستگاه‌ها و توقفات', trend:'روند خرابی و توقفات', executors:'تحلیل مجریان و عملکرد تعمیرات', tables:'جداول و گزارش نهایی',
-    requestsequence:'پیگیری شماره درخواست‌ها', actions:'اقدامات اصلاحی', equipment:'پرونده دستگاه', quality:'کیفیت داده', exposure:'مواجهه تجهیزات', goals:'اهداف و هشدارها', monthlyreport:'گزارش ماهانه', handover:'تحویل شیفت', access:'تنظیمات مدیر'
+    requestsequence:'پیگیری شماره درخواست‌ها', actions:'اقدامات اصلاحی', equipment:'پرونده دستگاه', quality:'کیفیت داده', exposure:'مواجهه تجهیزات', goals:'اهداف و هشدارها', monthlyreport:'گزارش ماهانه', handover:'تحویل شیفت', access:'تنظیمات مدیر', developer:'درباره سازنده'
   };
-  const iconOverrides = {overview:'📊',reliability:'🎯',monthly:'📈',weibull:'📈',ai:'🤖',pareto:'📐',repeat:'🔁',abc:'🎯',sla:'⏱️',benchmark:'🌍',compliance:'✅',devices:'🏭',trend:'📉',executors:'👥',tables:'📋',requestsequence:'🔢',actions:'✅',equipment:'🏭',quality:'🧪',exposure:'🌡️',goals:'🎯',monthlyreport:'📑',handover:'🗒️',access:'🔐'};
+  const iconOverrides = {overview:'📊',reliability:'🎯',monthly:'📈',weibull:'📈',ai:'🤖',pareto:'📐',repeat:'🔁',abc:'🎯',sla:'⏱️',benchmark:'🌍',compliance:'✅',devices:'🏭',trend:'📉',executors:'👥',tables:'📋',requestsequence:'🔢',actions:'✅',equipment:'🏭',quality:'🧪',exposure:'🌡️',goals:'🎯',monthlyreport:'📑',handover:'🗒️',access:'🔐',developer:'👤'};
   const brand = document.createElement('div');
   brand.className = 'sidebar-brand';
   brand.innerHTML = '<div class="brand-mark">DA</div><div class="brand-copy"><strong>DABERIA</strong><small>INDUSTRIAL RELIABILITY SUITE</small></div><button class="sidebar-toggle" id="sidebarCollapseBtn" type="button" aria-label="جمع یا بازکردن سایدبار" title="جمع یا بازکردن سایدبار">‹</button>';
@@ -2557,7 +2593,7 @@ body.acu-access-ready #quickNav button.acu-nav-hidden{display:none!important}
   });
   const foot = document.createElement('div');
   foot.className = 'sidebar-foot';
-  foot.innerHTML = '<strong>DABERIA</strong><br>سامانه هوشمند نگهداری و قابلیت اطمینان<br><small style="display:block;margin-top:7px;color:#8195a2;font-size:9px;line-height:1.8">طراحی و توسعه: Eng. Davood Bagheri</small><a href="/?welcome=1" style="display:inline-block;margin-top:8px;color:#e4b77f;font-size:10px">صفحه آغاز DABERIA ↗</a><button type="button" id="appExitBtn" class="sidebar-exit-btn" data-daberia-exit-manual>⏻ خروج امن از برنامه</button>';
+  foot.innerHTML = '<strong>DABERIA</strong><br>سامانه هوشمند نگهداری و قابلیت اطمینان<br><small style="display:block;margin-top:7px;color:#8195a2;font-size:9px;line-height:1.8">طراحی، ساخت، توسعه و مالکیت: مهندس داود باقری</small><a href="/?welcome=1" style="display:inline-block;margin-top:8px;color:#e4b77f;font-size:10px">صفحه آغاز DABERIA ↗</a><button type="button" id="appExitBtn" class="sidebar-exit-btn" data-daberia-exit-manual>⏻ خروج امن از برنامه</button>';
   nav.appendChild(foot);
 
   const toolbar = wrap.querySelector(':scope > .toolbar');
@@ -2578,7 +2614,7 @@ body.acu-access-ready #quickNav button.acu-nav-hidden{display:none!important}
   markById('kpiRow','overview');
   markById('alertsPanel','overview');
   markById('deviceSubInfo','devices');
-  ['reliability-section','monthly-reliability-section','weibull-section','ai-section','pareto-section','repeat-section','abc-section','sla-section','benchmark-section','compliance-section','devices-section','trend-section','executors-section','tables-section','request-sequence-section','action-center-section','equipment-profile-section','data-quality-section','exposure-center-section','management-goals-section','management-monthly-report-section','handover-report-section','access-management-section'].forEach(id=>{
+  ['reliability-section','monthly-reliability-section','weibull-section','ai-section','pareto-section','repeat-section','abc-section','sla-section','benchmark-section','compliance-section','devices-section','trend-section','executors-section','tables-section','request-sequence-section','action-center-section','equipment-profile-section','data-quality-section','exposure-center-section','management-goals-section','management-monthly-report-section','handover-report-section','access-management-section','developer-credit-section'].forEach(id=>{
     const key = Object.keys(pages).find(k=>pages[k].target===id);
     markById(id,key);
   });
@@ -8412,20 +8448,20 @@ window.ASTERIA_REFRESH_CENTRAL_STATE=function(){
     ['abc','تحلیل ABC'],['sla','عملکرد SLA'],['benchmark','بنچمارک صنعتی'],['compliance','وضعیت انطباق'],['devices','تحلیل دستگاه‌ها'],
     ['trend','روند خرابی و توقفات'],['executors','تحلیل مجریان'],['tables','جداول و گزارش نهایی'],['requestsequence','پیگیری توالی شماره درخواست‌ها'],['actions','اقدامات اصلاحی'],
     ['equipment','پرونده دستگاه'],['quality','کیفیت داده'],['exposure','مواجهه تجهیزات'],['goals','اهداف مدیریتی'],
-    ['monthlyreport','گزارش مدیریتی ماهانه'],['handover','تحویل شیفت'],['access','تنظیمات مدیر']
+    ['monthlyreport','گزارش مدیریتی ماهانه'],['handover','تحویل شیفت'],['access','تنظیمات مدیر'],['developer','درباره سازنده']
   ];
   const PAGE_TARGETS = {
     overview:'kpiRow',reliability:'reliability-section',monthly:'monthly-reliability-section',weibull:'weibull-section',ai:'ai-section',
     pareto:'pareto-section',repeat:'repeat-section',abc:'abc-section',sla:'sla-section',benchmark:'benchmark-section',compliance:'compliance-section',
     devices:'devices-section',trend:'trend-section',executors:'executors-section',tables:'tables-section',requestsequence:'request-sequence-section',actions:'action-center-section',
     equipment:'equipment-profile-section',quality:'data-quality-section',exposure:'exposure-center-section',goals:'management-goals-section',
-    monthlyreport:'management-monthly-report-section',handover:'handover-report-section',access:'access-management-section'
+    monthlyreport:'management-monthly-report-section',handover:'handover-report-section',access:'access-management-section',developer:'developer-credit-section'
   };
   const ROLE_LABELS = {viewer:'مشاهده‌گر',analyst:'تحلیل‌گر',supervisor:'سرپرست',manager:'مدیر نت',admin:'مدیر اصلی'};
   const ROLE_PAGES = {
-    viewer:['overview','reliability','monthly','devices','trend','monthlyreport','handover','requestsequence'],
-    analyst:['overview','reliability','monthly','weibull','ai','pareto','repeat','abc','sla','benchmark','compliance','devices','trend','executors','tables','requestsequence','equipment','quality','exposure','monthlyreport','handover'],
-    supervisor:['overview','reliability','monthly','weibull','pareto','repeat','abc','sla','compliance','devices','trend','executors','tables','requestsequence','actions','equipment','quality','exposure','goals','monthlyreport','handover'],
+    viewer:['overview','reliability','monthly','devices','trend','monthlyreport','handover','requestsequence','developer'],
+    analyst:['overview','reliability','monthly','weibull','ai','pareto','repeat','abc','sla','benchmark','compliance','devices','trend','executors','tables','requestsequence','equipment','quality','exposure','monthlyreport','handover','developer'],
+    supervisor:['overview','reliability','monthly','weibull','pareto','repeat','abc','sla','compliance','devices','trend','executors','tables','requestsequence','actions','equipment','quality','exposure','goals','monthlyreport','handover','developer'],
     manager:PAGE_DEFS.map(x=>x[0]).filter(x=>x!=='access')
   };
   const ROLE_CAPS = {
