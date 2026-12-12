@@ -7,6 +7,10 @@ android {
     namespace = "com.daberia.connect"
     compileSdk = 36
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     defaultConfig {
         applicationId = "com.daberia.connect"
         minSdk = 26
