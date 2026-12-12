@@ -61,13 +61,18 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Verify preinstalled Android SDK
+        run: |
+          test -x "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" || test -x "${ANDROID_HOME}/cmdline-tools/16.0/bin/sdkmanager"
+          echo "Android SDK found at ${ANDROID_HOME}"
 
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;27.0.12077973"
+          SDKMANAGER="$(find "${ANDROID_HOME}/cmdline-tools" -type f -name sdkmanager | sort | tail -n 1)"
+          test -x "$SDKMANAGER"
+          echo "Using SDK manager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools" "ndk;27.0.12077973"
 
       - name: Set up Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
@@ -87,6 +92,8 @@ jobs:
         run: |
           set -euo pipefail
           BUILD_TOOLS="${ANDROID_HOME}/build-tools/36.0.0"
+          test -x "$BUILD_TOOLS/zipalign"
+          test -f "$BUILD_TOOLS/lib/apksigner.jar"
           mkdir -p release-signing-kit
           "$BUILD_TOOLS/zipalign" -f -v 4 app/build/outputs/apk/release/app-release-unsigned.apk release-signing-kit/DABERIA-2.0.0-release-unsigned-aligned.apk
           cp "$BUILD_TOOLS/lib/apksigner.jar" release-signing-kit/apksigner.jar
