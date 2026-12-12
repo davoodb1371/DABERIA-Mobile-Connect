@@ -77,13 +77,13 @@ dialog{width:min(520px,calc(100vw - 30px));padding:0;border:1px solid rgba(158,1
   </main>
 
   <footer class="footer">
-    <div><div class="owner">طراحی، توسعه و مالکیت نرم‌افزار: <strong>Eng. Davood Bagheri</strong></div><div style="margin-top:3px">DABERIA · سامانه هوشمند نگهداری و قابلیت اطمینان</div></div>
+    <div><div class="owner">طراحی، ساخت، توسعه و مالکیت نرم‌افزار: <strong>مهندس داود باقری</strong></div><div style="margin-top:3px">DABERIA · سامانه هوشمند نگهداری و قابلیت اطمینان</div></div>
     <div class="footer-brand"><b>DABERIA</b> INDUSTRIAL SUITE · PERSONAL EDITION</div>
   </footer>
 </div>
 
 <dialog id="startupDialog"><div class="dialog-inner"><h2>تنظیم صفحه آغاز DABERIA</h2><p>در هر بار اجرای برنامه، کدام صفحه به‌صورت خودکار باز شود؟ ورود کاربری همچنان الزامی است.</p><form id="startupForm"><div class="choices"><label class="choice"><input type="radio" name="startTarget" value="welcome"> نمایش صفحه شروع DABERIA</label><label class="choice"><input type="radio" name="startTarget" value="dashboard"> ورود مستقیم به داشبورد تحلیلی</label><label class="choice"><input type="radio" name="startTarget" value="manage"> ورود مستقیم به ثبت و مدیریت اطلاعات</label></div><div class="dialog-actions"><button type="button" class="icon-btn" id="cancelStartup">انصراف</button><button type="submit" class="action primary" style="min-height:42px;padding:7px 17px">ذخیره تنظیمات</button></div></form></div></dialog>
-<dialog id="aboutDialog"><div class="dialog-inner"><h2>درباره DABERIA</h2><p>DABERIA Industrial Suite یک محیط یکپارچه برای مدیریت داده‌های نگهداری و تعمیرات، تحلیل توقفات و پشتیبانی از تصمیم‌های قابلیت اطمینان است.</p><div class="choices"><div class="choice">نام محصول: DABERIA Industrial Maintenance &amp; Reliability Suite</div><div class="choice">مالک، طراح و توسعه‌دهنده: Eng. Davood Bagheri</div><div class="choice">ذخیره‌سازی مرکزی: پایگاه داده محلی SQLite روی درایو سرور</div></div><div class="dialog-actions"><button type="button" class="action primary" id="closeAbout" style="min-height:42px;padding:7px 17px">بستن</button></div></div></dialog>
+<dialog id="aboutDialog"><div class="dialog-inner"><h2>درباره DABERIA</h2><p>DABERIA Industrial Suite یک محیط یکپارچه برای مدیریت داده‌های نگهداری و تعمیرات، تحلیل توقفات و پشتیبانی از تصمیم‌های قابلیت اطمینان است.</p><div class="choices"><div class="choice">نام محصول: DABERIA Industrial Maintenance &amp; Reliability Suite</div><div class="choice">طراح، سازنده و توسعه‌دهنده: مهندس داود باقری</div><div class="choice">ایده‌پردازی، طراحی، پیاده‌سازی و توسعهٔ نرم‌افزار توسط مهندس داود باقری انجام شده است.</div><div class="choice">ذخیره‌سازی مرکزی: پایگاه داده محلی SQLite روی درایو سرور</div></div><div class="dialog-actions"><button type="button" class="action primary" id="closeAbout" style="min-height:42px;padding:7px 17px">بستن</button></div></div></dialog>
 <script src="/static/daberia-exit.js"></script>
 <script>
 (()=>{'use strict';const key='AVDEN_STARTUP_PREFS_V2';const params=new URLSearchParams(location.search);let prefs={target:'welcome'};try{prefs=Object.assign(prefs,JSON.parse(localStorage.getItem(key)||'{}'))}catch(_){}
