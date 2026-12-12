@@ -33,6 +33,9 @@ assert 'ThreadingHTTPServer(("127.0.0.1", int(port)), app.Handler)' in MOBILE
 assert 'ThreadingHTTPServer(("0.0.0.0"' not in MOBILE
 
 # A clean mobile install must not contain fabricated demo events.
+assert 'مهندس داود باقری' in DASHBOARD
+assert any(key == "developer" and target == "developer-credit-section" for key, target in page_targets)
+assert not re.search(r"آستریا|آستريا|استریا", DASHBOARD), "Old Asteria attribution remains visible"
 assert len(SEED.get("headers", [])) == 39
 assert SEED.get("rows") == [], "A clean mobile install must start without sample maintenance records"
 
