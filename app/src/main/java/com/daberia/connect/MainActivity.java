@@ -529,7 +529,7 @@ public class MainActivity extends Activity {
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) {
                     Toast.makeText(MainActivity.this,
-                            "ارتباط با سرور قطع شد. شبکه داخلی و روشن بودن سرور را بررسی کنید.", Toast.LENGTH_LONG).show();
+                            "ارتباط با میزبان قطع شد. روشن بودن سرویس و دسترسی شبکه به نشانی تنظیم‌شده را بررسی کنید.", Toast.LENGTH_LONG).show();
                 }
             }
         });
