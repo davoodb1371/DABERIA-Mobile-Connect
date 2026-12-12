@@ -2,7 +2,7 @@ package com.daberia.connect;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.PrintManager;
+import android.print.PrintManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.Cursor;
@@ -153,7 +153,7 @@ public class MainActivity extends Activity {
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
-        CookieManager.setAcceptThirdPartyCookies(webView, false);
+        cookies.setAcceptThirdPartyCookies(webView, false);
 
         webView.addJavascriptInterface(new DaberiaBridge(), "DABERIA_MOBILE");
         webView.setWebViewClient(new WebViewClient() {
