@@ -460,7 +460,7 @@ public class MainActivity extends Activity {
         toolbar.setPadding(dp(14), 0, dp(8), 0);
         toolbar.setBackgroundColor(TEAL);
         TextView title = text("DABERIA Connect", 16, Color.WHITE, true);
-        title.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
+        title.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         title.setTextDirection(View.TEXT_DIRECTION_LTR);
         toolbar.addView(title, new LinearLayout.LayoutParams(0, dp(52), 1));
         Button changeServer = new Button(this);
