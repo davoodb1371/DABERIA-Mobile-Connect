@@ -87,6 +87,26 @@ jobs:
           :app:assembleDebug
           :app:assembleRelease
 
+      - name: Install and launch APK on Android 15 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell am force-stop com.daberia.connect || true
+            adb shell am start -W -n com.daberia.connect/.MainActivity
+            sleep 10
+            if ! adb shell pidof com.daberia.connect; then
+              adb logcat -d -t 2500
+              exit 1
+            fi
+            adb shell dumpsys package com.daberia.connect | grep -E 'versionCode=|versionName='
+
       - name: Align unsigned release APK and assemble signing kit
         shell: bash
         run: |
