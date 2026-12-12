@@ -1,20 +1,20 @@
-# DABERIA Connect — Android companion
+# DABERIA — Android edition
 
 **Repository:** [davoodb1371/DABERIA-Mobile-Connect](https://github.com/davoodb1371/DABERIA-Mobile-Connect)  
 **Visibility:** Public  
-**Application:** DABERIA Connect  
+**Application:** DABERIA  
 **Android application ID:** `com.daberia.connect`  
-**Suggested tagline:** DABERIA — the maintenance team's mobile companion
+**Product:** Maintenance management and equipment reliability analysis
 
-A secure Android client for an existing DABERIA-compatible HTTPS server. The server address can point to a personal computer, private/VPS host, cloud deployment, or organization server. The app validates the DABERIA health endpoint before opening the workspace and supports a public root CA installation flow, spreadsheet uploads, and authenticated downloads through Android WebView.
+DABERIA is a maintenance management and equipment reliability analysis system. Its core modules include maintenance request tracking, equipment records, corrective actions, and analytical dashboards for reliability, Weibull, Pareto, repeat failures, ABC, SLA, compliance, equipment analysis, goals, monthly reporting, and shift handover. This repository contains its Android companion client. The server address can point to a personal computer, private/VPS host, cloud deployment, or organization server. The app validates the DABERIA health endpoint before opening the workspace and supports a public root CA installation flow, spreadsheet uploads, and authenticated downloads through Android WebView.
 
-> Important scope: this change makes the client host-agnostic; it does **not** make the Android phone a server. The DABERIA backend and database must still run on a separate host. Phone-hosted backend, local database lifecycle, and background server service are not included in this build.
+> Android scope: the mobile app connects to a compatible DABERIA backend hosted on a PC, private/cloud server, or organization infrastructure; it does **not** make the Android phone a server. The DABERIA backend and database must still run on a separate host. Phone-hosted backend, local database lifecycle, and background server service are not included in this build.
 
 ## Current build status
 
 <badge color="success">Build passed</badge>
 
-The latest verified GitHub Actions run is [Android CI #22](https://github.com/davoodb1371/DABERIA-Mobile-Connect/actions/runs/48931916505) on 12 December 2026.
+The latest verified build is tracked in the repository's [GitHub Actions](https://github.com/davoodb1371/DABERIA-Mobile-Connect/actions) workflow.
 
 - Unit tests passed.
 - Android Lint completed successfully.
