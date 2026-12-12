@@ -391,8 +391,7 @@ public class MainActivity extends Activity {
                 }
                 JSONObject health = new JSONObject(data.toString("UTF-8"));
                 if (!health.optBoolean("ok", false)
-                        || !"daberia".equals(health.optString("service"))
-                        ) {
+                        || !"daberia".equals(health.optString("service"))) {
                     throw new IllegalStateException("این نشانی پاسخ سلامت معتبر از سرویس DABERIA ارائه نمی‌کند.");
                 }
                 getPreferences(Context.MODE_PRIVATE).edit().putString(PREF_SERVER, candidate).apply();
